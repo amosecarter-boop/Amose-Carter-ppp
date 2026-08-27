@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Mullege Coffee Exporter Plc in Addis Ababa, Ethiopia.">
+  <title>Contact - Mullege Plc</title>
+  <link rel="icon" href="images/mullege-logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Noto+Sans+Ethiopic&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20260817-3">
+  <script src="scripts/theme.js?v=20260817-3"></script>
+  <style>
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    @media (max-width: 700px) { .contact-grid { grid-template-columns: 1fr; } }
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .info-item:last-child { border-bottom: none; }
+    .info-icon {
+      font-size: 1.3rem;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #eff6ff;
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+    .info-label { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .info-value { font-size: 0.95rem; color: var(--text); margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero-content">
+      <h1>Contact Us</h1>
+      <p>We'd love to hear from you. Reach out for inquiries, partnerships, or support.</p>
+    </div>
+  </header>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="our-coffee.html">Our Coffee</a>
+    <a href="leave.html">Leave Calc</a>
+    <a href="translate.html">Transliterator</a>
+    <a href="hr-portal.html">HR Portal</a>
+    <a href="attendance.html">Attendance</a>
+    <a href="contact.html" class="current">Contact</a>
+  </nav>
+  <main class="container">
+    <div class="contact-grid">
+      <!-- Contact Form -->
+      <section class="content-card" style="margin-bottom:0">
+        <h2>✉️ Send Us a Message</h2>
+        <form id="contact-form">
+          <div class="form-group">
+            <label for="c-name">Your Name</label>
+            <input id="c-name" type="text" placeholder="Full name" required>
+          </div>
+          <div class="form-group" style="margin-top:14px">
+            <label for="c-email">Email Address</label>
+            <input id="c-email" type="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group" style="margin-top:14px">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" placeholder="Write your message here…" required></textarea>
+          </div>
+          <div class="button-group">
+            <button type="submit">📨 Send Message</button>
+          </div>
+          <p id="contact-status" class="message" style="display:none;"></p>
+        </form>
+      </section>
+
+      <!-- Contact Info -->
+      <section class="content-card" style="margin-bottom:0">
+        <h2>📍 Our Information</h2>
+        <div class="info-item">
+          <div class="info-icon">🏢</div>
+          <div>
+            <div class="info-label">Company</div>
+            <div class="info-value">Mullege Coffee Exporter Plc</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">Address</div>
+            <div class="info-value">Addis Ababa, Ethiopia</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div>
+            <div class="info-label">Phone</div>
+            <div class="info-value">+251 11 XXX XXXX</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📧</div>
+          <div>
+            <div class="info-label">Email</div>
+            <div class="info-value">info@mullege.com</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🕐</div>
+          <div>
+            <div class="info-label">Business Hours</div>
+            <div class="info-value">Mon – Fri, 8:00 AM – 5:00 PM (EAT)</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    © 2025 Mullege Coffee Exporter Plc. All Rights Reserved.
+  </footer>
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const status = document.getElementById('contact-status');
+      status.textContent = 'Thank you! Your message has been sent.';
+      status.className = 'message success';
+      status.style.display = 'block';
+      this.reset();
+      setTimeout(() => status.style.display = 'none', 4000);
+    });
+  </script>
+  <button id="theme-toggle" class="theme-toggle" type="button">🌙 <span>Night mode</span></button>
+</body>
+</html>

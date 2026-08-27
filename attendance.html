@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Employee Attendance Tracker for Mullege Plc.">
+<title>Attendance Tracker — Mullege Plc</title>
+<link rel="icon" href="images/mullege-logo.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Noto+Sans+Ethiopic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20260817-3">
+<script src="scripts/theme.js?v=20260817-3"></script>
+<script src="scripts/auth.js?v=20260817-3"></script>
+<script>Auth.protect(['admin','hr']);</script>
+<style>
+  /* ===== ATTENDANCE TABS ===== */
+  .att-tabs {
+    background: #fff;
+    border-bottom: 2px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .att-tabs::-webkit-scrollbar { display: none; }
+  .att-tab {
+    padding: 14px 20px 12px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: color var(--transition), border-color var(--transition);
+    user-select: none;
+    background: none;
+    border-top: none; border-left: none; border-right: none;
+    box-shadow: none;
+    border-radius: 0;
+    transform: none !important;
+  }
+  .att-tab:hover { color: var(--primary); border-bottom-color: var(--border); }
+  .att-tab.active { color: var(--primary); border-bottom-color: var(--highlight); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ===== DATE PICKER BAR ===== */
+  .date-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    padding: 14px 18px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .date-bar label { font-weight: 600; font-size: 0.875rem; color: var(--text-muted); white-space: nowrap; }
+  .date-bar input[type="date"], .date-bar select { flex: 1; min-width: 160px; max-width: 220px; }
+
+  /* ===== ATTENDANCE STATUS BUTTONS ===== */
+  .status-btn-group {
+    display: flex;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  .status-btn {
+    padding: 5px 10px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: all 0.15s ease;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    box-shadow: none;
+    transform: none !important;
+  }
+  .status-btn:hover { background: var(--surface); box-shadow: var(--shadow-sm); }
+  .status-btn.selected-present     { background: #dcfce7; color: #166534; border-color: #86efac; }
+  .status-btn.selected-absent      { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+  .status-btn.selected-late        { background: #fef9c3; color: #713f12; border-color: #fde047; }
+  .status-btn.selected-halfday     { background: #ede9fe; color: #4c1d95; border-color: #c4b5fd; }
+  .status-btn.selected-onleave     { background: #dbeafe; color: #1e3a8a; border-color: #93c5fd; }
+  .status-btn.selected-holiday     { background: #fce7f3; color: #831843; border-color: #f9a8d4; }
+
+  /* ===== ATTENDANCE TABLE ROW COLORS ===== */
+  tr.att-present  { background: #f0fdf4 !important; }
+  tr.att-absent   { background: #fef2f2 !important; }
+  tr.att-late     { background: #fefce8 !important; }
+  tr.att-halfday  { background: #f5f3ff !important; }
+  tr.att-onleave  { background: #eff6ff !important; }
+  tr.att-holiday  { background: #fdf4ff !important; }
+
+  /* ===== SUMMARY STAT STRIP ===== */
+  .att-stat-strip {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .att-stat {
+    flex: 1;
+    min-width: 100px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    text-align: center;
+    border: 1px solid;
+  }
+  .att-stat .ast-val { font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
+  .att-stat .ast-lbl { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 3px; }
+  .att-s-present  { background:#f0fdf4; border-color:#86efac; color:#166534; }
+  .att-s-absent   { background:#fef2f2; border-color:#fca5a5; color:#991b1b; }
+  .att-s-late     { background:#fefce8; border-color:#fde047; color:#713f12; }
+  .att-s-halfday  { background:#f5f3ff; border-color:#c4b5fd; color:#4c1d95; }
+  .att-s-onleave  { background:#eff6ff; border-color:#93c5fd; color:#1e3a8a; }
+  .att-s-rate     { background:#eff6ff; border-color:#93c5fd; color:#1e3a8a; }
+
+  /* ===== CALENDAR MINI VIEW ===== */
+  .att-calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 18px;
+  }
+  .cal-day-head {
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    padding: 4px 0;
+  }
+  .cal-day {
+    aspect-ratio: 1;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    transition: transform 0.1s ease;
+    line-height: 1.1;
+  }
+  .cal-day:hover { transform: scale(1.05); box-shadow: var(--shadow-sm); }
+  .cal-day.today { border-color: var(--primary); color: var(--primary); }
+  .cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
+  .cal-day .cal-dot { width: 5px; height: 5px; border-radius: 50%; margin-top: 3px; }
+  .cal-day.P .cal-dot { background: #22c55e; }
+  .cal-day.A .cal-dot { background: #ef4444; }
+  .cal-day.L .cal-dot { background: #eab308; }
+  .cal-day.H .cal-dot { background: #a855f7; }
+  .cal-day.O .cal-dot { background: #3b82f6; }
+  .cal-day.X .cal-dot { background: #ec4899; }
+  .cal-day.P { background: #f0fdf4; border-color: #86efac; color: #166534; }
+  .cal-day.A { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+  .cal-day.L { background: #fefce8; border-color: #fde047; color: #713f12; }
+  .cal-day.H { background: #f5f3ff; border-color: #c4b5fd; color: #4c1d95; }
+  .cal-day.O { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
+  .cal-day.X { background: #fdf4ff; border-color: #f0abfc; color: #831843; }
+
+  /* ===== NOTE INPUT IN TABLE ===== */
+  .note-input {
+    padding: 4px 8px;
+    font-size: 0.78rem;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    width: 120px;
+    min-width: 0;
+  }
+
+  /* ===== LEGEND ===== */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    font-size: 0.78rem;
+  }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-weight: 600; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ===== LEAVE BALANCE TABLE ===== */
+  .lb-progress {
+    height: 7px;
+    border-radius: 99px;
+    background: #e2e8f0;
+    overflow: hidden;
+    width: 80px;
+    flex-shrink: 0;
+  }
+  .lb-progress-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    transition: width .4s ease;
+  }
+  .lb-progress-fill.warn { background: linear-gradient(90deg, #f59e0b, #d97706); }
+  .lb-progress-fill.over { background: linear-gradient(90deg, #ef4444, #dc2626); }
+
+  @media (max-width: 640px) {
+    .status-btn-group { flex-wrap: wrap; }
+    .att-calendar { grid-template-columns: repeat(7, 1fr); gap: 2px; }
+    .cal-day { font-size: 0.65rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hero-content">
+    <h1>Attendance Tracker</h1>
+    <p>Daily check-in log, monthly summaries, and leave balance — Mullege Coffee Exporter Plc</p>
+  </div>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="our-coffee.html">Our Coffee</a>
+  <a href="leave.html">Leave Calc</a>
+  <a href="translate.html">Transliterator</a>
+  <a href="hr-portal.html">HR Portal</a>
+  <a href="attendance.html" class="current">Attendance</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<!-- Attendance Tab Navigation -->
+<div class="att-tabs" id="att-tabs">
+  <button class="att-tab active" data-tab="daily">📅 Daily Register</button>
+  <button class="att-tab" data-tab="monthly">📊 Monthly Summary</button>
+  <button class="att-tab" data-tab="leave-balance">🌿 Leave Balance</button>
+  <button class="att-tab" data-tab="reports">📋 Reports</button>
+</div>
+
+<main class="container">
+
+  <!-- ======================== DAILY REGISTER ======================== -->
+  <div class="tab-panel active" id="tab-daily">
+
+    <section class="content-card">
+      <h2>📅 Daily Attendance Register</h2>
+
+      <div class="date-bar">
+        <label for="att-date">Date:</label>
+        <input type="date" id="att-date">
+        <button id="att-prev-day" class="secondary" style="padding:8px 12px">◀</button>
+        <button id="att-next-day" class="secondary" style="padding:8px 12px">▶</button>
+        <button id="att-today" class="secondary">Today</button>
+        <button id="mark-all-present">✅ Mark All Present</button>
+        <button id="save-attendance" style="margin-left:auto">💾 Save Attendance</button>
+      </div>
+
+      <!-- Day Summary Strip -->
+      <div class="att-stat-strip" id="daily-stats"></div>
+
+      <!-- Legend -->
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div> Present</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div> Absent</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#eab308"></div> Late</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#a855f7"></div> Half Day</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div> On Leave</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#ec4899"></div> Holiday</div>
+      </div>
+
+      <div class="table-container">
+        <table id="daily-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Emp ID</th>
+              <th>Name</th>
+              <th>Department</th>
+              <th>Status</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody id="daily-tbody"></tbody>
+        </table>
+      </div>
+      <div id="daily-empty" class="empty-state" style="display:none">
+        <div class="empty-icon">👤</div>
+        <p>No active employees found. Add employees in the <a href="hr-portal.html">HR Portal</a> first.</p>
+      </div>
+      <p id="att-save-msg" class="message" style="display:none;margin-top:12px"></p>
+    </section>
+  </div>
+
+  <!-- ======================== MONTHLY SUMMARY ======================== -->
+  <div class="tab-panel" id="tab-monthly">
+    <section class="content-card">
+      <h2>📊 Monthly Attendance Summary</h2>
+
+      <div class="date-bar">
+        <label for="month-emp">Employee:</label>
+        <select id="month-emp" style="min-width:200px;max-width:300px">
+          <option value="">All Employees</option>
+        </select>
+        <label for="month-select">Month:</label>
+        <input type="month" id="month-select">
+      </div>
+
+      <!-- Monthly stats -->
+      <div class="att-stat-strip" id="monthly-stats"></div>
+
+      <!-- Calendar view (shown when single employee selected) -->
+      <div id="calendar-section" style="display:none">
+        <h3 style="font-size:0.95rem;font-weight:700;color:var(--primary);margin-bottom:10px">📆 Calendar View</h3>
+        <div class="att-calendar" id="att-calendar"></div>
+      </div>
+
+      <!-- Monthly breakdown table -->
+      <div class="table-container">
+        <table id="monthly-table">
+          <thead>
+            <tr>
+              <th>Employee</th>
+              <th>Department</th>
+              <th class="th-center">Working Days</th>
+              <th class="th-center" style="color:#166534">Present</th>
+              <th class="th-center" style="color:#991b1b">Absent</th>
+              <th class="th-center" style="color:#713f12">Late</th>
+              <th class="th-center" style="color:#4c1d95">Half Day</th>
+              <th class="th-center" style="color:#1e3a8a">On Leave</th>
+              <th class="th-right">Attendance %</th>
+            </tr>
+          </thead>
+          <tbody id="monthly-tbody"></tbody>
+        </table>
+      </div>
+      <div id="monthly-empty" class="empty-state" style="display:none">
+        <div class="empty-icon">📊</div>
+        <p>No attendance records found for this period.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================== LEAVE BALANCE ======================== -->
+  <div class="tab-panel" id="tab-leave-balance">
+    <section class="content-card">
+      <h2>🌿 Leave Balance Tracker</h2>
+
+      <div class="date-bar" style="margin-bottom:16px">
+        <label for="lb-year">Year:</label>
+        <select id="lb-year" style="max-width:140px"></select>
+        <span style="font-size:0.82rem;color:var(--text-muted)">
+          Leave entitlement is based on Ethiopian fiscal year. Days marked "On Leave" in the attendance tracker are counted here.
+        </span>
+      </div>
+
+      <div class="table-container">
+        <table id="lb-table">
+          <thead>
+            <tr>
+              <th>Emp ID</th>
+              <th>Name</th>
+              <th>Department</th>
+              <th>Hire Date</th>
+              <th class="th-center">Entitlement (days)</th>
+              <th class="th-center">Used (days)</th>
+              <th class="th-center">Remaining</th>
+              <th class="th-right">Usage</th>
+            </tr>
+          </thead>
+          <tbody id="lb-tbody"></tbody>
+        </table>
+      </div>
+      <div id="lb-empty" class="empty-state" style="display:none">
+        <div class="empty-icon">🌿</div>
+        <p>No employee data found. Add employees in the <a href="hr-portal.html">HR Portal</a> first.</p>
+      </div>
+      <div style="font-size:0.78rem;color:var(--text-muted);margin-top:14px;padding:10px 14px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm)">
+        <strong>Entitlement:</strong> Base 16 days/year (14 days for pre-2012 E.C. fiscal years) + 1 bonus day per completed fiscal year of service.
+        Days used are counted from "On Leave" attendance entries within the selected calendar year.
+        For detailed pro-rated calculations, use the <a href="leave.html" style="color:var(--accent)">Annual Leave Calculator</a>.
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================== REPORTS ======================== -->
+  <div class="tab-panel" id="tab-reports">
+    <section class="content-card">
+      <h2>📋 Attendance Report</h2>
+
+      <div class="date-bar">
+        <label for="rep-from">From:</label>
+        <input type="date" id="rep-from">
+        <label for="rep-to">To:</label>
+        <input type="date" id="rep-to">
+        <label for="rep-emp">Employee:</label>
+        <select id="rep-emp">
+          <option value="">All Employees</option>
+        </select>
+        <button id="gen-report">🔍 Generate</button>
+        <button id="export-report" class="secondary" disabled>📥 Export Excel</button>
+      </div>
+
+      <!-- Report stats -->
+      <div class="att-stat-strip" id="report-stats" style="margin-bottom:16px"></div>
+
+      <div class="table-container">
+        <table id="report-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Emp ID</th>
+              <th>Name</th>
+              <th>Department</th>
+              <th>Status</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody id="report-tbody"></tbody>
+        </table>
+      </div>
+      <div id="report-empty" class="empty-state" style="display:none">
+        <div class="empty-icon">📋</div>
+        <p>Set a date range and click <strong>Generate</strong> to see the report.</p>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  © 2025 Mullege Coffee Exporter Plc. All Rights Reserved.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="scripts/attendance.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    Auth.injectUserBar();
+  });
+</script>
+  <button id="theme-toggle" class="theme-toggle" type="button">🌙 <span>Night mode</span></button>
+</body>
+</html>

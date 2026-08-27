@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Amharic ↔ English name transliteration tool by Mullege Plc.">
+  <title>Amharic Name Transliterator - Mullege Plc</title>
+  <link rel="icon" href="images/mullege-logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Noto+Sans+Ethiopic&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20260817-3">
+  <script src="scripts/theme.js?v=20260817-3"></script>
+</head>
+<body>
+  <header>
+    <div class="hero-content">
+      <h1 id="tool-title">Amharic → English Name Transliterator</h1>
+      <p id="scheme-info" class="center">Scheme: simplified English‑friendly (e.g., ሀ→ha, ሸ→sh, ጠ→t).</p>
+    </div>
+  </header>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="our-coffee.html">Our Coffee</a>
+    <a href="leave.html">Leave Calc</a>
+    <a href="translate.html" class="current">Transliterator</a>
+    <a href="hr-portal.html">HR Portal</a>
+    <a href="attendance.html">Attendance</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <main class="container">
+    <section class="content-card">
+      <h2>🔤 Transliterate Names</h2>
+      <div class="button-group" style="margin-bottom:16px; margin-top:0">
+        <button id="btn-toggle" class="secondary">🔄 Switch to English → Amharic</button>
+        <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; margin:0; font-size:0.9rem; font-weight:600; color:var(--text-muted)">
+          📂 Import file
+          <input type="file" id="csv-upload" accept=".txt,.csv" style="display:none"/>
+        </label>
+      </div>
+      <div class="form-group">
+        <label for="input-names">Enter one name per line (you can mix Amharic &amp; English)</label>
+        <textarea id="input-names" placeholder="e.g.&#10;አበበ ወልደ ጊዮርጊስ&#10;Hanna መኮንን&#10;ዳንኤል ኪዳነ ምህረት"></textarea>
+      </div>
+      <div class="button-group">
+        <button id="btn-convert">▶ Convert</button>
+        <button id="btn-export" class="secondary" disabled>📥 Export Excel</button>
+        <button id="btn-reset" class="secondary">✖ Reset</button>
+      </div>
+    </section>
+
+    <section class="content-card">
+      <h2>👁 Preview</h2>
+      <div class="table-container">
+        <table id="results" hidden>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th id="th-original">Original Amharic</th>
+              <th id="th-transliterated">Transliterated English</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="trans-empty" class="empty-state">
+        <div class="empty-icon">🔤</div>
+        <p>Enter names above and click <strong>Convert</strong> to see results.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    © 2025 Mullege Coffee Exporter Plc. All Rights Reserved.
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="scripts/transliterator.js"></script>
+  <button id="theme-toggle" class="theme-toggle" type="button">🌙 <span>Night mode</span></button>
+</body>
+</html>

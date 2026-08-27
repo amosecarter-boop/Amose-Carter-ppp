@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mullege Coffee Exporter Plc, a leading Ethiopian coffee exporter in Addis Ababa.">
+  <title>Mullege Plc - Home</title>
+  <link rel="icon" href="images/mullege-logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Noto+Sans+Ethiopic&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20260817-3">
+  <script src="scripts/theme.js?v=20260817-3"></script>
+  <style>
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+    .quick-link-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .quick-link-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--accent);
+    }
+    .quick-link-card .ql-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #eff6ff;
+      border-radius: var(--radius-sm);
+    }
+    .quick-link-card .ql-text h3 {
+      margin: 0 0 3px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .quick-link-card .ql-text p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero-content">
+      <h1>Mullege Coffee Exporter Plc</h1>
+      <p>Connecting Ethiopia's finest coffee with the world through passion, integrity, and decades of experience.</p>
+    </div>
+  </header>
+  <nav>
+    <a href="index.html" class="current">Home</a>
+    <a href="our-coffee.html">Our Coffee</a>
+    <a href="leave.html">Leave Calc</a>
+    <a href="translate.html">Transliterator</a>
+    <a href="hr-portal.html">HR Portal</a>
+    <a href="attendance.html">Attendance</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <main class="container">
+    <section class="content-card">
+      <h2>☕ About Mullege Plc</h2>
+      <p style="color:var(--text-muted);line-height:1.8;margin:0">
+        Mullege Coffee Exporter Plc is one of Ethiopia's leading coffee exporters, headquartered in Addis Ababa.
+        We source premium beans from the world-renowned growing regions of Yirgacheffe, Sidamo, Harrar, Limu, Guji, and Kochere —
+        delivering exceptional Ethiopian coffee to buyers across the globe.
+      </p>
+    </section>
+    <section class="content-card">
+      <h2>🔗 Quick Links</h2>
+      <div class="home-grid">
+        <a href="our-coffee.html" class="quick-link-card">
+          <div class="ql-icon">☕</div>
+          <div class="ql-text">
+            <h3>Browse Coffees</h3>
+            <p>Explore our premium Ethiopian coffee selection</p>
+          </div>
+        </a>
+        <a href="leave.html" class="quick-link-card">
+          <div class="ql-icon">📅</div>
+          <div class="ql-text">
+            <h3>Leave Calculator</h3>
+            <p>Compute annual leave across Ethiopian fiscal years</p>
+          </div>
+        </a>
+        <a href="translate.html" class="quick-link-card">
+          <div class="ql-icon">🔤</div>
+          <div class="ql-text">
+            <h3>Name Transliterator</h3>
+            <p>Amharic ↔ English name conversion tool</p>
+          </div>
+        </a>
+        <a href="hr-portal.html" class="quick-link-card">
+          <div class="ql-icon">👥</div>
+          <div class="ql-text">
+            <h3>HR Employee Portal</h3>
+            <p>Manage and export employee records</p>
+          </div>
+        </a>
+        <a href="contact.html" class="quick-link-card">
+          <div class="ql-icon">✉️</div>
+          <div class="ql-text">
+            <h3>Contact Us</h3>
+            <p>Send us a message or find our location</p>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    © 2025 Mullege Coffee Exporter Plc. All Rights Reserved.
+  </footer>
+  <button id="theme-toggle" class="theme-toggle" type="button">🌙 <span>Night mode</span></button>
+</body>
+</html>

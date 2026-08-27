@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee ID Cards (CR80) — Mullege Coffee Exporter Plc</title>
+  <link rel="icon" href="images/mullege-logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20260827-1">
+  <script src="scripts/theme.js?v=20260827-1"></script>
+  <script src="scripts/auth.js?v=20260827-1"></script>
+  <script src="scripts/transliterator.js"></script>
+  <script src="scripts/id-card.js"></script>
+  <script>Auth.protect(['admin','hr']);</script>
+  <style>
+    :root {
+      --navy: #0A1F38;
+      --navy-2: #0F2C4C;
+      --blue: #1E76BF;
+      --blue-light: #5FA8E0;
+      --sky: #EEF5FB;
+      --silver: #C9CFD8;
+      --ink: #152030;
+      --paper: #FFFFFF;
+      --gold: #C9A24B;
+      --line: #DCE3EA;
+    }
+    .amh { font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .id-card-wrap {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    .id-card-wrapper {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 30px;
+      padding: 16px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .id-card {
+      width: 522px;
+      height: 330px;
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(10,31,56,0.08), 0 14px 34px -12px rgba(10,31,56,0.35);
+      border: 1px solid rgba(10,31,56,0.06);
+      text-align: left;
+      flex-shrink: 0;
+      box-sizing: border-box;
+    }
+
+    .id-card .label {
+      position: absolute;
+      top: 8px;
+      right: 14px;
+      background: rgba(10,31,56,0.85);
+      color: #fff;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      z-index: 10;
+    }
+
+    /* Watermark pattern */
+    .id-card .guilloche {
+      position: absolute;
+      inset: 0;
+      opacity: 0.05;
+      background-image:
+        repeating-radial-gradient(circle at 15% 30%, var(--blue) 0 1.2px, transparent 1.2px 7px),
+        repeating-radial-gradient(circle at 85% 75%, var(--navy) 0 1.2px, transparent 1.2px 7px);
+      pointer-events: none;
+    }
+
+    .id-card .holostrip {
+      position: absolute;
+      top: 0; bottom: 0;
+      right: 64px;
+      width: 14px;
+      background: linear-gradient(180deg,#EDEFF3,#C9CFD8 20%,#EDEFF3 40%,#B9C6D6 55%,#EDEFF3 72%,#C9CFD8 88%,#EDEFF3);
+      opacity: 0.9;
+    }
+    .id-card .holostrip::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(115deg, rgba(255,255,255,0) 0 3px, rgba(255,255,255,0.55) 3px 4px);
+    }
+
+    /* FRONT */
+    .id-card.front .head {
+      height: 64px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, #123456 100%);
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+    .id-card.front .head img.logo {
+      height: 38px;
+      width: 38px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 8px;
+      padding: 3px;
+    }
+    .id-card.front .head .co {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .id-card.front .head .co .am {
+      color: #BFE0FF;
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .id-card.front .head .co .en {
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .id-card.front .head .idtag {
+      margin-left: auto;
+      color: #0A1F38;
+      background: linear-gradient(135deg,#fff,#DCEAF7);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .id-card.front .body {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      padding: 16px 18px 14px;
+      gap: 16px;
+      height: calc(100% - 64px - 6px);
+      box-sizing: border-box;
+    }
+
+    .id-card .photobox {
+      width: 116px;
+      height: 148px;
+      border-radius: 10px;
+      padding: 3px;
+      background: linear-gradient(160deg, var(--blue), var(--navy));
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .id-card .photobox img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 7px;
+      display: block;
+      background: #e2e8f0;
+    }
+    .id-card .idcode {
+      margin-top: 6px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+    }
+
+    .id-card .info {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding-top: 2px;
+      flex: 1;
+      min-width: 0;
+    }
+    .id-card .info .name-am {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .id-card .info .name-en {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      margin-top: 1px;
+    }
+    .id-card .info .role-wrap {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .id-card .info .role-am {
+      font-size: 11.5px;
+      color: #3E4A5A;
+      font-weight: 500;
+    }
+    .id-card .info .role-en {
+      font-size: 11.5px;
+      color: var(--blue);
+      font-weight: 700;
+      background: var(--sky);
+      padding: 2px 8px;
+      border-radius: 5px;
+      letter-spacing: 0.01em;
+    }
+    .id-card .divider {
+      height: 1px;
+      background: var(--line);
+      margin: 10px 0 8px;
+    }
+    .id-card .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 12px;
+      font-size: 10px;
+    }
+    .id-card .meta-grid .k {
+      color: #8592A3;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 8.5px;
+      display: block;
+    }
+    .id-card .meta-grid .v {
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 11px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .id-card .qr {
+      position: absolute;
+      right: 18px;
+      bottom: 14px;
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
+      padding: 2px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+    .id-card .qr img { width: 100%; height: 100%; display: block; }
+
+    .id-card.front .foot {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--blue), var(--navy) 60%, var(--gold));
+      z-index: 2;
+    }
+
+    /* BACK */
+    .id-card.back {
+      display: flex;
+      flex-direction: column;
+    }
+    .id-card.back .head {
+      height: 34px;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      position: relative;
+      z-index: 2;
+    }
+    .id-card.back .head .t {
+      color: #BFE0FF;
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .id-card.back .head .t.en { color: #fff; }
+
+    .id-card.back .content {
+      position: relative;
+      z-index: 2;
+      padding: 12px 18px 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+    }
+
+    .id-card.back .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .id-card.back .field {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .id-card.back .field .k {
+      font-size: 8px;
+      color: #8592A3;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+    .id-card.back .field .k .am {
+      color: #AAB4C0;
+      font-weight: 500;
+      margin-right: 4px;
+    }
+    .id-card.back .field .v {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .id-card.back .field.full { grid-column: 1/-1; }
+
+    .id-card.back .cert {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: var(--sky);
+      border-left: 3px solid var(--blue);
+      border-radius: 6px;
+      font-size: 9px;
+      line-height: 1.45;
+      color: #2B3A4C;
+    }
+    .id-card.back .cert .am { display: block; font-weight: 600; color: var(--navy); margin-bottom: 2px; font-size: 9.5px; }
+
+    .id-card.back .sig-row {
+      margin-top: auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 8px 0 12px;
+    }
+    .id-card.back .sig-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .id-card.back .sig-line {
+      width: 190px;
+      border-bottom: 1.4px solid var(--ink);
+      height: 20px;
+    }
+    .id-card.back .sig-name {
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--ink);
+    }
+    .id-card.back .sig-title {
+      font-size: 8px;
+      color: #5B6675;
+      line-height: 1.35;
+    }
+    .id-card.back .seal {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 6.5px;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .id-card.back .microtext {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 14px;
+      background: var(--navy);
+      overflow: hidden;
+      z-index: 2;
+    }
+    .id-card.back .microtext span {
+      display: inline-block;
+      white-space: nowrap;
+      color: rgba(255,255,255,0.35);
+      font-size: 6.5px;
+      letter-spacing: 0.25em;
+      line-height: 14px;
+      padding-left: 14px;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #print-area, #print-area * {
+        visibility: visible;
+      }
+      #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 10px;
+        background: transparent;
+      }
+      .no-print, header, nav, footer, .filter-bar, .button-group {
+        display: none !important;
+      }
+      .id-card-wrapper {
+        border: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        page-break-inside: avoid;
+        margin-bottom: 20px;
+      }
+      .id-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero-content">
+      <h1>Mullege PLC — Employee ID Card Studio</h1>
+      <p>Official Redesigned Bilingual ID Badges (CR80 Standard · 85.6 × 54 mm)</p>
+    </div>
+  </header>
+  
+  <nav class="no-print">
+    <a href="index.html">Home</a>
+    <a href="our-coffee.html">Our Coffee</a>
+    <a href="leave.html">Leave Calc</a>
+    <a href="translate.html">Transliterator</a>
+    <a href="hr-portal.html">HR Portal</a>
+    <a href="id-card.html" class="current">ID Cards</a>
+    <a href="attendance.html">Attendance</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main class="container">
+    <section class="content-card no-print">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>
+          <h2 style="margin:0">🪪 Staff Identity Card Management</h2>
+          <p class="text-muted" style="margin:4px 0 0;font-size:0.88rem">
+            View, verify, and print official front and back ID cards for newly added and active employees.
+          </p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a href="hr-portal.html#tab-add-edit" style="text-decoration:none;padding:9px 18px;background:linear-gradient(135deg,#0A1F38,#1E76BF);color:#fff;border-radius:8px;font-weight:600;display:inline-flex;align-items:center;gap:6px">
+            ➕ Register New Employee
+          </a>
+          <button type="button" onclick="window.print()" style="padding:9px 18px;background:#eff6ff;color:#1E76BF;border:1px solid #bfdbfe;border-radius:8px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px">
+            🖨️ Print Visible Cards
+          </button>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="filter-bar" style="margin-top:16px">
+        <input type="text" id="card-search" placeholder="🔍 Search employee name, position, ID…" style="flex:2">
+        <select id="card-filter-dept">
+          <option value="">All Departments</option>
+        </select>
+        <select id="card-select-emp">
+          <option value="">Show All Employees</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Cards Print Area -->
+    <div id="print-area">
+      <div id="cards-container">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </main>
+
+  <footer class="no-print">
+    © 2025 Mullege Coffee Exporter Plc. All Rights Reserved. Official Staff ID Security Standard.
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Default seed employee matching the official redesign
+      const DEFAULT_STAFF = [
+        {
+          id: 1,
+          empId: 'ID.BU – 001',
+          name: 'Jemal Bedru Seman',
+          nameAm: 'ጀማል በድሩ ሰማን',
+          sex: 'Male',
+          department: 'Operations',
+          position: 'Assistant General Worker',
+          positionAm: 'ረዳት ሁለገብ ሰራተኛ',
+          subcity: 'N/S/L — 10',
+          kebele: '10',
+          nationality: 'Ethiopian',
+          hireDate: '2024-04-16',
+          salary: '16500',
+          empType: 'Permanent',
+          empStatus: 'Active',
+          address: 'Addis Ababa',
+          phoneNumber: '0947 799 073',
+          cardCode: 'ID.BU – 001',
+          cardSerial: 'MLG-2018-0001'
+        },
+        {
+          id: 2,
+          empId: 'ID.QC – 002',
+          name: 'Abebe Kebede Wolde',
+          nameAm: 'አበበ ከበደ ወልደ',
+          sex: 'Male',
+          department: 'Coffee Quality Control Tasting',
+          position: 'Senior Coffee Cupper',
+          positionAm: 'ከፍተኛ የቡና ቀማሽ',
+          subcity: 'Bole Sub-city — 03',
+          kebele: '03',
+          nationality: 'Ethiopian',
+          hireDate: '2023-01-15',
+          salary: '28000',
+          empType: 'Permanent',
+          empStatus: 'Active',
+          address: 'Bole, Addis Ababa',
+          phoneNumber: '+251 91 123 4567',
+          cardCode: 'ID.QC – 002',
+          cardSerial: 'MLG-2017-0002'
+        },
+        {
+          id: 3,
+          empId: 'ID.EX – 003',
+          name: 'Selamawit Tesfaye Mengistu',
+          nameAm: 'ሰላማዊት ተስፋዬ መንግስቱ',
+          sex: 'Female',
+          department: 'Export & Logistics',
+          position: 'Export Documentation Officer',
+          positionAm: 'የኤክስፖርት አስተባባሪ',
+          subcity: 'Yeka Sub-city — 07',
+          kebele: '07',
+          nationality: 'Ethiopian',
+          hireDate: '2023-08-01',
+          salary: '22500',
+          empType: 'Permanent',
+          empStatus: 'Active',
+          address: 'Yeka, Addis Ababa',
+          phoneNumber: '+251 92 345 6789',
+          cardCode: 'ID.EX – 003',
+          cardSerial: 'MLG-2017-0003'
+        }
+      ];
+
+      let employees = JSON.parse(localStorage.getItem('employees') || '[]');
+      if (employees.length === 0) {
+        employees = DEFAULT_STAFF;
+        localStorage.setItem('employees', JSON.stringify(employees));
+      }
+
+      // Check URL query for single ID
+      const urlParams = new URLSearchParams(window.location.search);
+      const queryId = urlParams.get('id');
+
+      const container = document.getElementById('cards-container');
+      const deptFilter = document.getElementById('card-filter-dept');
+      const empSelect = document.getElementById('card-select-emp');
+      const searchInput = document.getElementById('card-search');
+
+      // Populate filters
+      const depts = [...new Set(employees.map(e => e.department).filter(Boolean))].sort();
+      depts.forEach(d => {
+        deptFilter.innerHTML += `<option value="${d}">${d}</option>`;
+      });
+
+      employees.forEach(e => {
+        empSelect.innerHTML += `<option value="${e.id}">${e.name} (${e.empId || e.id})</option>`;
+      });
+
+      if (queryId) {
+        empSelect.value = queryId;
+      }
+
+      const render = () => {
+        const q = (searchInput.value || '').toLowerCase();
+        const selDept = deptFilter.value;
+        const selEmpId = empSelect.value;
+
+        let list = employees.slice();
+        if (selEmpId) {
+          list = list.filter(e => String(e.id) === selEmpId);
+        } else {
+          if (selDept) list = list.filter(e => e.department === selDept);
+          if (q) list = list.filter(e => (e.name + ' ' + (e.nameAm||'') + ' ' + (e.position||'') + ' ' + (e.empId||'')).toLowerCase().includes(q));
+        }
+
+        if (list.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state" style="padding:40px;text-align:center">
+              <div style="font-size:3rem">👤</div>
+              <p>No matching employee ID cards found.</p>
+            </div>`;
+          return;
+        }
+
+        container.innerHTML = list.map(emp => {
+          return `
+            <div class="card-section" style="margin-bottom:28px">
+              <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 8px">
+                <div>
+                  <strong style="font-size:1.05rem;color:var(--text)">${emp.name}</strong>
+                  <span style="font-size:0.85rem;color:var(--text-muted);margin-left:8px">${emp.department || ''} · ${emp.empId || ''}</span>
+                </div>
+                <button type="button" class="secondary" onclick="window.print()" style="font-size:0.82rem;padding:4px 12px">🖨️ Print This Card</button>
+              </div>
+              ${MullegeIDCard.renderCardHTML(emp)}
+            </div>
+          `;
+        }).join('');
+      };
+
+      searchInput.addEventListener('input', render);
+      deptFilter.addEventListener('change', render);
+      empSelect.addEventListener('change', render);
+
+      render();
+    });
+  </script>
+  <button id="theme-toggle" class="theme-toggle" type="button">🌙 <span>Night mode</span></button>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employment Contract Preview — Mullege Plc</title>
+<script src="scripts/theme.js"></script>
+<style>
+  @page { size: A4 portrait; margin: 20mm 18mm 18mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 11pt;
+    color: #1a1a2e;
+    background: #f0f4f8;
+    padding: 30px 20px;
+  }
+  .doc {
+    max-width: 720px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,.10);
+  }
+  body.night-mode { background: #0f172a; color: #e5edf8; }
+  body.night-mode .doc { background: #172033; border-color: #334155; }
+  body.night-mode .doc h1, body.night-mode .doc h2, body.night-mode .doc h3 { color: #93c5fd; }
+  body.night-mode .doc p, body.night-mode .doc li, body.night-mode .doc td { color: #dbeafe; }
+  body.night-mode .theme-toggle { background: #f8fafc; color: #0f172a; }
+  .theme-toggle {
+    position: fixed; right: 18px; top: 14px; z-index: 10000;
+    padding: 9px 13px; border: 1px solid rgba(148,163,184,.45); border-radius: 99px;
+    background: rgba(15,23,42,.9); color: #f8fafc; font: 700 .78rem Arial,sans-serif;
+    cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.22);
+  }
+  .preview-label {
+    max-width: 720px;
+    margin: 0 auto 20px;
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+    font-family: Arial, sans-serif;
+  }
+  .preview-label .badge-demo {
+    display: inline-block;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    border-radius: 99px;
+    padding: 3px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 18px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #0d47a1;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 7px 14px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  }
+
+  /* Letterhead */
+  .lh {
+    background: linear-gradient(135deg, #0d47a1 0%, #1565c0 55%, #1976d2 100%);
+    color: #fff;
+    padding: 22px 32px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .lh-brand { display: flex; align-items: center; gap: 14px; }
+  .lh-logo  { font-size: 30px; }
+  .lh-name  { font-size: 15pt; font-weight: 700; font-family: Arial, sans-serif; }
+  .lh-sub   { font-size: 8.5pt; opacity: .8; margin-top: 3px; font-family: Arial, sans-serif; }
+  .lh-meta  { text-align: right; font-family: Arial, sans-serif; font-size: 9pt; opacity: .85; line-height: 1.7; }
+  .lh-meta strong { font-size: 10pt; opacity: 1; }
+
+  .ct-title-bar {
+    text-align: center;
+    padding: 18px 32px 12px;
+    border-bottom: 2px solid #1565c0;
+  }
+  .ct-title { font-size: 14pt; font-weight: 700; font-family: Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #0d47a1; }
+  .ct-ref   { font-size: 8.5pt; color: #64748b; margin-top: 4px; font-family: Arial, sans-serif; }
+
+  .ct-body { padding: 22px 32px 20px; }
+  p { margin-bottom: 10px; line-height: 1.75; text-align: justify; }
+
+  .parties { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 10pt; }
+  .parties td { padding: 8px 12px; vertical-align: top; border: 1px solid #e2e8f0; }
+  .party-head { background: #eff6ff; font-weight: 700; color: #1e40af; width: 28%; font-family: Arial, sans-serif; font-size: 9pt; text-transform: uppercase; letter-spacing: .04em; }
+
+  .section { margin: 20px 0 8px; font-family: Arial, sans-serif; font-size: 11pt; font-weight: 700; color: #0d47a1; border-left: 3px solid #1565c0; padding-left: 10px; }
+
+  .info-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 14px 16px; margin-bottom: 14px; }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .info-row  { display: flex; gap: 8px; padding: 5px 0; border-bottom: 1px dashed #f1f5f9; font-size: 10pt; }
+  .info-row:last-child { border-bottom: none; }
+  .info-lbl  { color: #64748b; font-weight: 700; font-size: 8.5pt; font-family: Arial, sans-serif; text-transform: uppercase; min-width: 120px; }
+  .info-val  { color: #1e293b; font-weight: 600; }
+
+  .sal-box {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .sal-label  { font-family: Arial, sans-serif; font-size: 9pt; font-weight: 700; color: #1e40af; text-transform: uppercase; letter-spacing: .06em; }
+  .sal-amount { font-family: Arial, sans-serif; font-size: 16pt; font-weight: 700; color: #1d4ed8; }
+  .sal-note   { font-size: 8pt; color: #64748b; font-family: Arial, sans-serif; margin-top: 2px; }
+
+  .sig-section { margin-top: 28px; padding-top: 18px; border-top: 2px solid #e2e8f0; }
+  .sig-title { font-family: Arial, sans-serif; font-size: 9pt; font-weight: 700; color: #0d47a1; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 18px; }
+  .sig-grid  { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 18px; }
+  .sig-line  { border-top: 1px solid #94a3b8; margin: 36px 0 6px; }
+  .sig-name  { font-weight: 700; font-size: 10pt; font-family: Arial, sans-serif; color: #1e293b; }
+  .sig-role  { font-size: 8.5pt; color: #64748b; font-family: Arial, sans-serif; }
+  .sig-date  { font-size: 8.5pt; color: #64748b; font-family: Arial, sans-serif; margin-top: 4px; }
+
+  .ct-footer {
+    background: #f1f5f9;
+    padding: 8px 32px;
+    font-size: 8pt;
+    color: #94a3b8;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    border-top: 1px solid #e2e8f0;
+  }
+</style>
+</head>
+<body>
+
+<div style="max-width:720px;margin:0 auto">
+  <a href="hr-portal.html" class="back-link">← Back to HR Portal</a>
+  <div class="preview-label">
+    <div class="badge-demo">📋 Sample Contract Preview</div><br>
+    <strong>This is how employment contracts are generated</strong> — click <strong>📋 Contract</strong> on any employee row or from their profile modal.
+    Opens print-ready; save as PDF or print directly.
+  </div>
+</div>
+
+<div class="doc">
+
+  <div class="lh">
+    <div class="lh-brand">
+      <div class="lh-logo">☕</div>
+      <div>
+        <div class="lh-name">Mullege Coffee Exporter Plc</div>
+        <div class="lh-sub">Addis Ababa, Ethiopia &nbsp;·&nbsp; info@mullege.com &nbsp;·&nbsp; Trade License: MUL-EXP</div>
+      </div>
+    </div>
+    <div class="lh-meta">
+      <strong>EMPLOYMENT CONTRACT</strong><br>
+      Ref: MUL-0007/EMP/2026<br>
+      Date: 17 June 2026
+    </div>
+  </div>
+
+  <div class="ct-title-bar">
+    <div class="ct-title">Individual Employment Contract</div>
+    <div class="ct-ref">Issued pursuant to Ethiopian Labour Proclamation No. 1156/2019</div>
+  </div>
+
+  <div class="ct-body">
+
+    <p>This Individual Employment Contract ("Contract") is entered into on <strong>17 June 2026</strong> between the parties identified below, and sets out the terms and conditions of employment agreed upon by both parties.</p>
+
+    <div class="section">Article 1 — Parties</div>
+    <table class="parties">
+      <tr>
+        <td class="party-head">Employer</td>
+        <td><strong>Mullege Coffee Exporter Plc</strong><br>Registered Office: Addis Ababa, Ethiopia<br>Trade License No.: MUL-EXP | TIN: ____________________</td>
+      </tr>
+      <tr>
+        <td class="party-head">Employee</td>
+        <td><strong>Abebe Kebede Worku</strong><br>
+          Employee ID: MUL-0007 &nbsp;|&nbsp; Sex: Male<br>
+          Address: Bole Sub-city, Addis Ababa<br>
+          Phone: +251 91 234 5678
+        </td>
+      </tr>
+    </table>
+
+    <div class="section">Article 2 — Employment Details</div>
+    <div class="info-box">
+      <div class="info-grid">
+        <div>
+          <div class="info-row"><span class="info-lbl">Position</span><span class="info-val">Senior Accountant</span></div>
+          <div class="info-row"><span class="info-lbl">Department</span><span class="info-val">Finance</span></div>
+          <div class="info-row"><span class="info-lbl">Contract Type</span><span class="info-val">Indefinite Period (Permanent)</span></div>
+        </div>
+        <div>
+          <div class="info-row"><span class="info-lbl">Start Date</span><span class="info-val">15 March 2019</span></div>
+          <div class="info-row"><span class="info-lbl">Work Location</span><span class="info-val">Addis Ababa, Ethiopia</span></div>
+          <div class="info-row"><span class="info-lbl">Status</span><span class="info-val">Active</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">Article 3 — Probation Period</div>
+    <p>The Employee shall serve a probationary period of <strong>60 (Sixty) working days</strong> commencing from the Start Date specified in Article 2. During the probationary period, either party may terminate this Contract without notice and without payment of severance. Upon successful completion of the probationary period, the Employee's appointment shall be confirmed.</p>
+
+    <div class="section">Article 4 — Remuneration</div>
+    <div class="sal-box">
+      <div>
+        <div class="sal-label">Monthly Gross Salary</div>
+        <div class="sal-amount">ETB 22,500.00</div>
+        <div class="sal-note">Subject to applicable Ethiopian Income Tax and Pension deductions</div>
+      </div>
+      <div style="text-align:right">
+        <div class="sal-label">Payment Method</div>
+        <div style="font-family:Arial,sans-serif;font-size:10pt;font-weight:700;color:#1e293b;margin-top:4px">Bank Transfer</div>
+        <div class="sal-note">Monthly, last working day</div>
+      </div>
+    </div>
+    <p>The salary shall be subject to statutory deductions in accordance with Ethiopian law, including Income Tax (PAYE) and Pension contributions (Employee: 7%, Employer: 11%). Any changes to the salary shall be made in writing and signed by both parties.</p>
+
+    <div class="section">Article 5 — Working Hours</div>
+    <p>The Employee shall work <strong>eight (8) hours per day</strong> and a maximum of <strong>forty-eight (48) hours per week</strong>, in accordance with Article 61 of Labour Proclamation No. 1156/2019. Normal working hours shall be from 08:00 to 17:00, Monday to Saturday, with one (1) hour lunch break. Overtime shall be compensated at the rate prescribed by law.</p>
+
+    <div class="section">Article 6 — Annual Leave</div>
+    <p>The Employee is entitled to <strong>sixteen (16) working days of paid annual leave</strong> per year upon completion of the first year of continuous service, as provided under Article 76 of Labour Proclamation No. 1156/2019. Annual leave entitlement shall accrue at the rate of one (1) additional day per year of service. Leave must be taken at a time agreed with the Employer.</p>
+
+    <div class="section">Article 7 — Duties and Obligations</div>
+    <p>The Employee agrees to: (a) faithfully and diligently perform all duties assigned; (b) comply with all lawful instructions from the Employer; (c) maintain confidentiality of all proprietary and personal information; (d) observe the Employer's internal policies, code of conduct, and safety regulations; and (e) not engage in any conflicting employment without prior written consent.</p>
+
+    <div class="section">Article 8 — Termination</div>
+    <p>This Contract may be terminated by either party giving <strong>one (1) calendar month's written notice</strong>. The Employer may terminate without notice for just cause as defined in Article 27 of Labour Proclamation No. 1156/2019. In the event of termination without just cause, the Employee shall be entitled to severance pay as prescribed by applicable law.</p>
+
+    <div class="section">Article 9 — Governing Law</div>
+    <p>This Contract shall be governed by the laws of the Federal Democratic Republic of Ethiopia. Any dispute shall first be referred to internal HR mediation, then to the competent Labour Relations Board or court of jurisdiction in Addis Ababa.</p>
+
+    <div class="sig-section">
+      <div class="sig-title">Signatures — Agreement by Both Parties</div>
+      <p style="font-size:10pt;margin-bottom:20px">By signing below, both parties acknowledge that they have read, understood, and agree to all terms and conditions set forth in this Employment Contract.</p>
+      <div class="sig-grid">
+        <div>
+          <div class="sig-line"></div>
+          <div class="sig-name">Abebe Kebede Worku</div>
+          <div class="sig-role">Employee — Senior Accountant</div>
+          <div class="sig-date">Date: ____________________</div>
+        </div>
+        <div>
+          <div class="sig-line"></div>
+          <div class="sig-name">____________________</div>
+          <div class="sig-role">General Manager — Mullege Coffee Exporter Plc</div>
+          <div class="sig-date">Date: ____________________</div>
+        </div>
+        <div>
+          <div class="sig-line"></div>
+          <div class="sig-name">____________________</div>
+          <div class="sig-role">HR Manager — Mullege Coffee Exporter Plc</div>
+          <div class="sig-date">Date: ____________________</div>
+        </div>
+        <div>
+          <div class="sig-line"></div>
+          <div class="sig-name">____________________</div>
+          <div class="sig-role">Witness</div>
+          <div class="sig-date">Date: ____________________</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="ct-footer">
+    Mullege Coffee Exporter Plc &nbsp;·&nbsp; Addis Ababa, Ethiopia &nbsp;·&nbsp; Ref: MUL-0007/EMP/2026 &nbsp;·&nbsp; Printed: 17 June 2026
+  </div>
+
+</div>
+
+<button id="theme-toggle" class="theme-toggle" type="button">🌙 <span>Night mode</span></button>
+</body>
+</html>
