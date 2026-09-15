@@ -4,7 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Login — Mullege Coffee Exporter Plc</title>
-<link rel="icon" href="images/mullege-logo.png" type="image/png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="images/mullege-logo.png" type="image/png" sizes="1024x1024">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="scripts/theme.js?v=20260817-3"></script>
 <style>
@@ -47,7 +50,18 @@
   }
 
   .brand { position: relative; z-index: 1; }
-  .brand-logo { font-size: 44px; margin-bottom: 10px; }
+  .brand-logo { margin-bottom: 14px; }
+  .brand-logo-img {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    border-radius: 16px;
+    background: #ffffff;
+    padding: 4px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.28), 0 0 0 2px rgba(255,255,255,.35);
+    display: block;
+    image-rendering: -webkit-optimize-contrast;
+  }
   .brand-name { font-size: 1.45rem; font-weight: 700; color: #fff; line-height: 1.2; }
   .brand-sub  { font-size: 0.82rem; color: rgba(255,255,255,.65); margin-top: 6px; }
   .brand-tag  { display: inline-block; margin-top: 14px; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); border-radius: 99px; padding: 4px 14px; font-size: 0.72rem; font-weight: 600; color: #fff; letter-spacing: .08em; text-transform: uppercase; }
@@ -244,7 +258,9 @@
 <!-- LEFT PANEL -->
 <div class="left-panel">
   <div class="brand">
-    <div class="brand-logo">☕</div>
+    <div class="brand-logo">
+      <img src="images/mullege-logo.png" alt="Mullege Coffee Exporter Plc Logo" class="brand-logo-img" width="68" height="68" referrerPolicy="no-referrer">
+    </div>
     <div class="brand-name">Mullege Coffee<br>Exporter Plc</div>
     <div class="brand-sub">Addis Ababa, Ethiopia · Internal Portal</div>
     <div class="brand-tag">🔐 Secure Staff Access</div>

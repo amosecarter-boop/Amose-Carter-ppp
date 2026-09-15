@@ -1,0 +1,431 @@
+/**
+ * Mullege Coffee Exporter Plc - Portal Internationalization (i18n)
+ * Supports seamless switching between English and Amharic.
+ */
+(function (root, factory) {
+    if (typeof module === 'object' && module.exports) {
+        module.exports = factory();
+    } else {
+        root.MullegeI18n = factory();
+    }
+}(typeof self !== 'undefined' ? self : this, function () {
+    'use strict';
+
+    const STORAGE_KEY = 'mullege_lang';
+
+    const DICTIONARY = {
+        en: {
+            lang_toggle_btn: 'አማርኛ',
+            lang_toggle_title: 'Switch to Amharic / ወደ አማርኛ ቀይር',
+            lang_badge: 'AM',
+
+            // Navigation
+            nav_home: 'Home',
+            nav_coffee: 'Our Coffee',
+            nav_leave: 'Leave Calc',
+            nav_translit: 'Transliterator',
+            nav_hr: 'HR Portal',
+            nav_attendance: 'Attendance',
+            nav_contact: 'Contact',
+
+            // Header titles & subtitles
+            hero_index_title: 'Mullege Coffee Exporter Plc',
+            hero_index_sub: "Connecting Ethiopia's finest coffee with the world through passion, integrity, and decades of experience.",
+            hero_coffee_title: 'Our Coffee',
+            hero_coffee_sub: "Explore Mullege Coffee Exporter Plc's premium selection of Ethiopian coffee beans.",
+            hero_leave_title: 'Annual Leave Calculator',
+            hero_leave_sub: 'Paste names and Ethiopian start dates to compute leave across fiscal years.',
+            hero_translit_title: 'Amharic → English Name Transliterator',
+            hero_translit_sub: 'Scheme: simplified English‑friendly (e.g., ሀ→ha, ሸ→sh, ጠ→t).',
+            hero_hr_title: 'Human Resources Portal',
+            hero_hr_sub: 'Internal employee management system — Mullege Coffee Exporter Plc',
+            hero_attendance_title: 'Attendance Tracker',
+            hero_attendance_sub: 'Daily check-in log, monthly summaries, and leave balance — Mullege Coffee Exporter Plc',
+            hero_contact_title: 'Contact Us',
+            hero_contact_sub: "We'd love to hear from you. Reach out for inquiries, partnerships, or support.",
+            hero_idcard_title: 'Mullege PLC — Employee ID Card Studio',
+            hero_idcard_sub: 'Official Redesigned Bilingual ID Badges (CR80 Standard · 85.6 × 54 mm)',
+
+            // Landing Page Content
+            about_title: '☕ About Mullege Plc',
+            about_desc: "Mullege Coffee Exporter Plc is one of Ethiopia's leading coffee exporters, headquartered in Addis Ababa. We source premium beans from the world-renowned growing regions of Yirgacheffe, Sidamo, Harrar, Limu, Guji, and Kochere — delivering exceptional Ethiopian coffee to buyers across the globe.",
+            quick_links_title: '🔗 Quick Links',
+            ql_browse_title: 'Browse Coffees',
+            ql_browse_sub: 'Explore our premium Ethiopian coffee selection',
+            ql_leave_title: 'Leave Calculator',
+            ql_leave_sub: 'Compute annual leave across Ethiopian fiscal years',
+            ql_translit_title: 'Name Transliterator',
+            ql_translit_sub: 'Amharic ↔ English name conversion tool',
+            ql_hr_title: 'HR Employee Portal',
+            ql_hr_sub: 'Manage and export employee records',
+            ql_attendance_title: 'Attendance Tracker',
+            ql_attendance_sub: 'Monitor employee attendance and punch records',
+            ql_contact_title: 'Contact Us',
+            ql_contact_sub: 'Send us a message or find our location',
+
+            // Our Coffee Page
+            coffee_sec_title: '☕ Our Premium Coffee Selection',
+            coffee_yirgacheffe: 'Ethiopian Yirgacheffe',
+            coffee_yirgacheffe_desc: 'Known for its bright acidity and floral aroma, Yirgacheffe is a top choice for coffee connoisseurs.',
+            coffee_sidamo: 'Ethiopian Sidamo',
+            coffee_sidamo_desc: 'A medium-bodied coffee with a sweet, citrusy flavor and a delicate floral fragrance.',
+            coffee_harrar: 'Ethiopian Harrar',
+            coffee_harrar_desc: 'Harrar is known for its bold body, wine-like finish, and complex fruity notes.',
+            coffee_limu: 'Ethiopian Limu',
+            coffee_limu_desc: 'Limu produces a balanced, sweet cup with mild wine-like acidity and rich spice undertones.',
+            coffee_guji: 'Ethiopian Guji',
+            coffee_guji_desc: 'Guji coffee offers vibrant complex profiles with intense tropical fruit and sweet jasmine aroma.',
+            coffee_kochere: 'Ethiopian Kochere',
+            coffee_kochere_desc: 'Kochere coffees exhibit crisp citrus sweetness, clean peach notes, and tea-like floral delicacy.',
+
+            // Contact Page
+            contact_send_title: '✉️ Send Us a Message',
+            contact_name_label: 'Your Name',
+            contact_email_label: 'Email Address',
+            contact_msg_label: 'Message',
+            contact_btn_send: '📨 Send Message',
+            contact_info_title: '📍 Our Information',
+            contact_lbl_company: 'Company',
+            contact_lbl_address: 'Address',
+            contact_val_address: 'Addis Ababa, Ethiopia',
+            contact_lbl_phone: 'Phone',
+            contact_lbl_email: 'Email',
+            contact_lbl_hours: 'Working Hours',
+            contact_val_hours: 'Mon – Fri: 8:30 AM – 5:30 PM (EAT)',
+
+            // Footer
+            footer_copyright: '© 2025 Mullege Coffee Exporter Plc. All Rights Reserved.'
+        },
+        am: {
+            lang_toggle_btn: 'English',
+            lang_toggle_title: 'Switch to English / ወደ እንግሊዝኛ ቀይር',
+            lang_badge: 'EN',
+
+            // Navigation
+            nav_home: 'መነሻ',
+            nav_coffee: 'የእኛ ቡና',
+            nav_leave: 'የፈቃድ ማስያ',
+            nav_translit: 'ስም መተርጎሚያ',
+            nav_hr: 'የሰው ኃይል',
+            nav_attendance: 'መገኘት',
+            nav_contact: 'ያግኙን',
+
+            // Header titles & subtitles
+            hero_index_title: 'ሙለገ የቡና ላኪ ኃ/የተ/የግ/ማህበር',
+            hero_index_sub: 'የኢትዮጵያን ምርጥ ቡና በፍቅር፣ በታማኝነት እና በብዙ ዓመታት ልምድ ለዓለም እናቀርባለን።',
+            hero_coffee_title: 'የእኛ ምርጥ ቡና',
+            hero_coffee_sub: 'የሙለገ ቡና ላኪ ኃ/የተ/የግ/ማህበርን ምርጥ የኢትዮጵያ ቡና ዝርያዎችን ያስሱ።',
+            hero_leave_title: 'የዓመታዊ ፈቃድ ማስያ',
+            hero_leave_sub: 'የሰራተኞችን ስም እና የስራ መጀመሪያ ቀን በማስገባት የበጀት ዓመት ፈቃድ ያሰሉ።',
+            hero_translit_title: 'የአማርኛ → እንግሊዝኛ ስም መተርጎሚያ',
+            hero_translit_sub: 'ስልት፡ ለቀላል እንግሊዝኛ አጠቃቀም የተመቻቸ (ምሳሌ፡ ሀ→ha፣ ሸ→sh፣ ጠ→t)።',
+            hero_hr_title: 'የሰው ኃይል አስተዳደር ፖርታል',
+            hero_hr_sub: 'የውስጥ ሰራተኞች አስተዳደር ስርዓት — ሙለገ የቡና ላኪ ኃ/የተ/የግ/ማህበር',
+            hero_attendance_title: 'የሰራተኞች የመገኘት መዝገብ',
+            hero_attendance_sub: 'ዕለታዊ የመግቢያ መዝገብ፣ ወርሃዊ ማጠቃለያ እና የፈቃድ ቀሪ — ሙለገ የቡና ላኪ ኃ/የተ/የግ/ማህበር',
+            hero_contact_title: 'ያግኙን',
+            hero_contact_sub: 'ከእርስዎ መስማት እንፈልጋለን። ለጥያቄዎች፣ ለአጋርነት ወይም ለእርዳታ ያነጋግሩን።',
+            hero_idcard_title: 'ሙለገ ኃ/የተ/የግ/ማህበር — የሰራተኞች መታወቂያ ካርድ ስቱዲዮ',
+            hero_idcard_sub: 'ይፋዊ የሰራተኞች ባይሊንጓል መታወቂያ ካርዶች (CR80 ስታንዳርድ · 85.6 × 54 ሚሜ)',
+
+            // Landing Page Content
+            about_title: '☕ ስለ ሙለገ ኃ/የተ/የግ/ማህበር',
+            about_desc: 'ሙለገ የቡና ላኪ ኃ/የተ/የግ/ማህበር ዋና መሥሪያ ቤቱ በአዲስ አበባ የሚገኝ ቀዳሚ የኢትዮጵያ የቡና ላኪ ድርጅት ነው። ከታዋቂዎቹ የይርጋጨፌ፣ ሲዳሞ፣ ሐረር፣ ሊሙ፣ ጉጂ እና ቆጨሬ ቡና አብቃይ አካባቢዎች ጥራት ያላቸውን ቡናዎች በማሰባሰብ ለዓለም ገበያ እናቀርባለን።',
+            quick_links_title: '🔗 ፈጣን ማገናኛዎች',
+            ql_browse_title: 'ቡናዎችን ይመልከቱ',
+            ql_browse_sub: 'ምርጥ የኢትዮጵያ የቡና ዝርያዎቻችንን ያስሱ',
+            ql_leave_title: 'የዓመታዊ ፈቃድ ማስያ',
+            ql_leave_sub: 'በኢትዮጵያ የበጀት ዓመታት የዓመታዊ ፈቃድን ያሰሉ',
+            ql_translit_title: 'የስም መተርጎሚያ',
+            ql_translit_sub: 'የአማርኛ ↔ እንግሊዝኛ ስም መቀየሪያ መሳሪያ',
+            ql_hr_title: 'የሰው ኃይል ሰራተኞች ፖርታል',
+            ql_hr_sub: 'የሰራተኞችን መረጃ ያስተዳድሩ እና ወደ ውጭ ይላኩ',
+            ql_attendance_title: 'የመገኘት መከታተያ',
+            ql_attendance_sub: 'የሰራተኞች የመግቢያ ሰዓት እና የክትትል መዝገብ',
+            ql_contact_title: 'ያግኙን',
+            ql_contact_sub: 'መልእክት ይላኩልን ወይም አድራሻችንን ያግኙ',
+
+            // Our Coffee Page
+            coffee_sec_title: '☕ ምርጥ የኢትዮጵያ የቡና ምርጫዎቻችን',
+            coffee_yirgacheffe: 'የይርጋጨፌ ቡና',
+            coffee_yirgacheffe_desc: 'በደማቅ አሲዳማነቱና በአበባ መዓዛው የሚታወቀው ይርጋጨፌ ለቡና ወዳጆች ተመራጭ ምርት ነው።',
+            coffee_sidamo: 'የሲዳሞ ቡና',
+            coffee_sidamo_desc: 'መካከለኛ አካል ያለው፣ ጣፋጭ የሎሚ ጣዕምና ረቂቅ የአበባ መዓዛ ያለው ምርጥ ቡና ነው።',
+            coffee_harrar: 'የሐረር ቡና',
+            coffee_harrar_desc: 'ሐረር በጠንካራ ገጽታው፣ የወይን አጨራረስ ጣዕሙና ውስብስብ የፍራፍሬ ማስታወሻዎቹ ይታወቃል።',
+            coffee_limu: 'የሊሙ ቡና',
+            coffee_limu_desc: 'ሊሙ ሚዛናዊ ጣፋጭነት፣ መካከለኛ የወይን መሰል ጣዕም እና ቅመም አዘል መዓዛ ያቀርባል።',
+            coffee_guji: 'የጉጂ ቡና',
+            coffee_guji_desc: 'የጉጂ ቡና ሕያው የሆነ የትሮፒካል ፍራፍሬዎችና የጣፋጭ ጃስሚን መዓዛ ይዞ የተዘጋጀ ነው።',
+            coffee_kochere: 'የቆጨሬ ቡና',
+            coffee_kochere_desc: 'የቆጨሬ ቡና ጥርት ያለ የሎሚ ጣፋጭነት፣ የኮክ ጣዕምና የሻይ ቅጠል መሰል ረቂቅ መዓዛ አለው።',
+
+            // Contact Page
+            contact_send_title: '✉️ መልእክት ይላኩልን',
+            contact_name_label: 'ሙሉ ስም',
+            contact_email_label: 'የኢሜይል አድራሻ',
+            contact_msg_label: 'መልእክት',
+            contact_btn_send: '📨 መልእክት ላክ',
+            contact_info_title: '📍 አድራሻችን',
+            contact_lbl_company: 'ድርጅት',
+            contact_lbl_address: 'አድራሻ',
+            contact_val_address: 'አዲስ አበባ፣ ኢትዮጵያ',
+            contact_lbl_phone: 'ስልክ',
+            contact_lbl_email: 'ኢሜይል',
+            contact_lbl_hours: 'የስራ ሰዓት',
+            contact_val_hours: 'ከሰኞ – አርብ፡ ከጠዋቱ 2:30 – ከሰዓት 11:30',
+
+            // Footer
+            footer_copyright: '© 2025 ሙለገ የቡና ላኪ ኃ/የተ/የግ/ማህበር። መብቱ በሕግ የተጠበቀ ነው።'
+        }
+    };
+
+    let currentLang = 'en';
+
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === 'am' || saved === 'en') {
+            currentLang = saved;
+        }
+    } catch (e) {
+        // localStorage restricted or not available
+    }
+
+    function t(key, lang) {
+        const l = lang || currentLang;
+        if (DICTIONARY[l] && DICTIONARY[l][key] !== undefined) {
+            return DICTIONARY[l][key];
+        }
+        if (DICTIONARY.en && DICTIONARY.en[key] !== undefined) {
+            return DICTIONARY.en[key];
+        }
+        return key;
+    }
+
+    function updateDOM() {
+        document.documentElement.lang = currentLang;
+        if (document.body) {
+            document.body.classList.toggle('lang-am', currentLang === 'am');
+        }
+
+        // Update all toggle buttons
+        const toggles = document.querySelectorAll('#lang-toggle, .header-lang-toggle, [data-action="toggle-lang"]');
+        toggles.forEach(btn => {
+            btn.setAttribute('aria-label', t('lang_toggle_title'));
+            btn.setAttribute('title', t('lang_toggle_title'));
+            btn.innerHTML = `<span class="lang-flag">🌐</span> <span class="lang-label">${t('lang_toggle_btn')}</span> <span class="lang-pill">${t('lang_badge')}</span>`;
+        });
+
+        // 1. Elements with explicit data-i18n attribute
+        const i18nElements = document.querySelectorAll('[data-i18n]');
+        i18nElements.forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (key) {
+                const translation = t(key);
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.placeholder = translation;
+                } else {
+                    el.textContent = translation;
+                }
+            }
+        });
+
+        // 2. Navigation items
+        const navMap = [
+            { path: 'index.html', key: 'nav_home' },
+            { path: 'our-coffee.html', key: 'nav_coffee' },
+            { path: 'leave.html', key: 'nav_leave' },
+            { path: 'translate.html', key: 'nav_translit' },
+            { path: 'hr-portal.html', key: 'nav_hr' },
+            { path: 'attendance.html', key: 'nav_attendance' },
+            { path: 'contact.html', key: 'nav_contact' }
+        ];
+
+        document.querySelectorAll('nav a').forEach(a => {
+            const href = a.getAttribute('href');
+            if (!href) return;
+            const match = navMap.find(item => href.includes(item.path));
+            if (match) {
+                a.textContent = t(match.key);
+            }
+        });
+
+        // 3. Header Hero Text depending on current page
+        const headerH1 = document.querySelector('header h1');
+        const headerP = document.querySelector('header .hero-content p') || document.querySelector('header p');
+        const pathname = window.location.pathname;
+
+        if (headerH1 && headerP) {
+            if (pathname.includes('our-coffee.html')) {
+                headerH1.textContent = t('hero_coffee_title');
+                headerP.textContent = t('hero_coffee_sub');
+            } else if (pathname.includes('leave.html')) {
+                headerH1.textContent = t('hero_leave_title');
+                headerP.textContent = t('hero_leave_sub');
+            } else if (pathname.includes('translate.html')) {
+                headerH1.textContent = t('hero_translit_title');
+                headerP.textContent = t('hero_translit_sub');
+            } else if (pathname.includes('hr-portal.html')) {
+                headerH1.textContent = t('hero_hr_title');
+                headerP.textContent = t('hero_hr_sub');
+            } else if (pathname.includes('attendance.html')) {
+                headerH1.textContent = t('hero_attendance_title');
+                headerP.textContent = t('hero_attendance_sub');
+            } else if (pathname.includes('contact.html')) {
+                headerH1.textContent = t('hero_contact_title');
+                headerP.textContent = t('hero_contact_sub');
+            } else if (pathname.includes('id-card.html')) {
+                headerH1.textContent = t('hero_idcard_title');
+                headerP.textContent = t('hero_idcard_sub');
+            } else {
+                // Default landing page
+                headerH1.textContent = t('hero_index_title');
+                headerP.textContent = t('hero_index_sub');
+            }
+        }
+
+        // 4. Landing Page Sections (index.html)
+        const aboutH2 = document.querySelector('main .content-card:first-of-type h2');
+        if (aboutH2 && (aboutH2.textContent.includes('About Mullege') || aboutH2.textContent.includes('ስለ ሙለገ'))) {
+            aboutH2.textContent = t('about_title');
+        }
+        const aboutP = document.querySelector('main .content-card:first-of-type p');
+        if (aboutP && (aboutP.textContent.includes('Mullege Coffee Exporter Plc is') || aboutP.textContent.includes('ሙለገ የቡና ላኪ'))) {
+            aboutP.textContent = t('about_desc');
+        }
+
+        const quickLinksH2 = document.querySelector('main .content-card:nth-of-type(2) h2');
+        if (quickLinksH2 && (quickLinksH2.textContent.includes('Quick Links') || quickLinksH2.textContent.includes('ፈጣን ማገናኛዎች'))) {
+            quickLinksH2.textContent = t('quick_links_title');
+        }
+
+        // Landing Quick Link Cards
+        const cardConfigs = [
+            { href: 'our-coffee.html', title: 'ql_browse_title', sub: 'ql_browse_sub' },
+            { href: 'leave.html', title: 'ql_leave_title', sub: 'ql_leave_sub' },
+            { href: 'translate.html', title: 'ql_translit_title', sub: 'ql_translit_sub' },
+            { href: 'hr-portal.html', title: 'ql_hr_title', sub: 'ql_hr_sub' },
+            { href: 'attendance.html', title: 'ql_attendance_title', sub: 'ql_attendance_sub' },
+            { href: 'contact.html', title: 'ql_contact_title', sub: 'ql_contact_sub' }
+        ];
+
+        document.querySelectorAll('.quick-link-card').forEach(card => {
+            const href = card.getAttribute('href');
+            if (!href) return;
+            const match = cardConfigs.find(c => href.includes(c.href));
+            if (match) {
+                const h3 = card.querySelector('h3');
+                const p = card.querySelector('p');
+                if (h3) h3.textContent = t(match.title);
+                if (p) p.textContent = t(match.sub);
+            }
+        });
+
+        // 5. Our Coffee Cards
+        if (pathname.includes('our-coffee.html')) {
+            const coffeeH2 = document.querySelector('.content-card h2');
+            if (coffeeH2) coffeeH2.textContent = t('coffee_sec_title');
+
+            const coffeeItems = [
+                { name: 'Yirgacheffe', titleKey: 'coffee_yirgacheffe', descKey: 'coffee_yirgacheffe_desc' },
+                { name: 'Sidamo', titleKey: 'coffee_sidamo', descKey: 'coffee_sidamo_desc' },
+                { name: 'Harrar', titleKey: 'coffee_harrar', descKey: 'coffee_harrar_desc' },
+                { name: 'Limu', titleKey: 'coffee_limu', descKey: 'coffee_limu_desc' },
+                { name: 'Guji', titleKey: 'coffee_guji', descKey: 'coffee_guji_desc' },
+                { name: 'Kochere', titleKey: 'coffee_kochere', descKey: 'coffee_kochere_desc' }
+            ];
+
+            document.querySelectorAll('.coffee-card').forEach(card => {
+                const h3 = card.querySelector('h3');
+                const p = card.querySelector('p');
+                if (!h3 || !p) return;
+                const match = coffeeItems.find(item => h3.textContent.includes(item.name));
+                if (match) {
+                    h3.textContent = t(match.titleKey);
+                    p.textContent = t(match.descKey);
+                }
+            });
+        }
+
+        // 6. Contact Page Form & Info
+        if (pathname.includes('contact.html')) {
+            const formH2 = document.querySelector('.contact-grid > section:first-child h2');
+            if (formH2) formH2.textContent = t('contact_send_title');
+            const infoH2 = document.querySelector('.contact-grid > section:last-child h2');
+            if (infoH2) infoH2.textContent = t('contact_info_title');
+
+            const sendBtn = document.querySelector('#contact-form button[type="submit"]');
+            if (sendBtn) sendBtn.textContent = t('contact_btn_send');
+
+            const nameLabel = document.querySelector('label[for="c-name"]');
+            if (nameLabel) nameLabel.textContent = t('contact_name_label');
+            const emailLabel = document.querySelector('label[for="c-email"]');
+            if (emailLabel) emailLabel.textContent = t('contact_email_label');
+            const msgLabel = document.querySelector('label[for="c-message"]');
+            if (msgLabel) msgLabel.textContent = t('contact_msg_label');
+        }
+
+        // 7. Footer
+        const footer = document.querySelector('footer');
+        if (footer) {
+            footer.textContent = t('footer_copyright');
+        }
+    }
+
+    function setLanguage(lang) {
+        if (lang !== 'en' && lang !== 'am') return;
+        currentLang = lang;
+        try {
+            localStorage.setItem(STORAGE_KEY, lang);
+        } catch (e) {
+            // storage error handled
+        }
+        updateDOM();
+        window.dispatchEvent(new CustomEvent('mullege_lang_change', { detail: { lang } }));
+    }
+
+    function toggleLanguage() {
+        const nextLang = currentLang === 'en' ? 'am' : 'en';
+        setLanguage(nextLang);
+    }
+
+    function mountHeaderToggle() {
+        const header = document.querySelector('header');
+        if (!header) return;
+
+        let toggle = document.getElementById('lang-toggle');
+        if (!toggle) {
+            toggle = document.createElement('button');
+            toggle.id = 'lang-toggle';
+            toggle.type = 'button';
+            toggle.className = 'header-lang-toggle';
+            header.insertBefore(toggle, header.firstChild);
+        }
+
+        if (toggle.dataset.bound !== 'true') {
+            toggle.addEventListener('click', function (e) {
+                e.preventDefault();
+                toggleLanguage();
+            });
+            toggle.dataset.bound = 'true';
+        }
+
+        updateDOM();
+    }
+
+    // Initialize as soon as DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', mountHeaderToggle, { once: true });
+    } else {
+        mountHeaderToggle();
+    }
+
+    return {
+        getLanguage: () => currentLang,
+        setLanguage: setLanguage,
+        toggleLanguage: toggleLanguage,
+        t: t,
+        updateDOM: updateDOM,
+        mountHeaderToggle: mountHeaderToggle
+    };
+}));

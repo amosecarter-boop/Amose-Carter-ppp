@@ -496,31 +496,6 @@ document.addEventListener('DOMContentLoaded', () => {
         form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
     );
 
-    // =========================================================
-    // TABLE ACTIONS — VIEW / EDIT / DELETE
-    // =========================================================
-    document.querySelector('#employee-table tbody')?.addEventListener('click', (e) => {
-        const btn = e.target.closest('button');
-        if (!btn) return;
-        const row = btn.closest('tr');
-        const id  = parseInt(row.dataset.id);
-        const emp = employees.find(e => e.id === id);
-        if (!emp) return;
-
-        if (btn.classList.contains('view-btn')) {
-            openModal(emp);
-        }
-
-        if (btn.classList.contains('idcard-btn')) {
-            if (window.MullegeIDCard && window.MullegeIDCard.openModal) {
-                window.MullegeIDCard.openModal(emp, false);
-            }
-        }
-
-        if (btn.classList.contains('contract-btn')) {
-            generateContract(emp);
-        }
-
     const editEmployee = (emp) => {
         if (!emp) return;
         editingId = emp.id;
@@ -1550,7 +1525,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <!-- ── HEADER ── -->
   <div class="ps-header">
     <div class="ps-brand">
-      <div class="ps-logo">☕</div>
+      <div class="ps-logo"><img src="images/mullege-logo.png" alt="Mullege Logo" style="width:34px;height:34px;object-fit:contain;border-radius:6px;background:#fff;padding:2px;display:block;"></div>
       <div>
         <div class="ps-company">Mullege Coffee Exporter Plc</div>
         <div class="ps-address">Addis Ababa, Ethiopia &nbsp;·&nbsp; info@mullege.com</div>
@@ -2056,7 +2031,7 @@ function generateContract(emp) {
   <!-- Letterhead -->
   <div style="background:linear-gradient(135deg,#0d47a1 0%,#1565c0 55%,#1976d2 100%);color:#fff;padding:22px 32px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
     <div style="display:flex;align-items:center;gap:14px">
-      <div style="font-size:32px">☕</div>
+      <div style="display:flex;align-items:center"><img src="images/mullege-logo.png" alt="Mullege Logo" style="width:40px;height:40px;object-fit:contain;border-radius:8px;background:#fff;padding:3px;box-shadow:0 2px 6px rgba(0,0,0,0.2);"></div>
       <div>
         <div style="font-size:15pt;font-weight:700;font-family:Arial,sans-serif;letter-spacing:-.2px">Mullege Coffee Exporter Plc</div>
         <div style="font-size:8.5pt;opacity:.85;margin-top:3px;font-family:Arial,sans-serif">Addis Ababa, Ethiopia &nbsp;·&nbsp; info@mullege.com &nbsp;·&nbsp; Trade License: MUL-EXP</div>
