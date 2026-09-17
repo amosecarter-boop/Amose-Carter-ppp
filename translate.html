@@ -12,9 +12,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Noto+Sans+Ethiopic&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20260817-3">
   <script src="scripts/theme.js?v=20260817-3"></script>
+  <script src="scripts/i18n.js?v=20260917-2"></script>
+  <script src="scripts/scroll-to-top.js?v=20260917-1"></script>
 </head>
 <body>
   <header>
+    <button id="lang-toggle" class="header-lang-toggle" type="button" aria-label="Switch to Amharic / ወደ አማርኛ ቀይር" title="Switch to Amharic / ወደ አማርኛ ቀይር">
+      <span class="lang-flag">🌐</span> <span class="lang-label">አማርኛ</span> <span class="lang-pill">AM</span>
+    </button>
     <div class="hero-content">
       <img src="images/mullege-logo.png" alt="Mullege Coffee Exporter Plc Logo" class="site-header-logo" width="74" height="74" referrerPolicy="no-referrer">
       <h1 id="tool-title">Amharic → English Name Transliterator</h1>
@@ -30,6 +35,27 @@
     <a href="attendance.html">Attendance</a>
     <a href="contact.html">Contact</a>
   </nav>
+
+  <nav class="breadcrumb-trail no-print" aria-label="Breadcrumb">
+    <div class="breadcrumb-container">
+      <ol class="breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">
+        <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a href="index.html" itemprop="item">
+            <span class="breadcrumb-icon">🏠</span>
+            <span itemprop="name" data-i18n="bc_home">Home</span>
+          </a>
+          <meta itemprop="position" content="1">
+        </li>
+        <li class="breadcrumb-separator" aria-hidden="true">›</li>
+        <li class="breadcrumb-item active" aria-current="page" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <span itemprop="name" data-i18n="bc_translit">Transliterator</span>
+          <meta itemprop="position" content="2">
+        </li>
+      </ol>
+      <span class="breadcrumb-badge"><span data-i18n="bc_badge_translit">Linguistic Tool</span></span>
+    </div>
+  </nav>
+
   <main class="container">
     <section class="content-card">
       <h2>🔤 Transliterate Names</h2>
@@ -76,6 +102,11 @@
   </footer>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script src="scripts/transliterator.js"></script>
+  <button id="scroll-to-top" class="scroll-to-top" type="button" aria-label="Scroll to top" title="Scroll to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
   <button id="theme-toggle" class="theme-toggle" type="button">🌙 <span>Night mode</span></button>
 </body>
 </html>

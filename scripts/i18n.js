@@ -94,7 +94,36 @@
             contact_val_hours: 'Mon – Fri: 8:30 AM – 5:30 PM (EAT)',
 
             // Footer
-            footer_copyright: '© 2025 Mullege Coffee Exporter Plc. All Rights Reserved.'
+            footer_copyright: '© 2025 Mullege Coffee Exporter Plc. All Rights Reserved.',
+
+            // Breadcrumbs
+            bc_home: 'Home',
+            bc_root: 'Home',
+            bc_portal_root: 'Portal Overview',
+            bc_coffee: 'Our Coffee',
+            bc_leave: 'Leave Calculator',
+            bc_translit: 'Transliterator',
+            bc_hr: 'HR Portal',
+            bc_attendance: 'Attendance Tracker',
+            bc_contact: 'Contact Us',
+            bc_idcard: 'ID Card Studio',
+            bc_tab_dashboard: 'Dashboard',
+            bc_tab_employees: 'Employees',
+            bc_tab_add_edit: 'Add / Edit',
+            bc_tab_id_cards: 'ID Badges',
+            bc_tab_departments: 'Departments',
+            bc_tab_performance: 'Performance',
+            bc_tab_leave_requests: 'Leave Requests',
+            bc_tab_payroll: 'Payroll',
+            bc_badge_overview: 'Portal Overview',
+            bc_badge_coffee: 'Coffee Selection',
+            bc_badge_leave: 'HR Tool',
+            bc_badge_translit: 'Linguistic Tool',
+            bc_badge_management: 'Management',
+            bc_badge_operations: 'Operations',
+            bc_badge_credentials: 'Credentials',
+            bc_badge_inquiries: 'Inquiries',
+            scroll_to_top: 'Scroll to top'
         },
         am: {
             lang_toggle_btn: 'English',
@@ -176,7 +205,36 @@
             contact_val_hours: 'ከሰኞ – አርብ፡ ከጠዋቱ 2:30 – ከሰዓት 11:30',
 
             // Footer
-            footer_copyright: '© 2025 ሙለገ የቡና ላኪ ኃ/የተ/የግ/ማህበር። መብቱ በሕግ የተጠበቀ ነው።'
+            footer_copyright: '© 2025 ሙለገ የቡና ላኪ ኃ/የተ/የግ/ማህበር። መብቱ በሕግ የተጠበቀ ነው።',
+
+            // Breadcrumbs
+            bc_home: 'መነሻ',
+            bc_root: 'መነሻ',
+            bc_portal_root: 'ዋና መነሻ',
+            bc_coffee: 'የእኛ ቡና',
+            bc_leave: 'የፈቃድ ማስያ',
+            bc_translit: 'ስም መተርጎሚያ',
+            bc_hr: 'የሰው ኃይል',
+            bc_attendance: 'የመገኘት መዝገብ',
+            bc_contact: 'ያግኙን',
+            bc_idcard: 'መታወቂያ ካርድ',
+            bc_tab_dashboard: 'ዳሽቦርድ',
+            bc_tab_employees: 'ሰራተኞች',
+            bc_tab_add_edit: 'አክል / አርትዕ',
+            bc_tab_id_cards: 'መታወቂያዎች',
+            bc_tab_departments: 'ክፍሎች',
+            bc_tab_performance: 'አፈፃፀም',
+            bc_tab_leave_requests: 'የፈቃድ ጥያቄዎች',
+            bc_tab_payroll: 'የደመወዝ ክፍያ',
+            bc_badge_overview: 'የፖርታል አጠቃላይ እይታ',
+            bc_badge_coffee: 'የቡና ምርጫ',
+            bc_badge_leave: 'የሰው ኃይል መሣሪያ',
+            bc_badge_translit: 'የቋንቋ መሣሪያ',
+            bc_badge_management: 'አመራር',
+            bc_badge_operations: 'ሥራዎች',
+            bc_badge_credentials: 'መታወቂያ',
+            bc_badge_inquiries: 'መረጃ',
+            scroll_to_top: 'ወደ ላይ ውጣ'
         }
     };
 
@@ -199,7 +257,7 @@
         if (DICTIONARY.en && DICTIONARY.en[key] !== undefined) {
             return DICTIONARY.en[key];
         }
-        return key;
+        return null;
     }
 
     function updateDOM() {
@@ -211,10 +269,21 @@
         // Update all toggle buttons
         const toggles = document.querySelectorAll('#lang-toggle, .header-lang-toggle, [data-action="toggle-lang"]');
         toggles.forEach(btn => {
-            btn.setAttribute('aria-label', t('lang_toggle_title'));
-            btn.setAttribute('title', t('lang_toggle_title'));
-            btn.innerHTML = `<span class="lang-flag">🌐</span> <span class="lang-label">${t('lang_toggle_btn')}</span> <span class="lang-pill">${t('lang_badge')}</span>`;
+            const toggleTitle = t('lang_toggle_title') || 'Switch language';
+            const toggleBtnText = t('lang_toggle_btn') || (currentLang === 'am' ? 'English' : 'አማርኛ');
+            const toggleBadge = t('lang_badge') || (currentLang === 'am' ? 'EN' : 'AM');
+            btn.setAttribute('aria-label', toggleTitle);
+            btn.setAttribute('title', toggleTitle);
+            btn.innerHTML = `<span class="lang-flag">🌐</span> <span class="lang-label">${toggleBtnText}</span> <span class="lang-pill">${toggleBadge}</span>`;
         });
+
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scroll-to-top');
+        if (scrollTopBtn) {
+            const scrollText = t('scroll_to_top') || 'Scroll to top';
+            scrollTopBtn.setAttribute('aria-label', scrollText);
+            scrollTopBtn.setAttribute('title', scrollText);
+        }
 
         // 1. Elements with explicit data-i18n attribute
         const i18nElements = document.querySelectorAll('[data-i18n]');
@@ -222,10 +291,12 @@
             const key = el.getAttribute('data-i18n');
             if (key) {
                 const translation = t(key);
-                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
-                    el.placeholder = translation;
-                } else {
-                    el.textContent = translation;
+                if (translation !== null) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.placeholder = translation;
+                    } else {
+                        el.textContent = translation;
+                    }
                 }
             }
         });
@@ -246,7 +317,8 @@
             if (!href) return;
             const match = navMap.find(item => href.includes(item.path));
             if (match) {
-                a.textContent = t(match.key);
+                const navText = t(match.key);
+                if (navText) a.textContent = navText;
             }
         });
 
@@ -391,18 +463,27 @@
 
     function mountHeaderToggle() {
         const header = document.querySelector('header');
-        if (!header) return;
-
         let toggle = document.getElementById('lang-toggle');
-        if (!toggle) {
-            toggle = document.createElement('button');
-            toggle.id = 'lang-toggle';
-            toggle.type = 'button';
-            toggle.className = 'header-lang-toggle';
-            header.insertBefore(toggle, header.firstChild);
+
+        if (!header) {
+            if (!toggle && document.body) {
+                toggle = document.createElement('button');
+                toggle.id = 'lang-toggle';
+                toggle.type = 'button';
+                toggle.className = 'header-lang-toggle fixed-lang-toggle';
+                document.body.appendChild(toggle);
+            }
+        } else {
+            if (!toggle) {
+                toggle = document.createElement('button');
+                toggle.id = 'lang-toggle';
+                toggle.type = 'button';
+                toggle.className = 'header-lang-toggle';
+                header.insertBefore(toggle, header.firstChild);
+            }
         }
 
-        if (toggle.dataset.bound !== 'true') {
+        if (toggle && toggle.dataset.bound !== 'true') {
             toggle.addEventListener('click', function (e) {
                 e.preventDefault();
                 toggleLanguage();

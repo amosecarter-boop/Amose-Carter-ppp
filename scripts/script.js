@@ -143,6 +143,31 @@ document.addEventListener('DOMContentLoaded', () => {
     const switchTab = (tabId) => {
         tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === tabId));
         panels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+        
+        // Update breadcrumb navigation trail
+        const activeBc = document.getElementById('hr-active-tab-name');
+        if (activeBc) {
+            const tabKeyMap = {
+                'dashboard': { en: 'Dashboard', key: 'bc_tab_dashboard' },
+                'employees': { en: 'Employees', key: 'bc_tab_employees' },
+                'add-edit': { en: 'Add / Edit', key: 'bc_tab_add_edit' },
+                'id-cards': { en: 'ID Badges', key: 'bc_tab_id_cards' },
+                'departments': { en: 'Departments', key: 'bc_tab_departments' },
+                'performance': { en: 'Performance', key: 'bc_tab_performance' },
+                'leave-requests': { en: 'Leave Requests', key: 'bc_tab_leave_requests' },
+                'payroll': { en: 'Payroll', key: 'bc_tab_payroll' }
+            };
+            const item = tabKeyMap[tabId];
+            if (item) {
+                activeBc.setAttribute('data-i18n', item.key);
+                if (window.MullegeI18n && typeof window.MullegeI18n.t === 'function') {
+                    activeBc.textContent = window.MullegeI18n.t(item.key);
+                } else {
+                    activeBc.textContent = item.en;
+                }
+            }
+        }
+
         if (tabId === 'dashboard')   renderDashboard();
         if (tabId === 'employees')   renderTable();
         if (tabId === 'id-cards')    renderIDCardsTab();
@@ -1999,6 +2024,19 @@ ${allSlips}
     const targetTab = queryTab || (hashTab && ['dashboard','employees','add-edit','id-cards','departments','performance','leave-requests','payroll','documents','settings'].includes(hashTab) ? hashTab : null);
     if (targetTab) {
         switchTab(targetTab);
+    }
+
+    const searchQuery = urlParams.get('q') || urlParams.get('search');
+    if (searchQuery) {
+        const searchInput = document.getElementById('search-input');
+        if (searchInput) {
+            searchInput.value = searchQuery;
+            searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+            const empTable = document.getElementById('employee-table');
+            if (empTable) {
+                empTable.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
     }
 
 });
