@@ -14,6 +14,7 @@
   <script src="scripts/theme.js?v=20260817-3"></script>
   <script src="scripts/i18n.js?v=20260917-2"></script>
   <script src="scripts/scroll-to-top.js?v=20260917-1"></script>
+  <script src="scripts/coffee-carousel.js?v=20260917-1" defer></script>
   <style>
     .coffee-tag {
       display: inline-block;
@@ -69,57 +70,277 @@
   </nav>
 
   <main class="container">
+    <!-- Featured Image Carousel: Varieties & Mill Processing -->
+    <section class="coffee-carousel-container" aria-roledescription="carousel" aria-label="Mullege Coffee Varieties and Mill Processing Showcase" tabindex="0">
+      <div class="carousel-header-bar">
+        <h2 class="carousel-header-title">
+          <span>🌿</span>
+          <span data-i18n="carousel_heading">Origins, Varieties & Mill Processing</span>
+        </h2>
+        <div class="carousel-live-counter">
+          <span data-i18n="carousel_slide_label">Slide</span>
+          <span id="carousel-counter-current">1</span> / <span id="carousel-counter-total">5</span>
+        </div>
+      </div>
+
+      <div class="carousel-viewport">
+        <!-- Live region for screen readers -->
+        <div id="carousel-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+        <!-- Navigation Arrows -->
+        <button type="button" class="carousel-arrow prev" aria-label="Previous slide" title="Previous slide">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button type="button" class="carousel-arrow next" aria-label="Next slide" title="Next slide">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <!-- Slides Track -->
+        <div class="carousel-track">
+          <!-- Slide 1: Bita Farm Arabica Cherries -->
+          <div class="carousel-slide active" role="group" aria-roledescription="slide" aria-label="1 of 5">
+            <img src="images/mullege_cherries.jpg" alt="Ripe heirloom Arabica coffee cherries on the tree at Bita Farm, Kaffa" class="carousel-slide-img" referrerPolicy="no-referrer">
+            <div class="carousel-gradient-overlay"></div>
+            <div class="carousel-caption">
+              <span class="carousel-pill-badge">🌱 Bita Estate · Kaffa Heritage</span>
+              <h3 class="carousel-slide-title">Heritage Arabica Cherries at Bita Farm</h3>
+              <p class="carousel-slide-desc">Thriving under ancient indigenous shade trees in Kaffa — the historical birthplace of Arabica coffee. Hand-harvested exclusively at peak crimson ripeness for unmatched floral and cocoa depth.</p>
+              <div class="carousel-meta-chips">
+                <span class="carousel-chip">📍 Kaffa Highland Estate</span>
+                <span class="carousel-chip">⛰ 1,950 – 2,150 MASL</span>
+                <span class="carousel-chip">🍒 100% Hand-Selected Ripe Cherries</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2: Raised Drying Beds -->
+          <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true">
+            <img src="images/mullege_drying_beds.jpg" alt="Natural sun drying on elevated African wooden drying beds in Sidama" class="carousel-slide-img" referrerPolicy="no-referrer">
+            <div class="carousel-gradient-overlay"></div>
+            <div class="carousel-caption">
+              <span class="carousel-pill-badge">☀️ Natural Sun-Cured · Raised Beds</span>
+              <h3 class="carousel-slide-title">Artisanal Sun-Drying in Sidama & Yirgacheffe</h3>
+              <p class="carousel-slide-desc">Hand-sorted whole cherries dry naturally under the Ethiopian sun on elevated African wooden mesh beds. Continuously turned by hand every 30 minutes over 18 to 21 days for fruit concentration.</p>
+              <div class="carousel-meta-chips">
+                <span class="carousel-chip">📍 Gedeo & Sidama Highlands</span>
+                <span class="carousel-chip">⏱ 18 – 21 Days Controlled Curing</span>
+                <span class="carousel-chip">🍓 Concentrated Berry & Sweet Wine Notes</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3: Eco Wet Mill -->
+          <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true">
+            <img src="images/mullege_wet_mill.jpg" alt="Ecological washed coffee processing with crystal spring water channels" class="carousel-slide-img" referrerPolicy="no-referrer">
+            <div class="carousel-gradient-overlay"></div>
+            <div class="carousel-caption">
+              <span class="carousel-pill-badge">💧 Eco Wet Mill · Fully Washed</span>
+              <h3 class="carousel-slide-title">Pristine Spring-Water Washing & Pulpers</h3>
+              <p class="carousel-slide-desc">Our 10 ecological wet mills depulp harvested cherries within hours of arrival using recirculated mountain spring water, followed by density-gravity grading channels and controlled fermentation.</p>
+              <div class="carousel-meta-chips">
+                <span class="carousel-chip">⚙️ 10 Regional Washing Stations</span>
+                <span class="carousel-chip">🌿 Zero Synthetic Discharges</span>
+                <span class="carousel-chip">🍋 Crisp Citrus Acidity & Bergamot Florals</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 4: Q-Grader Liquoring Lab -->
+          <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true">
+            <img src="images/mullege_cupping_lab.jpg" alt="Professional coffee cupping and sensory liquoring lab in Addis Ababa" class="carousel-slide-img" referrerPolicy="no-referrer">
+            <div class="carousel-gradient-overlay"></div>
+            <div class="carousel-caption">
+              <span class="carousel-pill-badge">🔬 Quality Assurance · Q-Grader Lab</span>
+              <h3 class="carousel-slide-title">Sensory Cupping & Lot Defect Calibration</h3>
+              <p class="carousel-slide-desc">Licensed Ethiopian Q-Graders and cupping masters in Addis Ababa evaluate each export lot against strict Specialty Coffee Association protocols for fragrance, uniform moisture, and clean finish.</p>
+              <div class="carousel-meta-chips">
+                <span class="carousel-chip">📍 Addis Ababa Central Laboratory</span>
+                <span class="carousel-chip">🏆 SCA Specialty Protocol 85+</span>
+                <span class="carousel-chip">🔍 Moisture & Water Activity Certified</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 5: Export Grade 1 Green Arabica -->
+          <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true">
+            <img src="images/mullege_green_beans.jpg" alt="Premium jade-green specialty Arabica raw coffee beans ready for export" class="carousel-slide-img" referrerPolicy="no-referrer">
+            <div class="carousel-gradient-overlay"></div>
+            <div class="carousel-caption">
+              <span class="carousel-pill-badge">📦 Export Grade 1 · Worldwide Logistics</span>
+              <h3 class="carousel-slide-title">Precision Color-Sorted Green Arabica</h3>
+              <p class="carousel-slide-desc">Final optical sorting and destoning across 3 Addis Ababa export plants with 15-container daily throughput (300 MT), sealed in airtight GrainPro liners for roasters across 30+ countries.</p>
+              <div class="carousel-meta-chips">
+                <span class="carousel-chip">🚢 15 Containers Daily Capacity</span>
+                <span class="carousel-chip">🌾 Multi-Layer GrainPro Protection</span>
+                <span class="carousel-chip">🌍 30+ Global Ports of Destination</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls: Dots & Play Toggle -->
+      <div class="carousel-controls-bar">
+        <div class="carousel-dots" role="tablist" aria-label="Carousel slide buttons">
+          <button type="button" class="carousel-dot active" role="tab" aria-selected="true" aria-label="Slide 1: Heritage Arabica Cherries"></button>
+          <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Slide 2: Artisanal Sun-Drying"></button>
+          <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Slide 3: Spring-Water Washing"></button>
+          <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Slide 4: Sensory Cupping Lab"></button>
+          <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Slide 5: Green Arabica Export"></button>
+        </div>
+        <div class="carousel-action-btns">
+          <button type="button" id="carousel-play-toggle" class="carousel-play-toggle" aria-label="Pause carousel auto-play">
+            <span class="toggle-icon">⏸</span>
+            <span class="toggle-text">Pause</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Thumbnail Rail -->
+      <div class="carousel-thumbs">
+        <button type="button" class="carousel-thumb-btn active" aria-label="Go to Slide 1: Bita Farm Cherries">
+          <img src="images/mullege_cherries.jpg" alt="Bita Farm Cherries thumbnail" referrerPolicy="no-referrer">
+          <span class="carousel-thumb-label" data-i18n="carousel_thumb_cherries">🍒 Bita Cherries</span>
+        </button>
+        <button type="button" class="carousel-thumb-btn" aria-label="Go to Slide 2: Drying Beds">
+          <img src="images/mullege_drying_beds.jpg" alt="Drying beds thumbnail" referrerPolicy="no-referrer">
+          <span class="carousel-thumb-label" data-i18n="carousel_thumb_drying">☀️ Sun Drying</span>
+        </button>
+        <button type="button" class="carousel-thumb-btn" aria-label="Go to Slide 3: Eco Wet Mill">
+          <img src="images/mullege_wet_mill.jpg" alt="Eco wet mill thumbnail" referrerPolicy="no-referrer">
+          <span class="carousel-thumb-label" data-i18n="carousel_thumb_wet_mill">💧 Eco Wet Mill</span>
+        </button>
+        <button type="button" class="carousel-thumb-btn" aria-label="Go to Slide 4: Cupping Lab">
+          <img src="images/mullege_cupping_lab.jpg" alt="Cupping lab thumbnail" referrerPolicy="no-referrer">
+          <span class="carousel-thumb-label" data-i18n="carousel_thumb_cupping">🔬 Cupping Lab</span>
+        </button>
+        <button type="button" class="carousel-thumb-btn" aria-label="Go to Slide 5: Green Beans">
+          <img src="images/mullege_green_beans.jpg" alt="Green Arabica thumbnail" referrerPolicy="no-referrer">
+          <span class="carousel-thumb-label" data-i18n="carousel_thumb_beans">📦 Green Arabica</span>
+        </button>
+      </div>
+    </section>
+
     <section class="content-card">
-      <h2>☕ Our Premium Coffee Selection</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px">
+        <div>
+          <h2 style="margin:0 0 4px">☕ Ethiopian Specialty Arabica Portfolio</h2>
+          <p style="margin:0;color:var(--text-muted);font-size:0.9rem">Sourced directly from our estate Bita Farm and certified smallholder washing stations across Ethiopia's iconic origins.</p>
+        </div>
+      </div>
+
       <div class="coffee-grid">
+        <!-- 1. Yirgacheffe -->
         <div class="coffee-card" id="coffee-yirgacheffe">
           <img src="images/coffee1.jpg" alt="Ethiopian Yirgacheffe Coffee">
           <div class="content">
-            <span class="coffee-tag">Washed · Light Roast</span>
-            <h3>Ethiopian Yirgacheffe</h3>
-            <p>Known for its bright acidity and floral aroma, Yirgacheffe is a top choice for coffee connoisseurs.</p>
+            <span class="coffee-tag">Grade 1 & 2 · Washed & Natural</span>
+            <h3>Yirgacheffe Specialty</h3>
+            <p>Celebrated globally for its refined jasmine florals, vibrant bergamot citrus, and tea-like elegance.</p>
+            <div class="coffee-specs-meta">
+              <div class="coffee-spec-item"><strong>Altitude:</strong> 1,900 – 2,200m</div>
+              <div class="coffee-spec-item"><strong>Moisture:</strong> 10.5% – 11.5%</div>
+              <div class="coffee-spec-item"><strong>Screen:</strong> 15 – 18</div>
+              <div class="coffee-spec-item"><strong>Harvest:</strong> Oct – Jan</div>
+            </div>
           </div>
         </div>
+
+        <!-- 2. Sidamo -->
         <div class="coffee-card" id="coffee-sidamo">
           <img src="images/coffee2.jpg" alt="Ethiopian Sidamo Coffee">
           <div class="content">
-            <span class="coffee-tag">Natural · Medium Roast</span>
-            <h3>Ethiopian Sidamo</h3>
-            <p>A medium-bodied coffee with a sweet, citrusy flavor and a delicate floral fragrance.</p>
+            <span class="coffee-tag">Grade 1 & 2 · Washed / Natural</span>
+            <h3>Sidama / Sidamo</h3>
+            <p>A silky, layered body with ripe blueberry notes, cane sugar sweetness, and bright candied citrus.</p>
+            <div class="coffee-specs-meta">
+              <div class="coffee-spec-item"><strong>Altitude:</strong> 1,800 – 2,100m</div>
+              <div class="coffee-spec-item"><strong>Moisture:</strong> 10.8% – 11.8%</div>
+              <div class="coffee-spec-item"><strong>Screen:</strong> 14 – 17</div>
+              <div class="coffee-spec-item"><strong>Harvest:</strong> Nov – Feb</div>
+            </div>
           </div>
         </div>
-        <div class="coffee-card" id="coffee-harrar">
-          <img src="images/coffee3.jpg" alt="Ethiopian Harrar Coffee">
+
+        <!-- 3. Bita Farm (Kaffa Estate) -->
+        <div class="coffee-card" id="coffee-bita">
+          <img src="images/coffee4.jpg" alt="Mullege Bita Farm Coffee Kaffa">
           <div class="content">
-            <span class="coffee-tag">Natural · Dark Roast</span>
-            <h3>Ethiopian Harrar</h3>
-            <p>Harrar is known for its bold body, wine-like finish, and complex fruity notes.</p>
+            <span class="coffee-tag">Private Estate · Organic Forest</span>
+            <h3>Bita Farm Heritage (Kaffa)</h3>
+            <p>Grown on Mullege's private organic estate in the historical birthplace of Arabica coffee with rich cocoa and forest honey.</p>
+            <div class="coffee-specs-meta">
+              <div class="coffee-spec-item"><strong>Altitude:</strong> 1,850 – 2,050m</div>
+              <div class="coffee-spec-item"><strong>Moisture:</strong> 10.5% – 11.2%</div>
+              <div class="coffee-spec-item"><strong>Screen:</strong> 15 – 18</div>
+              <div class="coffee-spec-item"><strong>Certification:</strong> USDA Organic · 4C</div>
+            </div>
           </div>
         </div>
-        <div class="coffee-card" id="coffee-limu">
-          <img src="images/coffee4.jpg" alt="Ethiopian Limu Coffee">
-          <div class="content">
-            <span class="coffee-tag">Washed · Medium Roast</span>
-            <h3>Ethiopian Limu</h3>
-            <p>Limu coffee has a balanced body with a sweet, floral aroma and soft fruity flavors.</p>
-          </div>
-        </div>
+
+        <!-- 4. Guji -->
         <div class="coffee-card" id="coffee-guji">
           <img src="images/coffee5.jpg" alt="Ethiopian Guji Coffee">
           <div class="content">
-            <span class="coffee-tag">Natural · Light Roast</span>
-            <h3>Ethiopian Guji</h3>
-            <p>Guji offers a smooth, well-rounded flavor with notes of honey, berries, and chocolate.</p>
+            <span class="coffee-tag">Grade 1 · Natural & Honey</span>
+            <h3>Guji Highland Specialty</h3>
+            <p>Complex wild strawberry and peach aromatics with honeysuckle sweetness and a velvety chocolate finish.</p>
+            <div class="coffee-specs-meta">
+              <div class="coffee-spec-item"><strong>Altitude:</strong> 1,950 – 2,300m</div>
+              <div class="coffee-spec-item"><strong>Moisture:</strong> 10.2% – 11.5%</div>
+              <div class="coffee-spec-item"><strong>Screen:</strong> 15 – 18</div>
+              <div class="coffee-spec-item"><strong>Harvest:</strong> Dec – Mar</div>
+            </div>
           </div>
         </div>
-        <div class="coffee-card" id="coffee-kochere">
-          <img src="images/coffee6.jpg" alt="Ethiopian Kochere Coffee">
+
+        <!-- 5. Harrar -->
+        <div class="coffee-card" id="coffee-harrar">
+          <img src="images/coffee3.jpg" alt="Ethiopian Harrar Coffee">
           <div class="content">
-            <span class="coffee-tag">Washed · Light Roast</span>
-            <h3>Ethiopian Kochere</h3>
-            <p>Kochere coffee features a floral aroma with a crisp, fruity taste and light body.</p>
+            <span class="coffee-tag">Grade 4 & 5 · Sun-Dried Natural</span>
+            <h3>Eastern Harrar Longberry</h3>
+            <p>Sun-dried on traditional elevated patios, yielding legendary wild blueberry, dark baker's mocha, and winey body.</p>
+            <div class="coffee-specs-meta">
+              <div class="coffee-spec-item"><strong>Altitude:</strong> 1,600 – 1,900m</div>
+              <div class="coffee-spec-item"><strong>Moisture:</strong> 11.0% – 12.0%</div>
+              <div class="coffee-spec-item"><strong>Screen:</strong> 16 – 18 Longberry</div>
+              <div class="coffee-spec-item"><strong>Harvest:</strong> Nov – Feb</div>
+            </div>
           </div>
         </div>
+
+        <!-- 6. Limu -->
+        <div class="coffee-card" id="coffee-limu">
+          <img src="images/coffee6.jpg" alt="Ethiopian Limu Coffee">
+          <div class="content">
+            <span class="coffee-tag">Grade 2 · Fully Washed</span>
+            <h3>Western Limu / Djimmah</h3>
+            <p>Clean cup character, refreshing apple and stone-fruit acidity, balanced sweetness, and a pleasant caramel aftertaste.</p>
+            <div class="coffee-specs-meta">
+              <div class="coffee-spec-item"><strong>Altitude:</strong> 1,700 – 2,000m</div>
+              <div class="coffee-spec-item"><strong>Moisture:</strong> 10.5% – 11.6%</div>
+              <div class="coffee-spec-item"><strong>Screen:</strong> 14 – 17</div>
+              <div class="coffee-spec-item"><strong>Harvest:</strong> Oct – Jan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Export Inquiries & Sample Requests -->
+      <div class="coffee-inquiry-box">
+        <div>
+          <h3>📦 Direct Container Export & Sample Requests</h3>
+          <p>Mullege exports green Arabica beans in 60kg jute bags with GrainPro liners or bulk containers. Request cupping samples or contract terms from our Addis Ababa export desk.</p>
+        </div>
+        <a href="contact.html" class="inquiry-btn">
+          <span>Request Coffee Samples</span>
+          <span>→</span>
+        </a>
       </div>
     </section>
   </main>

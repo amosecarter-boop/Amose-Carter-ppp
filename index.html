@@ -68,9 +68,13 @@
       <span class="lang-flag">🌐</span> <span class="lang-label">አማርኛ</span> <span class="lang-pill">AM</span>
     </button>
     <div class="hero-content">
+      <div class="heritage-tagline">
+        <span>🌱</span>
+        <span data-i18n="heritage_badge">Est. 1953 · Ethiopia's Premier Coffee Exporter · 70+ Years of Heritage</span>
+      </div>
       <img src="images/mullege-logo.png" alt="Mullege Coffee Exporter Plc Logo" class="site-header-logo" width="74" height="74" referrerPolicy="no-referrer">
       <h1>Mullege Coffee Exporter Plc</h1>
-      <p>Connecting Ethiopia's finest coffee with the world through passion, integrity, and decades of experience.</p>
+      <p data-i18n="hero_home_sub">Connecting Ethiopia's finest Arabica coffee with the world through sustainable farming, artisanal processing, and unmatched global quality.</p>
     </div>
   </header>
   <nav>
@@ -83,30 +87,114 @@
     <a href="contact.html">Contact</a>
   </nav>
 
-  <nav class="breadcrumb-trail no-print" aria-label="Breadcrumb">
-    <div class="breadcrumb-container">
-      <ol class="breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">
-        <li class="breadcrumb-item active" aria-current="page" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-          <span class="breadcrumb-icon">🏠</span>
-          <span itemprop="name" data-i18n="bc_home">Home</span>
-          <meta itemprop="position" content="1">
-        </li>
-      </ol>
-      <span class="breadcrumb-badge"><span class="breadcrumb-icon">🏢</span> <span data-i18n="bc_badge_overview">Portal Overview</span></span>
-    </div>
-  </nav>
-
   <main class="container">
+    <!-- Enterprise Key Metrics (from mullege.com) -->
     <section class="content-card">
-      <h2>☕ About Mullege Plc</h2>
-      <p style="color:var(--text-muted);line-height:1.8;margin:0">
-        Mullege Coffee Exporter Plc is one of Ethiopia's leading coffee exporters, headquartered in Addis Ababa.
-        We source premium beans from the world-renowned growing regions of Yirgacheffe, Sidamo, Harrar, Limu, Guji, and Kochere —
-        delivering exceptional Ethiopian coffee to buyers across the globe.
-      </p>
+      <h2 data-i18n="metrics_title">📈 Mullege at a Glance</h2>
+      <div class="mullege-metrics-grid">
+        <div class="metric-card">
+          <div class="metric-num">1953</div>
+          <div class="metric-label" data-i18n="metric_est">Founded by Awel</div>
+          <div class="metric-sub" data-i18n="metric_est_sub">Over 7 decades of coffee heritage</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">25,000+</div>
+          <div class="metric-label" data-i18n="metric_vol">Metric Tons / Year</div>
+          <div class="metric-sub" data-i18n="metric_vol_sub">Exported to 30+ global destinations</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">10 + 3</div>
+          <div class="metric-label" data-i18n="metric_mills">Processing Stations</div>
+          <div class="metric-sub" data-i18n="metric_mills_sub">10 washing mills & 3 Addis export plants</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">Bita Farm</div>
+          <div class="metric-label" data-i18n="metric_origin">Private Estate in Kaffa</div>
+          <div class="metric-sub" data-i18n="metric_origin_sub">Origin of Arabica coffee & 6 regions</div>
+        </div>
+      </div>
     </section>
+
+    <!-- Vertically Integrated Supply Chain (from mullege.com) -->
     <section class="content-card">
-      <h2>🔗 Quick Links</h2>
+      <h2 data-i18n="supply_title">🌱 Vertically Integrated Supply Chain</h2>
+      <p style="color:var(--text-muted);line-height:1.7;margin:0 0 12px" data-i18n="supply_intro">
+        From our organic estate at Bita Farm to state-of-the-art cleaning plants in Addis Ababa, Mullege controls every touchpoint to guarantee exceptional cup quality, fair farmer livelihoods, and environmental sustainability.
+      </p>
+      <div class="supply-chain-flow">
+        <div class="supply-step">
+          <div class="step-header">
+            <span class="step-badge">Stage 01</span>
+            <span class="step-icon">🌿</span>
+          </div>
+          <h3 class="step-title" data-i18n="step1_title">Bita Farm & Smallholders</h3>
+          <p class="step-desc" data-i18n="step1_desc">Sustainable shade-grown cultivation on our estate in Kaffa, working alongside 20,000+ smallholder farming families across Yirgacheffe, Sidama, Guji, and Limu.</p>
+        </div>
+        <div class="supply-step">
+          <div class="step-header">
+            <span class="step-badge">Stage 02</span>
+            <span class="step-icon">💧</span>
+          </div>
+          <h3 class="step-title" data-i18n="step2_title">Eco Wet Mills & Drying</h3>
+          <p class="step-desc" data-i18n="step2_desc">10 modernized pulping stations utilize recycled spring water, while hand-sorted natural cherries cure under the sun on raised African drying beds.</p>
+        </div>
+        <div class="supply-step">
+          <div class="step-header">
+            <span class="step-badge">Stage 03</span>
+            <span class="step-icon">🔬</span>
+          </div>
+          <h3 class="step-title" data-i18n="step3_title">Q-Grader Liquoring Lab</h3>
+          <p class="step-desc" data-i18n="step3_desc">Our Addis Ababa laboratory features certified Q-Graders conducting physical defect audits, moisture calibration, and sensory cupping for every lot.</p>
+        </div>
+        <div class="supply-step">
+          <div class="step-header">
+            <span class="step-badge">Stage 04</span>
+            <span class="step-icon">🚢</span>
+          </div>
+          <h3 class="step-title" data-i18n="step4_title">Export & Global Logistics</h3>
+          <p class="step-desc" data-i18n="step4_desc">3 export processing plants ready up to 15 containers daily (300 metric tons), shipping with climate-safe GrainPro liners worldwide.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications & Sustainability (from mullege.com) -->
+    <section class="content-card">
+      <h2 data-i18n="cert_title">🏅 International Certifications & Sustainability</h2>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <div class="cert-badge-icon">🌿</div>
+          <div class="cert-info">
+            <h4>USDA Organic</h4>
+            <p data-i18n="cert_usda">Certified shade-grown beans cultivated without synthetic pesticides or chemicals.</p>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-badge-icon">🤝</div>
+          <div class="cert-info">
+            <h4>4C Verified</h4>
+            <p data-i18n="cert_4c">Common Code for the Coffee Community compliance, ensuring fair wages and safe working conditions.</p>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-badge-icon">☕</div>
+          <div class="cert-info">
+            <h4>Starbucks C.A.F.E.</h4>
+            <p data-i18n="cert_cafe">Certified under Coffee and Farmer Equity practices for economic transparency and environmental leadership.</p>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-badge-icon">🏫</div>
+          <div class="cert-info">
+            <h4>Community CSR</h4>
+            <p data-i18n="cert_csr">Constructing rural schools, funding clean drinking water pipelines, and offering agronomic farmer training.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Operations & Quick Links -->
+    <section class="content-card">
+      <h2>🔗 Operations & Internal Tools</h2>
       <div class="home-grid">
         <a href="our-coffee.html" class="quick-link-card">
           <div class="ql-icon">☕</div>
