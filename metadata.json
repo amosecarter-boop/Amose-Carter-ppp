@@ -1,6 +1,6 @@
 {
   "name": "Mullege Coffee Exporter Portal",
-  "description": "Employee and operations portal for Mullege Coffee Exporter Plc featuring HR management, Ethiopian leave calculator, transliterator, attendance, and coffee showcase.",
+  "description": "Employee and operations portal for Mullege Coffee Exporter Plc featuring HR management, Ethiopian leave calculator, transliterator, attendance, coffee showcase, interactive coffee origins map, featured farmer stories, and geolocated community infrastructure projects.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

@@ -14,6 +14,10 @@
   <script src="scripts/theme.js?v=20260817-3"></script>
   <script src="scripts/i18n.js?v=20260917-2"></script>
   <script src="scripts/scroll-to-top.js?v=20260917-1"></script>
+  <script src="scripts/d3.min.js"></script>
+  <script src="scripts/ethiopia-map.js" defer></script>
+  <script src="scripts/farmer-carousel.js" defer></script>
+  <script src="scripts/community-projects.js" defer></script>
   <style>
     .home-grid {
       display: grid;
@@ -156,6 +160,623 @@
         </div>
       </div>
     </section>
+
+    <!-- Interactive Ethiopia Coffee Growing Regions & Operations Map (D3.js) -->
+    <section class="content-card coffee-map-section" id="coffee-origins-map-section">
+      <div class="map-header-intro">
+        <div class="map-header-text">
+          <h2 data-i18n="map_section_title">🗺️ Ethiopian Coffee Origins & Mullege Operations</h2>
+          <p data-i18n="map_section_sub">
+            Explore Mullege's private organic estates, eco-washing stations, and export processing infrastructure across Ethiopia's iconic coffee growing regions.
+          </p>
+        </div>
+      </div>
+
+      <!-- Category Filter Chips -->
+      <div class="map-filter-bar">
+        <div class="map-filter-group" role="toolbar" aria-label="Map filters">
+          <button type="button" class="map-filter-btn active" data-category="all" data-i18n="map_filter_all">🌐 All Operations</button>
+          <button type="button" class="map-filter-btn" data-category="estate" data-i18n="map_filter_estate">🌿 Bita Private Estate</button>
+          <button type="button" class="map-filter-btn" data-category="washing_mill" data-i18n="map_filter_mills">💧 Washing Mills (10 Stations)</button>
+          <button type="button" class="map-filter-btn" data-category="export_hub" data-i18n="map_filter_hub">🏢 Addis Export Hub & Lab</button>
+          <button type="button" class="map-filter-btn" data-category="highland" data-i18n="map_filter_highland">⛰️ Highland (>2,000m)</button>
+        </div>
+      </div>
+
+      <!-- Quick Origin Selection Pills -->
+      <div class="region-pills-bar" role="tablist" aria-label="Coffee Regions">
+        <button type="button" class="region-nav-pill active" data-region-id="kaffa">🌿 Kaffa & Bita</button>
+        <button type="button" class="region-nav-pill" data-region-id="yirgacheffe">🌸 Yirgacheffe</button>
+        <button type="button" class="region-nav-pill" data-region-id="sidama">🫐 Sidama</button>
+        <button type="button" class="region-nav-pill" data-region-id="guji">🍑 Guji</button>
+        <button type="button" class="region-nav-pill" data-region-id="limu">🍏 Limu</button>
+        <button type="button" class="region-nav-pill" data-region-id="harrar">☀️ Harrar</button>
+        <button type="button" class="region-nav-pill" data-region-id="addis">🏢 Addis Ababa Hub</button>
+      </div>
+
+      <!-- 2-Column Map & Inspector View -->
+      <div class="coffee-map-layout">
+        <!-- Left: D3 Map Viewport -->
+        <div class="map-viewport-wrapper" id="map-viewport-container">
+          <div id="ethiopia-coffee-map" class="map-canvas-area" aria-label="Interactive Map of Ethiopia Coffee Growing Regions"></div>
+
+          <!-- Floating Map Controls -->
+          <div class="map-controls-overlay" aria-label="Map navigation controls">
+            <button type="button" class="map-ctrl-btn" id="map-zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+            <button type="button" class="map-ctrl-btn" id="map-zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+            <button type="button" class="map-ctrl-btn" id="map-zoom-reset" title="Reset map view" aria-label="Reset map view">↺</button>
+            <button type="button" class="map-ctrl-btn active" id="map-flow-toggle" title="Toggle supply chain flow lines" aria-label="Toggle supply chain flow lines">🚚</button>
+          </div>
+
+          <!-- Floating Map Legend -->
+          <div class="map-legend-overlay">
+            <div class="map-legend-item">
+              <span class="legend-dot" style="background:#10b981;"></span>
+              <span>Private Organic Estate</span>
+            </div>
+            <div class="map-legend-item">
+              <span class="legend-dot" style="background:#f59e0b;"></span>
+              <span>Washing Stations / Mills</span>
+            </div>
+            <div class="map-legend-item">
+              <span class="legend-dot" style="background:#3b82f6;"></span>
+              <span>Addis Export Hub & Q-Lab</span>
+            </div>
+            <div class="map-legend-item">
+              <span style="display:inline-block;width:14px;height:2px;border-top:2px dashed #3b82f6;"></span>
+              <span>Supply Logistics to Addis</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Region Inspector Card -->
+        <div class="region-inspector-card" id="region-inspector-card" aria-live="polite">
+          <!-- Populated dynamically by scripts/ethiopia-map.js -->
+        </div>
+      </div>
+
+      <!-- Map Operational Metrics Strip -->
+      <div class="map-metrics-strip">
+        <div class="map-metric-box">
+          <span class="metric-num">6</span>
+          <span class="metric-lbl" data-i18n="map_metric_regions">Origin Belts</span>
+        </div>
+        <div class="map-metric-box">
+          <span class="metric-num">1</span>
+          <span class="metric-lbl" data-i18n="map_metric_estate">Private Estate (Bita)</span>
+        </div>
+        <div class="map-metric-box">
+          <span class="metric-num">10</span>
+          <span class="metric-lbl" data-i18n="map_metric_mills">Eco Wet Mills</span>
+        </div>
+        <div class="map-metric-box">
+          <span class="metric-num">3</span>
+          <span class="metric-lbl" data-i18n="map_metric_plants">Export Plants</span>
+        </div>
+        <div class="map-metric-box">
+          <span class="metric-num">2,350m</span>
+          <span class="metric-lbl" data-i18n="map_metric_elev">Peak Elevation</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Farmer & Social Impact Carousel -->
+    <section class="content-card featured-farmer-section" id="featured-farmer-section">
+      <div class="farmer-header-intro">
+        <div class="farmer-header-text">
+          <h2 data-i18n="farmer_section_title">🌱 Voices from the Origin: Featured Farmer Stories</h2>
+          <p data-i18n="farmer_section_sub">
+            Direct testimonials highlighting Mullege's partnership with smallholders, farmgate price premiums, clean water projects, and community schools across Ethiopia's iconic coffee zones.
+          </p>
+        </div>
+      </div>
+
+      <!-- Social Impact KPI Bar -->
+      <div class="farmer-impact-kpi-bar" aria-label="Social impact overview metrics">
+        <div class="farmer-kpi-card">
+          <div class="farmer-kpi-icon" aria-hidden="true">🤝</div>
+          <div class="farmer-kpi-info">
+            <span class="farmer-kpi-num" data-i18n="farmer_kpi_families_num">3,200+</span>
+            <span class="farmer-kpi-lbl" data-i18n="farmer_kpi_families_lbl">Smallholder Families Supported</span>
+          </div>
+        </div>
+        <div class="farmer-kpi-card">
+          <div class="farmer-kpi-icon" aria-hidden="true">💰</div>
+          <div class="farmer-kpi-info">
+            <span class="farmer-kpi-num" data-i18n="farmer_kpi_premium_num">+30–35%</span>
+            <span class="farmer-kpi-lbl" data-i18n="farmer_kpi_premium_lbl">Above-Market Farmgate Premium</span>
+          </div>
+        </div>
+        <div class="farmer-kpi-card">
+          <div class="farmer-kpi-icon" aria-hidden="true">🏫</div>
+          <div class="farmer-kpi-info">
+            <span class="farmer-kpi-num" data-i18n="farmer_kpi_csr_num">4 Schools & Wells</span>
+            <span class="farmer-kpi-lbl" data-i18n="farmer_kpi_csr_lbl">Rural Community CSR Projects</span>
+          </div>
+        </div>
+        <div class="farmer-kpi-card">
+          <div class="farmer-kpi-icon" aria-hidden="true">🌳</div>
+          <div class="farmer-kpi-info">
+            <span class="farmer-kpi-num" data-i18n="farmer_kpi_canopy_num">100%</span>
+            <span class="farmer-kpi-lbl" data-i18n="farmer_kpi_canopy_lbl">Deforestation-Free Shade Canopy</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Origin Jump Tabs -->
+      <div class="farmer-region-tabs" role="tablist" aria-label="Partner origin regions">
+        <button type="button" class="farmer-region-tab active" data-index="0" role="tab" aria-selected="true" data-i18n="farmer_tab_kaffa">
+          🌿 Kaffa & Bita Estate
+        </button>
+        <button type="button" class="farmer-region-tab" data-index="1" role="tab" aria-selected="false" data-i18n="farmer_tab_yirga">
+          🌸 Yirgacheffe (Konga)
+        </button>
+        <button type="button" class="farmer-region-tab" data-index="2" role="tab" aria-selected="false" data-i18n="farmer_tab_sidama">
+          🫐 Sidama (Dongora)
+        </button>
+        <button type="button" class="farmer-region-tab" data-index="3" role="tab" aria-selected="false" data-i18n="farmer_tab_guji">
+          🍑 Guji (Uraga)
+        </button>
+      </div>
+
+      <!-- Main Carousel Container -->
+      <div class="farmer-carousel-container" id="featured-farmer-carousel" role="region" aria-label="Featured Farmer Carousel">
+        <!-- Viewport -->
+        <div class="farmer-carousel-viewport" tabindex="0" aria-label="Farmer story slides, use left and right arrow keys to navigate">
+          <div class="farmer-carousel-track">
+            
+            <!-- Slide 1: Kaffa & Bita Farm (Ato Wolde Tsadik) -->
+            <article class="farmer-slide active" aria-hidden="false" id="farmer-slide-0">
+              <div class="farmer-photo-side">
+                <img src="images/farmer_kaffa.jpg" alt="Ato Wolde Tsadik, elder coffee custodian holding ripe red cherries in Kaffa" class="farmer-photo-img" loading="lazy" referrerPolicy="no-referrer">
+                <div class="farmer-photo-overlay-gradient"></div>
+                <div class="farmer-photo-badges">
+                  <span class="farmer-origin-badge" style="background:#059669;">🌿 Kaffa Biosphere • Bita Farm</span>
+                  <span class="farmer-terroir-sub">2,050 MASL • Wild Heirloom Arabica • Native Cloud Forest</span>
+                </div>
+              </div>
+              <div class="farmer-content-side">
+                <div class="farmer-quote-wrapper">
+                  <div class="farmer-quote-icon" aria-hidden="true">“</div>
+                  <blockquote class="farmer-quote-text">
+                    “Before Mullege established the Bita eco-mill and outgrower agronomy training, we had to carry cherries over 30 kilometers on foot. Today, Mullege guarantees farmgate premium pricing, organic compost supply, and built the clean spring pipeline for our 120 neighboring households.”
+                  </blockquote>
+                  <p class="farmer-story-body">
+                    Ato Wolde has tended wild heirloom coffee trees in the native Kaffa biosphere for over 42 years. As a member of Mullege's organic outgrower network, his farm receives annual organic soil-enrichment assistance and immediate mobile payment upon cherry collection.
+                  </p>
+                </div>
+
+                <div class="farmer-impact-details">
+                  <span class="farmer-impact-lbl" data-i18n="farmer_impact_label">Mullege Social & Environmental Impact:</span>
+                  <div class="farmer-impact-pills-row">
+                    <span class="farmer-impact-pill highlight">💰 +35% Farmgate Premium</span>
+                    <span class="farmer-impact-pill">💧 Clean Water Pipeline (120 Homes)</span>
+                    <span class="farmer-impact-pill">🌿 100% Certified Organic Shade</span>
+                    <span class="farmer-impact-pill">📚 Canopy Pruning Workshop</span>
+                  </div>
+                </div>
+
+                <div class="farmer-author-footer">
+                  <div class="farmer-author-meta">
+                    <h4 class="farmer-author-name">Ato Wolde Tsadik</h4>
+                    <span class="farmer-author-role">Heirloom Coffee Custodian & Outgrower Lead</span>
+                    <span class="farmer-author-region farmer-region-tag">Bita Woreda, Kaffa Biosphere</span>
+                  </div>
+                  <div class="farmer-cert-badges-mini">
+                    <span class="farmer-cert-chip">USDA Organic</span>
+                    <span class="farmer-cert-chip">4C Verified</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 2: Yirgacheffe / Gedeo (W/ro Aster Birhanu) -->
+            <article class="farmer-slide" aria-hidden="true" id="farmer-slide-1">
+              <div class="farmer-photo-side">
+                <img src="images/farmer_yirga.jpg" alt="W/ro Aster Birhanu standing beside raised parchment drying beds in Yirgacheffe" class="farmer-photo-img" loading="lazy" referrerPolicy="no-referrer">
+                <div class="farmer-photo-overlay-gradient"></div>
+                <div class="farmer-photo-badges">
+                  <span class="farmer-origin-badge" style="background:#d97706;">🌸 Yirgacheffe • Konga Mill</span>
+                  <span class="farmer-terroir-sub">2,120 MASL • Kurume & Dega Heirlooms • Raised African Beds</span>
+                </div>
+              </div>
+              <div class="farmer-content-side">
+                <div class="farmer-quote-wrapper">
+                  <div class="farmer-quote-icon" aria-hidden="true">“</div>
+                  <blockquote class="farmer-quote-text">
+                    “As a woman leading a multi-generational coffee farm, Mullege's zero-interest pre-harvest financing and eco-pulper access transformed our season. The primary school Mullege co-constructed in Konga now educates our daughters right in our village.”
+                  </blockquote>
+                  <p class="farmer-story-body">
+                    W/ro Aster leads a 45-member women's coffee farming circle in the hills of Gedeo. By hand-selecting high-density red cherries for Mullege's eco-washing mill, her collective achieved a 91.5 SCA cup score for their washed micro-lot and funded school books for village youth.
+                  </p>
+                </div>
+
+                <div class="farmer-impact-details">
+                  <span class="farmer-impact-lbl" data-i18n="farmer_impact_label">Mullege Social & Environmental Impact:</span>
+                  <div class="farmer-impact-pills-row">
+                    <span class="farmer-impact-pill highlight">👩‍🌾 280 Women Smallholders Pre-Financed</span>
+                    <span class="farmer-impact-pill">🏫 Konga Primary School (350+ Students)</span>
+                    <span class="farmer-impact-pill">💧 Eco-Pulper Water Recycling</span>
+                    <span class="farmer-impact-pill">⭐ 91.5 SCA Score Micro-lot Bonus</span>
+                  </div>
+                </div>
+
+                <div class="farmer-author-footer">
+                  <div class="farmer-author-meta">
+                    <h4 class="farmer-author-name">W/ro Aster Birhanu</h4>
+                    <span class="farmer-author-role">Gedeo Women's Farmer Collective Lead</span>
+                    <span class="farmer-author-region farmer-region-tag">Konga Village, Yirgacheffe</span>
+                  </div>
+                  <div class="farmer-cert-badges-mini">
+                    <span class="farmer-cert-chip">Starbucks C.A.F.E.</span>
+                    <span class="farmer-cert-chip">Fair Trade</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 3: Sidama (Ato Tsegaye Kebede) -->
+            <article class="farmer-slide" aria-hidden="true" id="farmer-slide-2">
+              <div class="farmer-photo-side">
+                <img src="images/farmer_sidama.jpg" alt="Ato Tsegaye Kebede near healthy Sidama coffee shrubs and community water pump" class="farmer-photo-img" loading="lazy" referrerPolicy="no-referrer">
+                <div class="farmer-photo-overlay-gradient"></div>
+                <div class="farmer-photo-badges">
+                  <span class="farmer-origin-badge" style="background:#2563eb;">🫐 Sidama • Dongora Station</span>
+                  <span class="farmer-terroir-sub">1,980 MASL • Sidama Heirloom • Agroforestry Shade Garden</span>
+                </div>
+              </div>
+              <div class="farmer-content-side">
+                <div class="farmer-quote-wrapper">
+                  <div class="farmer-quote-icon" aria-hidden="true">“</div>
+                  <blockquote class="farmer-quote-text">
+                    “Mullege's sustainability team taught us regenerative pruning and native tree canopy management under 4C standards. Their water treatment settling ponds ensure that the local rivers remain pristine for our livestock and downstream communities.”
+                  </blockquote>
+                  <p class="farmer-story-body">
+                    Ato Tsegaye manages 3.5 hectares of agroforestry coffee shaded by Cordia africana and Enset. The bio-filtration ponds installed by Mullege at the Dongora washing station protect local river systems while recycling pulp into nutrient-rich compost distributed free to growers.
+                  </p>
+                </div>
+
+                <div class="farmer-impact-details">
+                  <span class="farmer-impact-lbl" data-i18n="farmer_impact_label">Mullege Social & Environmental Impact:</span>
+                  <div class="farmer-impact-pills-row">
+                    <span class="farmer-impact-pill highlight">🌲 18,000 Native Shade Saplings Planted</span>
+                    <span class="farmer-impact-pill">🌊 100% Wet Mill Bio-Filtration</span>
+                    <span class="farmer-impact-pill">🏥 Clinic First-Aid & Medical Kits</span>
+                    <span class="farmer-impact-pill">🐑 Organic Pulp Compost Program</span>
+                  </div>
+                </div>
+
+                <div class="farmer-author-footer">
+                  <div class="farmer-author-meta">
+                    <h4 class="farmer-author-name">Ato Tsegaye Kebede</h4>
+                    <span class="farmer-author-role">Cooperative Secretary & Terroir Steward</span>
+                    <span class="farmer-author-region farmer-region-tag">Dongora Village, Dale, Sidama</span>
+                  </div>
+                  <div class="farmer-cert-badges-mini">
+                    <span class="farmer-cert-chip">4C Verified</span>
+                    <span class="farmer-cert-chip">Rainforest Alliance</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 4: Guji Highlands (Chaltu Desta) -->
+            <article class="farmer-slide" aria-hidden="true" id="farmer-slide-3">
+              <div class="farmer-photo-side">
+                <img src="images/farmer_guji.jpg" alt="Chaltu Desta holding parchment cupping tray in Guji Uraga highlands" class="farmer-photo-img" loading="lazy" referrerPolicy="no-referrer">
+                <div class="farmer-photo-overlay-gradient"></div>
+                <div class="farmer-photo-badges">
+                  <span class="farmer-origin-badge" style="background:#7c3aed;">🍑 Guji • Uraga Highlands</span>
+                  <span class="farmer-terroir-sub">2,280 MASL • Volcanic Rich Terroir • Natural Anaerobic</span>
+                </div>
+              </div>
+              <div class="farmer-content-side">
+                <div class="farmer-quote-wrapper">
+                  <div class="farmer-quote-icon" aria-hidden="true">“</div>
+                  <blockquote class="farmer-quote-text">
+                    “At nearly 2,300 meters, our coffee ripens very slowly, producing extraordinary tropical sweetness. Through Mullege's specialty micro-lot program, our harvest was exported directly to boutique roasters in Tokyo and Oslo at record premiums. This inspired the younger generation to build sustainable agribusinesses in Guji.”
+                  </blockquote>
+                  <p class="farmer-story-body">
+                    At 27, Chaltu is an agronomy graduate who returned to Uraga to elevate harvest protocols. In collaboration with Mullege's central cupping laboratory in Addis Ababa, she introduced optical Brix-sugar refractometer sorting and slow shaded raised-bed drying, gaining global recognition.
+                  </p>
+                </div>
+
+                <div class="farmer-impact-details">
+                  <span class="farmer-impact-lbl" data-i18n="farmer_impact_label">Mullege Social & Environmental Impact:</span>
+                  <div class="farmer-impact-pills-row">
+                    <span class="farmer-impact-pill highlight">🔬 Brix Sugar Refractometer Sorting</span>
+                    <span class="farmer-impact-pill">🏆 Direct Roaster Premium Dividends</span>
+                    <span class="farmer-impact-pill">🛣️ 14km All-Weather Feeder Road Access</span>
+                    <span class="farmer-impact-pill">🎓 42 Young Agronomists Mentored</span>
+                  </div>
+                </div>
+
+                <div class="farmer-author-footer">
+                  <div class="farmer-author-meta">
+                    <h4 class="farmer-author-name">Chaltu Desta</h4>
+                    <span class="farmer-author-role">Specialty Micro-Lot Producer & Agronomist</span>
+                    <span class="farmer-author-region farmer-region-tag">Uraga Mountains, Guji</span>
+                  </div>
+                  <div class="farmer-cert-badges-mini">
+                    <span class="farmer-cert-chip">Q-Grade Traceable</span>
+                    <span class="farmer-cert-chip">Specialty Micro-Lot</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Arrow Buttons -->
+        <button type="button" class="farmer-arrow-btn prev" id="farmer-prev-btn" aria-label="Previous farmer story" title="Previous farmer story">
+          ‹
+        </button>
+        <button type="button" class="farmer-arrow-btn next" id="farmer-next-btn" aria-label="Next farmer story" title="Next farmer story">
+          ›
+        </button>
+      </div>
+
+      <!-- Controls Bar: Dots, Counter, Play/Pause -->
+      <div class="farmer-controls-bar">
+        <div class="farmer-dots" role="tablist" aria-label="Story pagination">
+          <button type="button" class="farmer-dot active" data-index="0" aria-label="Story 1 of 4: Ato Wolde Tsadik (Kaffa)" aria-current="true"></button>
+          <button type="button" class="farmer-dot" data-index="1" aria-label="Story 2 of 4: W/ro Aster Birhanu (Yirgacheffe)" aria-current="false"></button>
+          <button type="button" class="farmer-dot" data-index="2" aria-label="Story 3 of 4: Ato Tsegaye Kebede (Sidama)" aria-current="false"></button>
+          <button type="button" class="farmer-dot" data-index="3" aria-label="Story 4 of 4: Chaltu Desta (Guji)" aria-current="false"></button>
+        </div>
+
+        <div class="farmer-actions-right">
+          <span class="farmer-counter">
+            Story <span id="farmer-counter-current">1</span> of <span id="farmer-counter-total">4</span>
+          </span>
+          <button type="button" class="farmer-play-toggle" id="farmer-play-toggle" aria-label="Pause farmer stories auto-play">
+            <span class="toggle-icon">⏸</span>
+            <span class="toggle-text">Pause</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Screen Reader Live Region -->
+      <div id="farmer-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    </section>
+
+    <!-- Community Projects & Infrastructure Grid Section -->
+    <section class="content-card community-projects-section" id="community-projects-section">
+      <div class="projects-header-intro">
+        <div class="projects-header-text">
+          <h2 data-i18n="projects_section_title">🏛️ Community Projects & Regional Infrastructure</h2>
+          <p data-i18n="projects_section_sub">
+            Geolocated schools, clean water boreholes, and gravity spring networks co-funded by Mullege across partner farming woredas.
+          </p>
+        </div>
+      </div>
+
+      <!-- Category Filter Bar -->
+      <div class="projects-filter-bar" role="toolbar" aria-label="Project category filters">
+        <button type="button" class="project-filter-btn active" data-filter="all" aria-pressed="true" data-i18n="projects_filter_all">
+          🌐 All Projects (4)
+        </button>
+        <button type="button" class="project-filter-btn" data-filter="water" aria-pressed="false" data-i18n="projects_filter_water">
+          💧 Clean Water & Wells (2)
+        </button>
+        <button type="button" class="project-filter-btn" data-filter="schools" aria-pressed="false" data-i18n="projects_filter_schools">
+          🏫 Schools & Education (2)
+        </button>
+      </div>
+
+      <!-- 2-Column Responsive Grid -->
+      <div class="community-projects-grid">
+
+        <!-- Project 1: Konga Village Primary School (Yirgacheffe) -->
+        <article class="community-project-card" data-category="schools" id="project-card-konga">
+          <div class="project-card-media">
+            <img src="images/project_konga_school.jpg" alt="Konga Village Primary School in Yirgacheffe with schoolchildren in uniforms" class="project-card-img" loading="lazy" referrerPolicy="no-referrer">
+            <div class="project-card-overlay"></div>
+            <span class="project-category-badge" style="background:#d97706;">🏫 Schools & Education</span>
+            <div class="project-location-badge-bottom">
+              <span>📍 Konga, Yirgacheffe (Gedeo)</span>
+              <span class="project-coord-chip">6.16° N, 38.21° E • 2,120m</span>
+            </div>
+          </div>
+          <div class="project-card-body">
+            <h3 class="project-card-title">Konga Village Primary School</h3>
+            <p class="project-card-summary">
+              Co-constructed with the Konga Smallholder Cooperative, this 4-block masonry elementary school provides modern classrooms, wooden desks, and solar-powered reading lamps for over 350 rural students.
+            </p>
+
+            <div class="project-farmer-callout">
+              <div class="project-farmer-callout-header">
+                <span>💬 Testimonial Link: W/ro Aster Birhanu</span>
+              </div>
+              <blockquote class="project-farmer-callout-text">
+                “The primary school Mullege co-constructed in Konga now educates our daughters right in our village.”
+              </blockquote>
+            </div>
+
+            <div class="project-impact-stats-row">
+              <span class="project-impact-stat-chip accent">🎒 350+ Students Enrolled</span>
+              <span class="project-impact-stat-chip">🏢 4 Masonry Blocks</span>
+              <span class="project-impact-stat-chip">💡 Solar Night Study</span>
+              <span class="project-impact-stat-chip">💧 Rainwater Cistern</span>
+            </div>
+
+            <div class="project-card-footer">
+              <button type="button" class="btn btn-primary btn-sm project-view-details-btn" data-project-id="konga-school" data-i18n="projects_view_details">
+                Project Specifications
+              </button>
+              <div class="project-links-group">
+                <button type="button" class="project-quick-link-btn project-jump-farmer-btn" data-slide-index="1">
+                  Read Aster's Story →
+                </button>
+                <button type="button" class="project-quick-link-btn project-jump-map-btn" data-region-id="yirgacheffe">
+                  Map View 🗺️
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Bita Mountain Spring Pipeline (Kaffa) -->
+        <article class="community-project-card" data-category="water" id="project-card-kaffa">
+          <div class="project-card-media">
+            <img src="images/project_kaffa_spring.jpg" alt="Bita Mountain Spring Water Pipeline & Distribution Station in Kaffa cloud forest" class="project-card-img" loading="lazy" referrerPolicy="no-referrer">
+            <div class="project-card-overlay"></div>
+            <span class="project-category-badge" style="background:#059669;">💧 Clean Water & Springs</span>
+            <div class="project-location-badge-bottom">
+              <span>📍 Bita Woreda, Kaffa Biosphere</span>
+              <span class="project-coord-chip">7.25° N, 36.03° E • 2,050m</span>
+            </div>
+          </div>
+          <div class="project-card-body">
+            <h3 class="project-card-title">Bita Mountain Spring Pipeline & Distribution Center</h3>
+            <p class="project-card-summary">
+              A 4.2 km subterranean gravity-fed pipeline tapping into an unpolluted mountain spring within Mullege's organic Bita estate, supplying continuous clean potable water to 120 rural households.
+            </p>
+
+            <div class="project-farmer-callout">
+              <div class="project-farmer-callout-header">
+                <span>💬 Testimonial Link: Ato Wolde Tsadik</span>
+              </div>
+              <blockquote class="project-farmer-callout-text">
+                “Mullege guarantees farmgate premium pricing, organic compost supply, and built the clean spring pipeline for our 120 neighboring households.”
+              </blockquote>
+            </div>
+
+            <div class="project-impact-stats-row">
+              <span class="project-impact-stat-chip accent">💧 120 Farming Homes</span>
+              <span class="project-impact-stat-chip">🌊 4.2 km Gravity Pipeline</span>
+              <span class="project-impact-stat-chip">🚰 3 Central Distribution Taps</span>
+              <span class="project-impact-stat-chip">🛡️ 0% Waterborne Disease</span>
+            </div>
+
+            <div class="project-card-footer">
+              <button type="button" class="btn btn-primary btn-sm project-view-details-btn" data-project-id="kaffa-spring" data-i18n="projects_view_details">
+                Project Specifications
+              </button>
+              <div class="project-links-group">
+                <button type="button" class="project-quick-link-btn project-jump-farmer-btn" data-slide-index="0">
+                  Read Wolde's Story →
+                </button>
+                <button type="button" class="project-quick-link-btn project-jump-map-btn" data-region-id="kaffa">
+                  Map View 🗺️
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Dongora Deep Borehole & Solar Pumping Station (Sidama) -->
+        <article class="community-project-card" data-category="water" id="project-card-sidama">
+          <div class="project-card-media">
+            <img src="images/project_sidama_well.jpg" alt="Dongora Deep Well & Solar Powered Water Pumping Station in Sidama" class="project-card-img" loading="lazy" referrerPolicy="no-referrer">
+            <div class="project-card-overlay"></div>
+            <span class="project-category-badge" style="background:#2563eb;">☀️ Solar Clean Water Well</span>
+            <div class="project-location-badge-bottom">
+              <span>📍 Dongora, Dale Woreda (Sidama)</span>
+              <span class="project-coord-chip">6.82° N, 38.35° E • 1,980m</span>
+            </div>
+          </div>
+          <div class="project-card-body">
+            <h3 class="project-card-title">Dongora Deep Borehole & Solar Pumping Station</h3>
+            <p class="project-card-summary">
+              Drilled 140 meters into Sidama's aquifer and powered by 12 rooftop photovoltaic solar panels, this borehole delivers pure groundwater into an elevated 25,000L tank for farmers and the maternal health post.
+            </p>
+
+            <div class="project-farmer-callout">
+              <div class="project-farmer-callout-header">
+                <span>💬 Testimonial Link: Ato Tsegaye Kebede</span>
+              </div>
+              <blockquote class="project-farmer-callout-text">
+                “Their water treatment settling ponds ensure that the local rivers remain pristine for our livestock and downstream communities.”
+              </blockquote>
+            </div>
+
+            <div class="project-impact-stats-row">
+              <span class="project-impact-stat-chip accent">☀️ 3.8 kW Off-Grid Solar</span>
+              <span class="project-impact-stat-chip">🕳️ 140m Aquifer Well</span>
+              <span class="project-impact-stat-chip">🛢️ 25,000L Storage Tank</span>
+              <span class="project-impact-stat-chip">🏥 Clinic Water Line</span>
+            </div>
+
+            <div class="project-card-footer">
+              <button type="button" class="btn btn-primary btn-sm project-view-details-btn" data-project-id="sidama-well" data-i18n="projects_view_details">
+                Project Specifications
+              </button>
+              <div class="project-links-group">
+                <button type="button" class="project-quick-link-btn project-jump-farmer-btn" data-slide-index="2">
+                  Read Tsegaye's Story →
+                </button>
+                <button type="button" class="project-quick-link-btn project-jump-map-btn" data-region-id="sidama">
+                  Map View 🗺️
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: Uraga Youth Agronomy Center & Community Library (Guji) -->
+        <article class="community-project-card" data-category="schools" id="project-card-uraga">
+          <div class="project-card-media">
+            <img src="images/project_uraga_center.jpg" alt="Uraga Highland Youth Agronomy Center and Community Library in Guji" class="project-card-img" loading="lazy" referrerPolicy="no-referrer">
+            <div class="project-card-overlay"></div>
+            <span class="project-category-badge" style="background:#7c3aed;">📚 Agronomy & Youth Hub</span>
+            <div class="project-location-badge-bottom">
+              <span>📍 Uraga Mountains (Guji Zone)</span>
+              <span class="project-coord-chip">5.85° N, 38.80° E • 2,280m</span>
+            </div>
+          </div>
+          <div class="project-card-body">
+            <h3 class="project-card-title">Uraga Youth Agronomy Center & Community Library</h3>
+            <p class="project-card-summary">
+              A high-altitude educational hub providing agricultural textbooks, cupping demonstration stations, Brix sugar refractometer calibration, and nursery propagation training for young specialty producers.
+            </p>
+
+            <div class="project-farmer-callout">
+              <div class="project-farmer-callout-header">
+                <span>💬 Testimonial Link: Chaltu Desta</span>
+              </div>
+              <blockquote class="project-farmer-callout-text">
+                “This inspired the younger generation to build sustainable agribusinesses in Guji... mentored 42 young agronomists.”
+              </blockquote>
+            </div>
+
+            <div class="project-impact-stats-row">
+              <span class="project-impact-stat-chip accent">🎓 42 Youth Fellows Mentored</span>
+              <span class="project-impact-stat-chip">📖 Open Library & Cupping Lab</span>
+              <span class="project-impact-stat-chip">🌱 20,000 Shade Tree Nursery</span>
+              <span class="project-impact-stat-chip">🛣️ 14km All-Weather Road</span>
+            </div>
+
+            <div class="project-card-footer">
+              <button type="button" class="btn btn-primary btn-sm project-view-details-btn" data-project-id="uraga-center" data-i18n="projects_view_details">
+                Project Specifications
+              </button>
+              <div class="project-links-group">
+                <button type="button" class="project-quick-link-btn project-jump-farmer-btn" data-slide-index="3">
+                  Read Chaltu's Story →
+                </button>
+                <button type="button" class="project-quick-link-btn project-jump-map-btn" data-region-id="guji">
+                  Map View 🗺️
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Modal for Detailed Project Specifications -->
+    <div class="project-detail-modal-overlay" id="project-detail-modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="project-modal-backdrop"></div>
+      <div class="project-modal-container">
+        <button type="button" class="project-modal-close-btn" id="project-modal-close" aria-label="Close project specifications modal">✕</button>
+        <div id="project-modal-body">
+          <!-- Populated dynamically by scripts/community-projects.js -->
+        </div>
+      </div>
+    </div>
 
     <!-- Certifications & Sustainability (from mullege.com) -->
     <section class="content-card">
