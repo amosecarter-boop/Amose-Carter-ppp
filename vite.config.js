@@ -2,6 +2,11 @@ import { defineConfig } from 'vite';
 import { resolve } from 'path';
 
 export default defineConfig({
+  define: {
+    'import.meta.env.VITE_GOOGLE_MAPS_API_KEY': JSON.stringify(
+      process.env.VITE_GOOGLE_MAPS_API_KEY || 'AIzaSyBvop9YSUtBaBE9C33uo1Youd391_JQvTo'
+    ),
+  },
   server: {
     host: '0.0.0.0',
     port: 3000,

@@ -245,9 +245,77 @@
             });
         }
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
-                closeModal();
+        if (document.addEventListener) {
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
+                    closeModal();
+                }
+            });
+        }
+
+        /**
+         * Smoothly scrolls to the Community Projects section or a specific project card.
+         * Activates filter if the card is hidden, and triggers a brief attention glow.
+         */
+        function scrollToCommunityProject(projectId) {
+            const section = document.getElementById('community-projects-section');
+            if (!section) return;
+
+            let targetElement = section;
+            let targetCard = null;
+
+            if (projectId && projectId !== 'all') {
+                targetCard = section.querySelector(`.community-project-card[data-project-id="${projectId}"]`) ||
+                             document.getElementById(`project-card-${projectId.replace('-school', '').replace('-spring', '').replace('-well', '').replace('-center', '')}`) ||
+                             document.querySelector(`.project-view-details-btn[data-project-id="${projectId}"]`)?.closest('.community-project-card');
+
+                if (targetCard) {
+                    targetElement = targetCard;
+
+                    // Ensure target card is visible if a filter was active
+                    const cardCategory = targetCard.getAttribute('data-category');
+                    const activeFilterBtn = section.querySelector('.project-filter-btn.active');
+                    if (activeFilterBtn && activeFilterBtn.getAttribute('data-filter') !== 'all' && activeFilterBtn.getAttribute('data-filter') !== cardCategory) {
+                        const allFilterBtn = section.querySelector('.project-filter-btn[data-filter="all"]');
+                        if (allFilterBtn) {
+                            allFilterBtn.click();
+                        }
+                    }
+                }
+            }
+
+            // Calculate sticky nav / fixed header offset
+            const header = document.querySelector('.navbar, header, .site-header');
+            const navOffset = header ? header.offsetHeight + 24 : 80;
+            const elementPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
+            const offsetPosition = Math.max(0, elementPosition - navOffset);
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+
+            // If a specific card was targeted, add highlight pulse
+            if (targetCard) {
+                targetCard.classList.remove('project-card-highlighted');
+                void targetCard.offsetWidth; // force DOM reflow
+                targetCard.classList.add('project-card-highlighted');
+                setTimeout(() => {
+                    targetCard.classList.remove('project-card-highlighted');
+                }, 3000);
+            }
+        }
+
+        // Expose globally
+        window.scrollToCommunityProject = scrollToCommunityProject;
+
+        // Global event delegation for all project location buttons (including map pins, inspector, and controls)
+        document.addEventListener('click', (e) => {
+            const projectBtn = e.target.closest('.map-project-location-btn');
+            if (projectBtn) {
+                e.preventDefault();
+                const projectId = projectBtn.getAttribute('data-project-id') || 'all';
+                scrollToCommunityProject(projectId);
             }
         });
     }

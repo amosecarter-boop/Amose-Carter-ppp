@@ -164,13 +164,14 @@
             carousel_thumb_beans: "📦 Green Arabica",
 
             // Interactive Ethiopia Coffee Map
-            map_section_title: "🗺️ Ethiopian Coffee Origins & Mullege Operations",
+            map_section_title: "🗺️ Ethiopian Coffee Origins",
             map_section_sub: "Explore Mullege's private organic estates, eco-washing stations, and export processing infrastructure across Ethiopia's iconic coffee growing regions.",
             map_filter_all: "🌐 All Operations",
             map_filter_estate: "🌿 Bita Private Estate",
             map_filter_mills: "💧 Washing Mills (10 Stations)",
             map_filter_hub: "🏢 Addis Export Hub & Lab",
             map_filter_highland: "⛰️ Highland (>2,000m)",
+            map_filter_projects: "🏛️ Community Projects (4)",
             map_flow_toggle: "🚚 Supply Flow",
             map_reset_zoom: "Reset View",
             map_metric_regions: "6 Origin Belts",
@@ -361,13 +362,14 @@
             carousel_thumb_beans: "📦 አረንጓዴ ቡና",
 
             // Interactive Ethiopia Coffee Map
-            map_section_title: "🗺️ የኢትዮጵያ ቡና መገኛዎች እና የሙለገ ኦፕሬሽኖች",
+            map_section_title: "🗺️ የኢትዮጵያ ቡና መገኛዎች",
             map_section_sub: "በኢትዮጵያ ታዋቂ የቡና አብቃይ ክልሎች ውስጥ የሚገኙትን የሙለገ የግል ኦርጋኒክ እርሻዎች፣ የቡና ማጠቢያ ጣቢያዎች እና የኤክስፖርት ማዘጋጃ ማዕከሎችን ያስሱ።",
             map_filter_all: "🌐 ሁሉም ኦፕሬሽኖች",
             map_filter_estate: "🌿 የቢታ የግል እርሻ",
             map_filter_mills: "💧 የማጠቢያ ጣቢያዎች (10 ጣቢያዎች)",
             map_filter_hub: "🏢 አዲስ አበባ ዋና ማዕከል",
             map_filter_highland: "⛰️ ከፍተኛ ቦታዎች (>2,000ሜ)",
+            map_filter_projects: "🏛️ የማህበረሰብ ፕሮጀክቶች (4)",
             map_flow_toggle: "🚚 የአቅርቦት መስመር",
             map_reset_zoom: "ካርታውን መልስ",
             map_metric_regions: "6 የቡና ክልሎች",

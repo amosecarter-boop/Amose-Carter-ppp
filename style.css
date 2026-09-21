@@ -2382,27 +2382,518 @@ body.night-mode .carousel-dot.active {
 .map-viewport-wrapper {
     position: relative;
     width: 100%;
+    height: 620px;
     min-height: 540px;
     background: #f8fafc;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     overflow: hidden;
     box-shadow: var(--shadow-sm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: block;
+}
+
+@media (max-width: 900px) {
+    .map-viewport-wrapper {
+        height: 540px;
+    }
 }
 
 @media (max-width: 600px) {
     .map-viewport-wrapper {
-        min-height: 420px;
+        height: 440px;
+        min-height: 400px;
     }
+}
+
+/* =========================================================
+   GOOGLE MAPS PLATFORM & REAL MAP INTEGRATION
+   ========================================================= */
+.gmp-quota-banner {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    background: #fef3c7;
+    border-bottom: 1px solid #fde68a;
+    color: #78350f;
+    padding: 9px 16px;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.gmp-quota-banner a,
+.gmp-quota-link {
+    color: #451a03;
+    font-weight: 700;
+    text-decoration: underline;
+    margin-left: 4px;
+}
+
+.gmp-quota-banner a:hover,
+.gmp-quota-link:hover {
+    color: #92400e;
 }
 
 #ethiopia-coffee-map {
     width: 100%;
+    min-height: 540px;
     height: 100%;
     position: relative;
+    border-radius: inherit;
+    overflow: hidden;
+    display: block;
+    opacity: 0;
+    transform: scale(0.992);
+    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.map-viewport-wrapper.map-ready #ethiopia-coffee-map {
+    opacity: 1;
+    transform: scale(1);
+}
+
+@media (max-width: 900px) {
+    #ethiopia-coffee-map {
+        min-height: 540px;
+    }
+}
+
+@media (max-width: 600px) {
+    #ethiopia-coffee-map {
+        min-height: 400px;
+    }
+}
+
+/* Google Maps Advanced Markers for Coffee Stations */
+@keyframes mapMarkerDropIn {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -75%) scale(0.6);
+    }
+    65% {
+        opacity: 1;
+        transform: translate(-50%, -46%) scale(1.06);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.gmp-marker-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gmp-marker-wrapper.gmp-marker-enter {
+    opacity: 0;
+    animation: mapMarkerDropIn 0.55s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+    animation-delay: calc(140ms + var(--marker-index, 0) * 35ms);
+}
+
+.gmp-marker-wrapper:hover {
+    transform: translate(-50%, -50%) scale(1.15);
+    z-index: 9999 !important;
+}
+
+.gmp-station-node {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    border: 2.5px solid #ffffff;
+    font-size: 17px;
+}
+
+.gmp-pulse-halo {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    animation: stationPulse 2.4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.gmp-marker-label {
+    margin-top: 4px;
+    background: rgba(15, 23, 42, 0.90);
+    color: #ffffff;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    pointer-events: none;
+}
+
+/* Google Maps Community Project Marker */
+@keyframes mapProjectPillDropIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-12px) scale(0.8);
+    }
+    65% {
+        opacity: 1;
+        transform: translateY(2px) scale(1.04);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.gmp-project-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(4px);
+    padding: 3px 9px 3px 7px;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    border: 2px solid;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: #0f172a;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    white-space: nowrap;
+}
+
+.gmp-project-pill.gmp-marker-enter {
+    opacity: 0;
+    animation: mapProjectPillDropIn 0.5s cubic-bezier(0.34, 1.35, 0.64, 1) forwards;
+    animation-delay: calc(260ms + var(--marker-index, 0) * 40ms);
+}
+
+.gmp-project-pill:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.gmp-project-radar {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    animation: projectRadar 1.8s ease-out infinite;
+}
+
+@keyframes projectRadar {
+    0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { transform: scale(1.3); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+    100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.map-loading-indicator {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+    z-index: 5;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.map-loading-indicator.map-loading-fade {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.map-loading-spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid rgba(59, 130, 246, 0.2);
+    border-top-color: #3b82f6;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+/* =========================================================
+   TOPOGRAPHIC MAP & INSPECTOR SKELETON LOADING STATE
+   ========================================================= */
+.map-loading-skeleton {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    background: var(--surface-2);
+    border-radius: inherit;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.map-loading-skeleton.skeleton-fade {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.map-skeleton-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text);
+    pointer-events: none;
+}
+
+.map-skeleton-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(13, 71, 161, 0.2);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+    flex-shrink: 0;
+}
+
+.map-skeleton-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+    inset: 0;
+}
+
+.skeleton-contour-base {
+    stroke: var(--border);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 4;
+}
+
+.skeleton-contour-highland {
+    stroke: var(--border);
+    stroke-width: 1;
+}
+
+.skeleton-belt-pulse {
+    animation: skeletonBeltPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes skeletonBeltPulse {
+    0% { opacity: 0.14; }
+    100% { opacity: 0.32; }
+}
+
+.skeleton-flow-line {
+    stroke: #3b82f6;
+    stroke-width: 2;
+    stroke-dasharray: 6 6;
+    stroke-opacity: 0.55;
+    animation: flowDashes 1.6s linear infinite;
+}
+
+.skeleton-radar-ring {
+    fill: none;
+    stroke-width: 2;
+    animation: skeletonRadarRing 2s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+.skeleton-radar-blue { stroke: rgba(59, 130, 246, 0.7); }
+.skeleton-radar-green { stroke: rgba(16, 185, 129, 0.7); }
+.skeleton-radar-amber { stroke: rgba(245, 158, 11, 0.7); }
+.skeleton-radar-teal { stroke: rgba(20, 184, 166, 0.7); }
+
+@keyframes skeletonRadarRing {
+    0% { r: 6; opacity: 1; }
+    100% { r: 24; opacity: 0; }
+}
+
+.map-skeleton-controls {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.skeleton-btn-stub {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+}
+
+.map-skeleton-legend {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.skeleton-legend-line {
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 4px;
+}
+
+/* Shimmer animation keyframes for all skeleton UI */
+@keyframes skeletonShimmerSweep {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.skeleton-shimmer {
+    background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface) 50%, var(--surface-2) 75%);
+    background-size: 200% 100%;
+    animation: skeletonShimmerSweep 1.8s ease-in-out infinite;
+}
+
+/* Inspector Card Skeleton State */
+.inspector-skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 100%;
+    width: 100%;
+}
+
+.skeleton-badge-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.skeleton-pill {
+    height: 22px;
+    border-radius: 999px;
+}
+
+.skeleton-pill-md { width: 140px; }
+.skeleton-pill-sm { width: 70px; }
+
+.skeleton-title-bar {
+    height: 28px;
+    width: 65%;
+    border-radius: 6px;
+}
+
+.skeleton-sub-bar {
+    height: 16px;
+    width: 85%;
+    border-radius: 4px;
+    margin-top: -6px;
+}
+
+.skeleton-specs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 4px 0;
+}
+
+.skeleton-spec-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.skeleton-spec-lbl {
+    height: 10px;
+    width: 50%;
+    border-radius: 3px;
+}
+
+.skeleton-spec-val {
+    height: 14px;
+    width: 75%;
+    border-radius: 4px;
+}
+
+.skeleton-detail-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.skeleton-section-lbl-stub {
+    height: 11px;
+    width: 90px;
+    border-radius: 3px;
+}
+
+.skeleton-desc-line {
+    height: 13px;
+    width: 100%;
+    border-radius: 4px;
+}
+
+.skeleton-chips-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.skeleton-chip-stub {
+    height: 22px;
+    width: 64px;
+    border-radius: 6px;
+}
+
+.skeleton-cta-stub {
+    height: 42px;
+    width: 100%;
+    border-radius: var(--radius-sm);
+    margin-top: auto;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
 }
 
 .ethiopia-map-svg {
@@ -2499,6 +2990,14 @@ body.night-mode .carousel-dot.active {
     flex-direction: column;
     gap: 8px;
     z-index: 10;
+    opacity: 0;
+    transform: translateX(12px);
+    transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.3s, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+}
+
+.map-viewport-wrapper.map-ready .map-controls-overlay {
+    opacity: 1;
+    transform: translateX(0);
 }
 
 .map-ctrl-btn {
@@ -2533,30 +3032,166 @@ body.night-mode .carousel-dot.active {
     border-color: var(--primary);
 }
 
-/* Floating Legend on Map */
+/* Automated Legend Overlay & Dynamic Filter Highlights */
 .map-legend-overlay {
     position: absolute;
     bottom: 12px;
     left: 12px;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
-    padding: 8px 12px;
-    font-size: 0.72rem;
+    padding: 10px 12px;
+    font-size: 0.74rem;
     color: var(--text-muted);
     z-index: 10;
-    box-shadow: var(--shadow-sm);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
+    min-width: 215px;
+    max-width: 260px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.38s, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.38s;
+}
+
+.map-viewport-wrapper.map-ready .map-legend-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.map-legend-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+}
+
+.map-legend-title {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.map-legend-reset-btn {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 7px;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.map-legend-reset-btn:hover {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+}
+
+.map-legend-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
 }
 
 .map-legend-item {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
+    padding: 4px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    user-select: none;
+    border: 1px solid transparent;
+}
+
+.map-legend-item:hover {
+    background: var(--surface-2);
+}
+
+.map-legend-item .legend-label {
+    flex: 1;
+    font-size: 0.73rem;
+    font-weight: 500;
+    color: var(--text);
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.map-legend-item .legend-count-pill {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--surface-2);
+    padding: 1px 5px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+/* Automated Legend Highlight States */
+.map-legend-item.is-active {
+    background: rgba(13, 71, 161, 0.09);
+    border-color: rgba(13, 71, 161, 0.35);
+    font-weight: 700;
+    transform: translateX(3px);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.map-legend-item.is-active .legend-label {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.map-legend-item.is-active .legend-count-pill {
+    background: var(--primary);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* Dim non-relevant categories when a specific filter is active */
+.map-legend-overlay.has-active-filter .map-legend-item:not(.is-active) {
+    opacity: 0.38;
+    filter: grayscale(35%);
+}
+
+.map-legend-overlay.has-active-filter .map-legend-item:not(.is-active):hover {
+    opacity: 0.85;
+    filter: none;
+}
+
+.map-legend-status-tag {
+    margin-top: 2px;
+    padding-top: 5px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.map-legend-status-tag .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+    display: inline-block;
+}
+
+.map-legend-overlay.has-active-filter .map-legend-status-tag .status-dot {
+    background: var(--primary);
+    box-shadow: 0 0 0 2px rgba(13, 71, 161, 0.2);
 }
 
 .legend-dot {
@@ -2564,6 +3199,11 @@ body.night-mode .carousel-dot.active {
     height: 8px;
     border-radius: 50%;
     display: inline-block;
+    flex-shrink: 0;
+}
+
+.legend-line-icon {
+    flex-shrink: 0;
 }
 
 /* Floating Tooltip */
@@ -2885,6 +3525,91 @@ body.night-mode .carousel-dot.active {
     color: var(--text-muted);
 }
 
+/* Inspector Card Entry Animation */
+.inspector-content-enter {
+    animation: inspectorCardFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes inspectorCardFadeIn {
+    0% {
+        opacity: 0.55;
+        transform: translateY(6px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Map Metrics Strip Staggered Entrance */
+@keyframes metricBoxFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.coffee-map-section.map-section-ready .map-metrics-strip .map-metric-box {
+    animation: metricBoxFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.coffee-map-section.map-section-ready .map-metrics-strip .map-metric-box:nth-child(1) { animation-delay: 0.15s; }
+.coffee-map-section.map-section-ready .map-metrics-strip .map-metric-box:nth-child(2) { animation-delay: 0.22s; }
+.coffee-map-section.map-section-ready .map-metrics-strip .map-metric-box:nth-child(3) { animation-delay: 0.29s; }
+.coffee-map-section.map-section-ready .map-metrics-strip .map-metric-box:nth-child(4) { animation-delay: 0.36s; }
+.coffee-map-section.map-section-ready .map-metrics-strip .map-metric-box:nth-child(5) { animation-delay: 0.43s; }
+
+/* Region Navigation Pills Subtle Entrance */
+@keyframes pillFadeSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.coffee-map-section.map-section-ready .region-pills-bar .region-nav-pill {
+    animation: pillFadeSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.coffee-map-section.map-section-ready .region-pills-bar .region-nav-pill:nth-child(1) { animation-delay: 0.05s; }
+.coffee-map-section.map-section-ready .region-pills-bar .region-nav-pill:nth-child(2) { animation-delay: 0.09s; }
+.coffee-map-section.map-section-ready .region-pills-bar .region-nav-pill:nth-child(3) { animation-delay: 0.13s; }
+.coffee-map-section.map-section-ready .region-pills-bar .region-nav-pill:nth-child(4) { animation-delay: 0.17s; }
+.coffee-map-section.map-section-ready .region-pills-bar .region-nav-pill:nth-child(5) { animation-delay: 0.21s; }
+.coffee-map-section.map-section-ready .region-pills-bar .region-nav-pill:nth-child(6) { animation-delay: 0.25s; }
+.coffee-map-section.map-section-ready .region-pills-bar .region-nav-pill:nth-child(7) { animation-delay: 0.29s; }
+
+/* Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    #ethiopia-coffee-map,
+    .map-controls-overlay,
+    .map-legend-overlay,
+    .gmp-marker-wrapper,
+    .gmp-project-pill,
+    .region-inspector-card,
+    .inspector-content-enter,
+    .map-metric-box,
+    .region-nav-pill,
+    .skeleton-shimmer,
+    .skeleton-belt-pulse,
+    .skeleton-radar-ring,
+    .skeleton-flow-line,
+    .map-skeleton-spinner {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
 /* =========================================================
    MAP NIGHT MODE ADAPTATIONS
    ========================================================= */
@@ -2892,6 +3617,28 @@ body.night-mode .carousel-dot.active {
 body.night-mode .map-viewport-wrapper {
     background: #0f172a;
     border-color: #334155;
+}
+
+body.night-mode .map-loading-skeleton {
+    background: #0f172a;
+}
+
+body.night-mode .map-skeleton-badge {
+    background: rgba(15, 23, 42, 0.95);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #f8fafc;
+}
+
+body.night-mode .skeleton-btn-stub,
+body.night-mode .map-skeleton-legend,
+body.night-mode .skeleton-spec-box {
+    background: rgba(30, 41, 59, 0.85);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.night-mode .skeleton-shimmer {
+    background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+    background-size: 200% 100%;
 }
 
 body.night-mode .country-boundary-path {
@@ -2926,9 +3673,29 @@ body.night-mode .map-ctrl-btn.active {
 }
 
 body.night-mode .map-legend-overlay {
-    background: rgba(30, 41, 59, 0.9);
-    border-color: #475569;
+    background: rgba(15, 23, 42, 0.94);
+    border-color: rgba(255, 255, 255, 0.12);
     color: #94a3b8;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+body.night-mode .map-legend-item.is-active {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: rgba(59, 130, 246, 0.5);
+}
+
+body.night-mode .map-legend-item.is-active .legend-label {
+    color: #60a5fa;
+}
+
+body.night-mode .map-legend-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+body.night-mode .map-legend-reset-btn {
+    background: #1e293b;
+    border-color: #334155;
+    color: #60a5fa;
 }
 
 body.night-mode .flavor-chip {
@@ -4142,6 +4909,275 @@ body.night-mode .modal-meta-grid,
 body.night-mode .modal-farmer-connection-box {
     background: #1e293b;
     border-color: #334155;
+}
+
+/* ==========================================================================
+   Interactive Map - Community Project Locations & Auto-Scroll Interactions
+   ========================================================================== */
+
+/* 1. D3 Map Project Markers */
+.project-location-marker {
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    outline: none;
+}
+
+.project-location-marker:hover .project-marker-circle,
+.project-location-marker:focus-visible .project-marker-circle {
+    transform: scale(1.22);
+    transform-origin: 0 0;
+    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.7));
+}
+
+.project-location-marker:focus-visible {
+    outline: 2px solid #f59e0b;
+    outline-offset: 4px;
+}
+
+.project-marker-pulse {
+    animation: projectRadarPulse 2.8s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+    transform-origin: 0 0;
+    pointer-events: none;
+}
+
+@keyframes projectRadarPulse {
+    0% {
+        r: 13px;
+        opacity: 0.9;
+        stroke-width: 2.5px;
+    }
+    60% {
+        r: 28px;
+        opacity: 0.15;
+        stroke-width: 1px;
+    }
+    100% {
+        r: 34px;
+        opacity: 0;
+        stroke-width: 0.5px;
+    }
+}
+
+.project-marker-tag {
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    pointer-events: none;
+}
+
+.project-location-marker:hover .project-marker-tag {
+    transform: translate(18px, -12px) scale(1.05);
+}
+
+/* 2. Map Region Inspector - Community Project Callout & Jump Button */
+.inspector-project-callout-section {
+    margin-top: 14px;
+    margin-bottom: 8px;
+}
+
+.inspector-project-callout {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(245, 158, 11, 0.08) 100%);
+    border: 1.5px solid rgba(16, 185, 129, 0.32);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.inspector-project-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.inspector-project-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #065f46;
+    background: #d1fae5;
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+.inspector-project-loc {
+    font-size: 0.78rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.inspector-project-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.35;
+    margin: 0 0 6px 0;
+}
+
+.inspector-project-desc {
+    font-size: 0.82rem;
+    color: #475569;
+    line-height: 1.45;
+    margin: 0 0 12px 0;
+}
+
+.inspector-project-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 14px;
+    background: #0f172a;
+    color: #ffffff !important;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.inspector-project-btn:hover {
+    background: #1e293b;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+
+.inspector-project-btn:active {
+    transform: translateY(0);
+}
+
+.inspector-project-btn svg {
+    transition: transform 0.2s ease;
+}
+
+.inspector-project-btn:hover svg {
+    transform: translateY(2px);
+}
+
+/* 3. Floating Tooltip Project Callout & Button */
+.tooltip-project-callout {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.18);
+}
+
+.tooltip-project-body {
+    padding-top: 6px;
+}
+
+.tooltip-proj-loc {
+    font-size: 0.76rem;
+    color: #cbd5e1;
+    margin-bottom: 4px;
+}
+
+.tooltip-proj-badge {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #fde047;
+    margin-bottom: 8px;
+}
+
+.tooltip-project-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 6px 10px;
+    background: rgba(245, 158, 11, 0.22);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    border-radius: 6px;
+    color: #fef3c7;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.tooltip-project-btn:hover {
+    background: rgba(245, 158, 11, 0.38);
+    border-color: #f59e0b;
+    color: #ffffff;
+}
+
+/* 4. Highlight Animation on Target Community Project Card */
+.project-card-highlighted {
+    animation: projectCardAttention 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+    position: relative;
+    z-index: 10;
+}
+
+@keyframes projectCardAttention {
+    0% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.8), 0 10px 25px -5px rgba(0, 0, 0, 0.25);
+        border-color: #10b981;
+        transform: scale(1.028);
+    }
+    30% {
+        box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.4), 0 20px 30px -8px rgba(16, 185, 129, 0.25);
+        border-color: #059669;
+        transform: scale(1.035);
+    }
+    70% {
+        box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2), 0 12px 20px -6px rgba(0, 0, 0, 0.15);
+        border-color: #10b981;
+        transform: scale(1.01);
+    }
+    100% {
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        border-color: var(--border);
+        transform: scale(1);
+    }
+}
+
+/* 5. Dark Mode Support */
+body.night-mode .inspector-project-callout {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(245, 158, 11, 0.10) 100%);
+    border-color: rgba(16, 185, 129, 0.4);
+}
+
+body.night-mode .inspector-project-title {
+    color: #f8fafc;
+}
+
+body.night-mode .inspector-project-desc {
+    color: #cbd5e1;
+}
+
+body.night-mode .inspector-project-loc {
+    color: #94a3b8;
+}
+
+body.night-mode .inspector-project-badge {
+    background: rgba(16, 185, 129, 0.25);
+    color: #34d399;
+}
+
+body.night-mode .inspector-project-btn {
+    background: #1e293b;
+    color: #f8fafc !important;
+    border-color: #334155;
+}
+
+body.night-mode .inspector-project-btn:hover {
+    background: #334155;
+    border-color: #475569;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-marker-pulse {
+        animation: none;
+    }
+    .project-card-highlighted {
+        animation: none;
+        outline: 3px solid #10b981;
+    }
 }
 
 

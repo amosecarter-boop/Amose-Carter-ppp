@@ -11,11 +11,29 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Noto+Sans+Ethiopic&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20260817-3">
+  <script>
+    // Tier 1 Google Maps Platform Quota Defense & Authentication Error Listener
+    window.gm_authFailure = () => {
+      window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+    };
+    const origConsoleError = console.error;
+    console.error = (...args) => {
+      origConsoleError.apply(console, args);
+      const msg = args.map((a) => String(a)).join(' ');
+      if (msg.includes('OverQuotaMapError') || msg.includes('QuotaExceededError')) {
+        window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+      }
+    };
+    window.addEventListener('gmp-quota-exceeded', () => {
+      const banner = document.getElementById('gmp-quota-banner');
+      if (banner) banner.style.display = 'block';
+    });
+  </script>
   <script src="scripts/theme.js?v=20260817-3"></script>
   <script src="scripts/i18n.js?v=20260917-2"></script>
   <script src="scripts/scroll-to-top.js?v=20260917-1"></script>
   <script src="scripts/d3.min.js"></script>
-  <script src="scripts/ethiopia-map.js" defer></script>
+  <script type="module" src="scripts/ethiopia-map.js"></script>
   <script src="scripts/farmer-carousel.js" defer></script>
   <script src="scripts/community-projects.js" defer></script>
   <style>
@@ -67,6 +85,12 @@
   </style>
 </head>
 <body>
+  <!-- Google Maps Quota Warning Banner (Tier 2 Case A) -->
+  <div id="gmp-quota-banner" style="display:none;" class="gmp-quota-banner">
+    <span>
+      Google Maps Platform quota reached. If you are the app owner, visit <a href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors" target="_blank" rel="noopener noreferrer" class="gmp-quota-link">maps developer site</a> for instructions to update your account.
+    </span>
+  </div>
   <header>
     <button id="lang-toggle" class="header-lang-toggle" type="button" aria-label="Switch to Amharic / ወደ አማርኛ ቀይር" title="Switch to Amharic / ወደ አማርኛ ቀይር">
       <span class="lang-flag">🌐</span> <span class="lang-label">አማርኛ</span> <span class="lang-pill">AM</span>
@@ -165,7 +189,7 @@
     <section class="content-card coffee-map-section" id="coffee-origins-map-section">
       <div class="map-header-intro">
         <div class="map-header-text">
-          <h2 data-i18n="map_section_title">🗺️ Ethiopian Coffee Origins & Mullege Operations</h2>
+          <h2 data-i18n="map_section_title">🗺️ Ethiopian Coffee Origins</h2>
           <p data-i18n="map_section_sub">
             Explore Mullege's private organic estates, eco-washing stations, and export processing infrastructure across Ethiopia's iconic coffee growing regions.
           </p>
@@ -180,6 +204,7 @@
           <button type="button" class="map-filter-btn" data-category="washing_mill" data-i18n="map_filter_mills">💧 Washing Mills (10 Stations)</button>
           <button type="button" class="map-filter-btn" data-category="export_hub" data-i18n="map_filter_hub">🏢 Addis Export Hub & Lab</button>
           <button type="button" class="map-filter-btn" data-category="highland" data-i18n="map_filter_highland">⛰️ Highland (>2,000m)</button>
+          <button type="button" class="map-filter-btn map-project-location-btn" data-category="projects" data-project-id="all" data-i18n="map_filter_projects" title="View Community Projects on map and scroll to project specifications">🏛️ Community Projects (4)</button>
         </div>
       </div>
 
@@ -198,6 +223,91 @@
       <div class="coffee-map-layout">
         <!-- Left: D3 Map Viewport -->
         <div class="map-viewport-wrapper" id="map-viewport-container">
+          <!-- Loading Skeleton State for Map Viewport while Geo-Data & Map Initialize -->
+          <div class="map-loading-skeleton" id="map-loading-skeleton" aria-label="Loading map and geographical data">
+            <!-- Top Loading Status Badge -->
+            <div class="map-skeleton-badge">
+              <span class="map-skeleton-spinner"></span>
+              <span class="map-skeleton-badge-text">Initializing Ethiopian Origins Map & Geo-Data...</span>
+            </div>
+
+            <!-- SVG Geo-Topographic Skeleton Silhouette -->
+            <svg class="map-skeleton-svg" viewBox="0 0 800 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="skeleton-shimmer-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="var(--surface-2)" stop-opacity="0.8" />
+                  <stop offset="50%" stop-color="var(--surface)" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="var(--surface-2)" stop-opacity="0.8" />
+                  <animate attributeName="x1" from="-100%" to="200%" dur="2s" repeatCount="indefinite" />
+                  <animate attributeName="x2" from="0%" to="300%" dur="2s" repeatCount="indefinite" />
+                </linearGradient>
+                <pattern id="skeleton-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.08" />
+                </pattern>
+              </defs>
+
+              <!-- Lat/Long Coordinate Grid -->
+              <rect width="100%" height="100%" fill="url(#skeleton-grid)" />
+
+              <!-- Ethiopia Highland Contour Silhouettes -->
+              <path d="M 180,90 Q 240,70 330,80 T 480,100 T 620,160 T 670,260 T 620,380 T 460,460 T 320,440 T 200,360 T 150,220 Z" 
+                    class="skeleton-contour-base" fill="url(#skeleton-shimmer-grad)" />
+
+              <!-- Highland Central Plateau -->
+              <path d="M 280,160 Q 360,130 450,150 T 520,240 T 470,360 T 350,380 T 260,290 T 250,200 Z" 
+                    class="skeleton-contour-highland" fill="var(--surface-2)" opacity="0.6" />
+
+              <!-- Coffee Growing Belts (Kaffa, Sidama, Yirgacheffe, Guji, Harrar) -->
+              <path d="M 220,260 Q 250,250 280,270 T 290,320 T 250,340 T 210,310 Z" class="skeleton-belt-pulse" fill="#10b981" opacity="0.22" />
+              <path d="M 330,310 Q 380,290 420,310 T 430,370 T 370,390 T 320,350 Z" class="skeleton-belt-pulse" fill="#f59e0b" opacity="0.22" />
+              <path d="M 420,340 Q 460,330 490,350 T 490,400 T 440,410 T 410,370 Z" class="skeleton-belt-pulse" fill="#14b8a6" opacity="0.22" />
+              <path d="M 520,170 Q 560,160 590,180 T 600,220 T 550,240 T 510,210 Z" class="skeleton-belt-pulse" fill="#eab308" opacity="0.22" />
+
+              <!-- Animated Logistics Skeleton Flow Lines -->
+              <line x1="250" y1="290" x2="380" y2="210" class="skeleton-flow-line" />
+              <line x1="370" y1="340" x2="380" y2="210" class="skeleton-flow-line" />
+              <line x1="450" y1="370" x2="380" y2="210" class="skeleton-flow-line" />
+              <line x1="550" y1="200" x2="380" y2="210" class="skeleton-flow-line" />
+
+              <!-- Geographic Nodes with radar rings -->
+              <g transform="translate(380, 210)">
+                <circle r="14" class="skeleton-radar-ring skeleton-radar-blue" />
+                <circle r="6" fill="#3b82f6" />
+              </g>
+              <g transform="translate(250, 290)">
+                <circle r="12" class="skeleton-radar-ring skeleton-radar-green" />
+                <circle r="5" fill="#10b981" />
+              </g>
+              <g transform="translate(370, 340)">
+                <circle r="11" class="skeleton-radar-ring skeleton-radar-amber" />
+                <circle r="5" fill="#f59e0b" />
+              </g>
+              <g transform="translate(450, 370)">
+                <circle r="10" class="skeleton-radar-ring skeleton-radar-teal" />
+                <circle r="4" fill="#14b8a6" />
+              </g>
+              <g transform="translate(550, 200)">
+                <circle r="10" class="skeleton-radar-ring skeleton-radar-amber" />
+                <circle r="4" fill="#eab308" />
+              </g>
+            </svg>
+
+            <!-- Floating Skeleton Controls -->
+            <div class="map-skeleton-controls">
+              <div class="skeleton-btn-stub skeleton-shimmer"></div>
+              <div class="skeleton-btn-stub skeleton-shimmer"></div>
+              <div class="skeleton-btn-stub skeleton-shimmer"></div>
+              <div class="skeleton-btn-stub skeleton-shimmer"></div>
+            </div>
+
+            <!-- Floating Skeleton Legend -->
+            <div class="map-skeleton-legend">
+              <div class="skeleton-legend-line skeleton-shimmer" style="width:75px;"></div>
+              <div class="skeleton-legend-line skeleton-shimmer" style="width:110px;"></div>
+              <div class="skeleton-legend-line skeleton-shimmer" style="width:95px;"></div>
+            </div>
+          </div>
+
           <div id="ethiopia-coffee-map" class="map-canvas-area" aria-label="Interactive Map of Ethiopia Coffee Growing Regions"></div>
 
           <!-- Floating Map Controls -->
@@ -205,33 +315,84 @@
             <button type="button" class="map-ctrl-btn" id="map-zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
             <button type="button" class="map-ctrl-btn" id="map-zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
             <button type="button" class="map-ctrl-btn" id="map-zoom-reset" title="Reset map view" aria-label="Reset map view">↺</button>
+            <button type="button" class="map-ctrl-btn" id="map-type-toggle" title="Toggle Satellite / Terrain view" aria-label="Toggle Satellite / Terrain view">🛰️</button>
             <button type="button" class="map-ctrl-btn active" id="map-flow-toggle" title="Toggle supply chain flow lines" aria-label="Toggle supply chain flow lines">🚚</button>
+            <button type="button" class="map-ctrl-btn map-project-location-btn" id="map-goto-projects" data-project-id="all" title="Scroll to Community Projects" aria-label="Scroll to Community Projects">🏛️</button>
           </div>
 
-          <!-- Floating Map Legend -->
-          <div class="map-legend-overlay">
-            <div class="map-legend-item">
-              <span class="legend-dot" style="background:#10b981;"></span>
-              <span>Private Organic Estate</span>
+          <!-- Automated Interactive Floating Map Legend -->
+          <div class="map-legend-overlay" id="map-legend-overlay" aria-label="Interactive map operations legend">
+            <div class="map-legend-header">
+              <span class="map-legend-title">Operations Legend</span>
+              <button type="button" class="map-legend-reset-btn" id="map-legend-reset-btn" title="Reset filter to show all operations" style="display: none;">Show All</button>
             </div>
-            <div class="map-legend-item">
-              <span class="legend-dot" style="background:#f59e0b;"></span>
-              <span>Washing Stations / Mills</span>
+            <div class="map-legend-list" id="map-legend-list" role="list">
+              <div class="map-legend-item" data-category="estate" role="button" tabindex="0" title="Click to filter by Bita Private Estate">
+                <span class="legend-dot" style="background:#10b981;"></span>
+                <span class="legend-label">Private Organic Estate</span>
+                <span class="legend-count-pill">1 Estate</span>
+              </div>
+              <div class="map-legend-item" data-category="washing_mill" role="button" tabindex="0" title="Click to filter by Washing Stations & Mills">
+                <span class="legend-dot" style="background:#f59e0b;"></span>
+                <span class="legend-label">Washing Stations / Mills</span>
+                <span class="legend-count-pill">10 Stations</span>
+              </div>
+              <div class="map-legend-item" data-category="export_hub" role="button" tabindex="0" title="Click to filter by Addis Export Hub & Q-Lab">
+                <span class="legend-dot" style="background:#3b82f6;"></span>
+                <span class="legend-label">Addis Export Hub & Lab</span>
+                <span class="legend-count-pill">HQ / Q-Lab</span>
+              </div>
+              <div class="map-legend-item" data-category="highland" role="button" tabindex="0" title="Click to filter by Highland (>2,000m) Belts">
+                <span class="legend-dot" style="background:#14b8a6;"></span>
+                <span class="legend-label">Highland (>2,000m)</span>
+                <span class="legend-count-pill">3 Belts</span>
+              </div>
+              <div class="map-legend-item" data-category="projects" role="button" tabindex="0" title="Click to filter by Community Infrastructure Projects">
+                <span class="legend-dot" style="background:#8b5cf6;"></span>
+                <span class="legend-label">Community Projects</span>
+                <span class="legend-count-pill">4 Projects</span>
+              </div>
+              <div class="map-legend-item map-legend-route-item" data-category="flow" role="button" tabindex="0" title="Click to toggle supply logistics routes">
+                <span class="legend-line-icon" style="display:inline-block;width:14px;height:2px;border-top:2px dashed #3b82f6;"></span>
+                <span class="legend-label">Logistics to Addis</span>
+                <span class="legend-count-pill">Corridors</span>
+              </div>
             </div>
-            <div class="map-legend-item">
-              <span class="legend-dot" style="background:#3b82f6;"></span>
-              <span>Addis Export Hub & Q-Lab</span>
-            </div>
-            <div class="map-legend-item">
-              <span style="display:inline-block;width:14px;height:2px;border-top:2px dashed #3b82f6;"></span>
-              <span>Supply Logistics to Addis</span>
+            <div class="map-legend-status-tag" id="map-legend-status-tag">
+              <span class="status-dot"></span>
+              <span class="status-text" id="map-legend-status-text">All Operations Active (15+ Sites)</span>
             </div>
           </div>
         </div>
 
-        <!-- Right: Interactive Region Inspector Card -->
+        <!-- Right: Interactive Region Inspector Card (with pre-rendered skeleton) -->
         <div class="region-inspector-card" id="region-inspector-card" aria-live="polite">
-          <!-- Populated dynamically by scripts/ethiopia-map.js -->
+          <div class="inspector-skeleton" id="inspector-skeleton" aria-hidden="true">
+            <div class="skeleton-badge-row">
+              <div class="skeleton-pill skeleton-pill-md skeleton-shimmer"></div>
+              <div class="skeleton-pill skeleton-pill-sm skeleton-shimmer"></div>
+            </div>
+            <div class="skeleton-title-bar skeleton-shimmer"></div>
+            <div class="skeleton-sub-bar skeleton-shimmer"></div>
+            <div class="skeleton-specs-grid">
+              <div class="skeleton-spec-box"><div class="skeleton-spec-lbl skeleton-shimmer"></div><div class="skeleton-spec-val skeleton-shimmer"></div></div>
+              <div class="skeleton-spec-box"><div class="skeleton-spec-lbl skeleton-shimmer"></div><div class="skeleton-spec-val skeleton-shimmer"></div></div>
+              <div class="skeleton-spec-box"><div class="skeleton-spec-lbl skeleton-shimmer"></div><div class="skeleton-spec-val skeleton-shimmer"></div></div>
+              <div class="skeleton-spec-box"><div class="skeleton-spec-lbl skeleton-shimmer"></div><div class="skeleton-spec-val skeleton-shimmer"></div></div>
+            </div>
+            <div class="skeleton-detail-block">
+              <div class="skeleton-section-lbl-stub skeleton-shimmer"></div>
+              <div class="skeleton-desc-line skeleton-shimmer"></div>
+              <div class="skeleton-desc-line skeleton-shimmer" style="width: 82%;"></div>
+            </div>
+            <div class="skeleton-chips-row">
+              <div class="skeleton-chip-stub skeleton-shimmer"></div>
+              <div class="skeleton-chip-stub skeleton-shimmer"></div>
+              <div class="skeleton-chip-stub skeleton-shimmer"></div>
+              <div class="skeleton-chip-stub skeleton-shimmer"></div>
+            </div>
+            <div class="skeleton-cta-stub skeleton-shimmer"></div>
+          </div>
         </div>
       </div>
 
@@ -569,7 +730,7 @@
       <div class="community-projects-grid">
 
         <!-- Project 1: Konga Village Primary School (Yirgacheffe) -->
-        <article class="community-project-card" data-category="schools" id="project-card-konga">
+        <article class="community-project-card" data-category="schools" data-project-id="konga-school" id="project-card-konga">
           <div class="project-card-media">
             <img src="images/project_konga_school.jpg" alt="Konga Village Primary School in Yirgacheffe with schoolchildren in uniforms" class="project-card-img" loading="lazy" referrerPolicy="no-referrer">
             <div class="project-card-overlay"></div>
@@ -618,7 +779,7 @@
         </article>
 
         <!-- Project 2: Bita Mountain Spring Pipeline (Kaffa) -->
-        <article class="community-project-card" data-category="water" id="project-card-kaffa">
+        <article class="community-project-card" data-category="water" data-project-id="kaffa-spring" id="project-card-kaffa">
           <div class="project-card-media">
             <img src="images/project_kaffa_spring.jpg" alt="Bita Mountain Spring Water Pipeline & Distribution Station in Kaffa cloud forest" class="project-card-img" loading="lazy" referrerPolicy="no-referrer">
             <div class="project-card-overlay"></div>
@@ -667,7 +828,7 @@
         </article>
 
         <!-- Project 3: Dongora Deep Borehole & Solar Pumping Station (Sidama) -->
-        <article class="community-project-card" data-category="water" id="project-card-sidama">
+        <article class="community-project-card" data-category="water" data-project-id="sidama-well" id="project-card-sidama">
           <div class="project-card-media">
             <img src="images/project_sidama_well.jpg" alt="Dongora Deep Well & Solar Powered Water Pumping Station in Sidama" class="project-card-img" loading="lazy" referrerPolicy="no-referrer">
             <div class="project-card-overlay"></div>
@@ -716,7 +877,7 @@
         </article>
 
         <!-- Project 4: Uraga Youth Agronomy Center & Community Library (Guji) -->
-        <article class="community-project-card" data-category="schools" id="project-card-uraga">
+        <article class="community-project-card" data-category="schools" data-project-id="uraga-center" id="project-card-uraga">
           <div class="project-card-media">
             <img src="images/project_uraga_center.jpg" alt="Uraga Highland Youth Agronomy Center and Community Library in Guji" class="project-card-img" loading="lazy" referrerPolicy="no-referrer">
             <div class="project-card-overlay"></div>
