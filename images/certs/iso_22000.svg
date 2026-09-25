@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="isoBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="isoSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+    <linearGradient id="isoGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <filter id="isoShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <!-- Outer Badge / Shield -->
+  <rect x="10" y="10" width="180" height="180" rx="40" fill="url(#isoBlue)" stroke="url(#isoSilver)" stroke-width="4" filter="url(#isoShadow)"/>
+  
+  <!-- Subtle globe grid lines in background -->
+  <circle cx="100" cy="72" r="42" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+  <ellipse cx="100" cy="72" rx="20" ry="42" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+  <line x1="58" y1="72" x2="142" y2="72" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+  <line x1="64" y1="52" x2="136" y2="52" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+  <line x1="64" y1="92" x2="136" y2="92" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+  
+  <!-- Shield with Gold checkmark in center -->
+  <path d="M 100 36 L 126 48 C 126 74, 114 96, 100 106 C 86 96, 74 74, 74 48 Z" fill="#ffffff" stroke="url(#isoGold)" stroke-width="3" />
+  
+  <!-- Green / Gold Checkmark inside shield -->
+  <path d="M 86 68 L 96 78 L 115 56" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  
+  <!-- ISO Bold Typography -->
+  <text x="100" y="132" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="19" fill="#ffffff" text-anchor="middle" letter-spacing="2">ISO 22000:2018</text>
+  
+  <!-- HACCP Subtext Pill -->
+  <rect x="25" y="146" width="150" height="26" rx="13" fill="url(#isoGold)" />
+  <text x="100" y="164" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="11" fill="#0f172a" text-anchor="middle" letter-spacing="1.5">HACCP CERTIFIED</text>
+</svg>

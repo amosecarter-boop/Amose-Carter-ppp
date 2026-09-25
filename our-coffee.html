@@ -15,6 +15,9 @@
   <script src="scripts/i18n.js?v=20260917-2"></script>
   <script src="scripts/scroll-to-top.js?v=20260917-1"></script>
   <script src="scripts/coffee-carousel.js?v=20260917-1" defer></script>
+  <script src="scripts/coffee-catalog.js?v=20260922-1" defer></script>
+  <script src="scripts/auth.js"></script>
+  <script src="scripts/sidebar.js"></script>
   <style>
     .coffee-tag {
       display: inline-block;
@@ -42,10 +45,8 @@
   <nav>
     <a href="index.html">Home</a>
     <a href="our-coffee.html" class="current">Our Coffee</a>
-    <a href="leave.html">Leave Calc</a>
-    <a href="translate.html">Transliterator</a>
-    <a href="hr-portal.html">HR Portal</a>
-    <a href="attendance.html">Attendance</a>
+    <a href="company-history.html">History &amp; Certifications</a>
+    <a href="hr-portal.html">HR &amp; Staff Portal</a>
     <a href="contact.html">Contact</a>
   </nav>
 
@@ -233,102 +234,216 @@
         </div>
       </div>
 
+      <!-- Interactive Filter & Search Toolbar -->
+      <div class="coffee-catalog-toolbar">
+        <div class="coffee-filter-row">
+          <div class="coffee-filter-pills" role="toolbar" aria-label="Filter coffees by processing and origin type">
+            <button type="button" class="coffee-filter-pill active" data-filter="all">All Lots (6)</button>
+            <button type="button" class="coffee-filter-pill" data-filter="washed">Fully Washed</button>
+            <button type="button" class="coffee-filter-pill" data-filter="natural">Sun-Dried Natural</button>
+            <button type="button" class="coffee-filter-pill" data-filter="estate">Organic Estate</button>
+            <button type="button" class="coffee-filter-pill" data-filter="highland">Highland (&gt;1,900m)</button>
+          </div>
+          <div class="coffee-search-wrap">
+            <span class="coffee-search-icon" aria-hidden="true">🔍</span>
+            <input type="text" id="coffee-search-input" class="coffee-search-input" placeholder="Search origins, flavor notes, grades..." aria-label="Search coffee varieties by origin, flavor notes, or grades">
+            <button type="button" id="coffee-search-clear" class="coffee-search-clear" aria-label="Clear search query">✕</button>
+          </div>
+        </div>
+        <div class="coffee-results-meta">
+          <span id="coffee-results-count">Showing 6 of 6 specialty lots</span>
+          <span>SCA Export Standards: Screen 14–18 · Moisture 10–12%</span>
+        </div>
+      </div>
+
       <div class="coffee-grid">
         <!-- 1. Yirgacheffe -->
-        <div class="coffee-card" id="coffee-yirgacheffe">
+        <div class="coffee-card" id="coffee-yirgacheffe" data-process="washed natural" data-highland="true">
           <img src="images/coffee1.jpg" alt="Ethiopian Yirgacheffe Coffee">
           <div class="content">
             <span class="coffee-tag">Grade 1 & 2 · Washed & Natural</span>
             <h3>Yirgacheffe Specialty</h3>
             <p>Celebrated globally for its refined jasmine florals, vibrant bergamot citrus, and tea-like elegance.</p>
+            <div class="coffee-flavor-tags">
+              <span class="coffee-flavor-chip">🌸 Jasmine</span>
+              <span class="coffee-flavor-chip">🍋 Bergamot</span>
+              <span class="coffee-flavor-chip">🍑 White Peach</span>
+              <span class="coffee-flavor-chip">🍵 Earl Grey</span>
+            </div>
             <div class="coffee-specs-meta">
               <div class="coffee-spec-item"><strong>Altitude:</strong> 1,900 – 2,200m</div>
               <div class="coffee-spec-item"><strong>Moisture:</strong> 10.5% – 11.5%</div>
               <div class="coffee-spec-item"><strong>Screen:</strong> 15 – 18</div>
               <div class="coffee-spec-item"><strong>Harvest:</strong> Oct – Jan</div>
             </div>
+            <div class="coffee-card-actions">
+              <button type="button" class="coffee-card-btn btn-sample-req open-sample-modal-btn" data-coffee-id="yirgacheffe" data-coffee-name="Yirgacheffe Specialty Grade 1">
+                <span>📦 Sample Request</span>
+              </button>
+              <a href="index.html#ethiopia-coffee-map" class="coffee-card-btn btn-map-link" title="Locate Yirgacheffe on Interactive Map">
+                <span>📍 View Map</span>
+              </a>
+            </div>
           </div>
         </div>
 
         <!-- 2. Sidamo -->
-        <div class="coffee-card" id="coffee-sidamo">
+        <div class="coffee-card" id="coffee-sidamo" data-process="washed natural" data-highland="true">
           <img src="images/coffee2.jpg" alt="Ethiopian Sidamo Coffee">
           <div class="content">
             <span class="coffee-tag">Grade 1 & 2 · Washed / Natural</span>
             <h3>Sidama / Sidamo</h3>
             <p>A silky, layered body with ripe blueberry notes, cane sugar sweetness, and bright candied citrus.</p>
+            <div class="coffee-flavor-tags">
+              <span class="coffee-flavor-chip">🫐 Wild Blueberry</span>
+              <span class="coffee-flavor-chip">🍯 Cane Sugar</span>
+              <span class="coffee-flavor-chip">🍊 Candied Lemon</span>
+              <span class="coffee-flavor-chip">🍫 Milk Chocolate</span>
+            </div>
             <div class="coffee-specs-meta">
               <div class="coffee-spec-item"><strong>Altitude:</strong> 1,800 – 2,100m</div>
               <div class="coffee-spec-item"><strong>Moisture:</strong> 10.8% – 11.8%</div>
               <div class="coffee-spec-item"><strong>Screen:</strong> 14 – 17</div>
               <div class="coffee-spec-item"><strong>Harvest:</strong> Nov – Feb</div>
             </div>
+            <div class="coffee-card-actions">
+              <button type="button" class="coffee-card-btn btn-sample-req open-sample-modal-btn" data-coffee-id="sidama" data-coffee-name="Sidama Specialty Grade 1">
+                <span>📦 Sample Request</span>
+              </button>
+              <a href="index.html#ethiopia-coffee-map" class="coffee-card-btn btn-map-link" title="Locate Sidama on Interactive Map">
+                <span>📍 View Map</span>
+              </a>
+            </div>
           </div>
         </div>
 
         <!-- 3. Bita Farm (Kaffa Estate) -->
-        <div class="coffee-card" id="coffee-bita">
+        <div class="coffee-card" id="coffee-bita" data-process="estate washed natural" data-highland="true">
           <img src="images/coffee4.jpg" alt="Mullege Bita Farm Coffee Kaffa">
           <div class="content">
             <span class="coffee-tag">Private Estate · Organic Forest</span>
             <h3>Bita Farm Heritage (Kaffa)</h3>
             <p>Grown on Mullege's private organic estate in the historical birthplace of Arabica coffee with rich cocoa and forest honey.</p>
+            <div class="coffee-flavor-tags">
+              <span class="coffee-flavor-chip">🍫 Dark Cocoa</span>
+              <span class="coffee-flavor-chip">🍯 Forest Honey</span>
+              <span class="coffee-flavor-chip">🍑 Spiced Plum</span>
+              <span class="coffee-flavor-chip">🌿 Cloud Forest</span>
+            </div>
             <div class="coffee-specs-meta">
               <div class="coffee-spec-item"><strong>Altitude:</strong> 1,850 – 2,050m</div>
               <div class="coffee-spec-item"><strong>Moisture:</strong> 10.5% – 11.2%</div>
               <div class="coffee-spec-item"><strong>Screen:</strong> 15 – 18</div>
               <div class="coffee-spec-item"><strong>Certification:</strong> USDA Organic · 4C</div>
             </div>
+            <div class="coffee-card-actions">
+              <button type="button" class="coffee-card-btn btn-sample-req open-sample-modal-btn" data-coffee-id="kaffa-bita" data-coffee-name="Bita Farm Private Organic Estate">
+                <span>📦 Sample Request</span>
+              </button>
+              <a href="index.html#ethiopia-coffee-map" class="coffee-card-btn btn-map-link" title="Locate Bita Farm Kaffa on Interactive Map">
+                <span>📍 View Map</span>
+              </a>
+            </div>
           </div>
         </div>
 
         <!-- 4. Guji -->
-        <div class="coffee-card" id="coffee-guji">
+        <div class="coffee-card" id="coffee-guji" data-process="natural" data-highland="true">
           <img src="images/coffee5.jpg" alt="Ethiopian Guji Coffee">
           <div class="content">
             <span class="coffee-tag">Grade 1 · Natural & Honey</span>
             <h3>Guji Highland Specialty</h3>
             <p>Complex wild strawberry and peach aromatics with honeysuckle sweetness and a velvety chocolate finish.</p>
+            <div class="coffee-flavor-tags">
+              <span class="coffee-flavor-chip">🍓 Wild Strawberry</span>
+              <span class="coffee-flavor-chip">🌺 Passion Fruit</span>
+              <span class="coffee-flavor-chip">🍯 Honeysuckle</span>
+              <span class="coffee-flavor-chip">🍫 Velvety Cacao</span>
+            </div>
             <div class="coffee-specs-meta">
               <div class="coffee-spec-item"><strong>Altitude:</strong> 1,950 – 2,300m</div>
               <div class="coffee-spec-item"><strong>Moisture:</strong> 10.2% – 11.5%</div>
               <div class="coffee-spec-item"><strong>Screen:</strong> 15 – 18</div>
               <div class="coffee-spec-item"><strong>Harvest:</strong> Dec – Mar</div>
             </div>
+            <div class="coffee-card-actions">
+              <button type="button" class="coffee-card-btn btn-sample-req open-sample-modal-btn" data-coffee-id="guji" data-coffee-name="Guji Highland Grade 1 Natural">
+                <span>📦 Sample Request</span>
+              </button>
+              <a href="index.html#ethiopia-coffee-map" class="coffee-card-btn btn-map-link" title="Locate Guji on Interactive Map">
+                <span>📍 View Map</span>
+              </a>
+            </div>
           </div>
         </div>
 
         <!-- 5. Harrar -->
-        <div class="coffee-card" id="coffee-harrar">
+        <div class="coffee-card" id="coffee-harrar" data-process="natural" data-highland="false">
           <img src="images/coffee3.jpg" alt="Ethiopian Harrar Coffee">
           <div class="content">
             <span class="coffee-tag">Grade 4 & 5 · Sun-Dried Natural</span>
             <h3>Eastern Harrar Longberry</h3>
             <p>Sun-dried on traditional elevated patios, yielding legendary wild blueberry, dark baker's mocha, and winey body.</p>
+            <div class="coffee-flavor-tags">
+              <span class="coffee-flavor-chip">☕ Baker's Mocha</span>
+              <span class="coffee-flavor-chip">🍇 Winey Body</span>
+              <span class="coffee-flavor-chip">🫐 Dried Berries</span>
+              <span class="coffee-flavor-chip">🌿 Cardamom</span>
+            </div>
             <div class="coffee-specs-meta">
               <div class="coffee-spec-item"><strong>Altitude:</strong> 1,600 – 1,900m</div>
               <div class="coffee-spec-item"><strong>Moisture:</strong> 11.0% – 12.0%</div>
               <div class="coffee-spec-item"><strong>Screen:</strong> 16 – 18 Longberry</div>
               <div class="coffee-spec-item"><strong>Harvest:</strong> Nov – Feb</div>
             </div>
+            <div class="coffee-card-actions">
+              <button type="button" class="coffee-card-btn btn-sample-req open-sample-modal-btn" data-coffee-id="harrar" data-coffee-name="Eastern Harrar Longberry Natural">
+                <span>📦 Sample Request</span>
+              </button>
+              <a href="index.html#ethiopia-coffee-map" class="coffee-card-btn btn-map-link" title="Locate Harrar on Interactive Map">
+                <span>📍 View Map</span>
+              </a>
+            </div>
           </div>
         </div>
 
         <!-- 6. Limu -->
-        <div class="coffee-card" id="coffee-limu">
+        <div class="coffee-card" id="coffee-limu" data-process="washed" data-highland="false">
           <img src="images/coffee6.jpg" alt="Ethiopian Limu Coffee">
           <div class="content">
             <span class="coffee-tag">Grade 2 · Fully Washed</span>
             <h3>Western Limu / Djimmah</h3>
             <p>Clean cup character, refreshing apple and stone-fruit acidity, balanced sweetness, and a pleasant caramel aftertaste.</p>
+            <div class="coffee-flavor-tags">
+              <span class="coffee-flavor-chip">🍏 Crisp Red Apple</span>
+              <span class="coffee-flavor-chip">🍬 Sweet Caramel</span>
+              <span class="coffee-flavor-chip">🍑 Stone Fruit</span>
+              <span class="coffee-flavor-chip">🌸 Clean Floral</span>
+            </div>
             <div class="coffee-specs-meta">
               <div class="coffee-spec-item"><strong>Altitude:</strong> 1,700 – 2,000m</div>
               <div class="coffee-spec-item"><strong>Moisture:</strong> 10.5% – 11.6%</div>
               <div class="coffee-spec-item"><strong>Screen:</strong> 14 – 17</div>
               <div class="coffee-spec-item"><strong>Harvest:</strong> Oct – Jan</div>
             </div>
+            <div class="coffee-card-actions">
+              <button type="button" class="coffee-card-btn btn-sample-req open-sample-modal-btn" data-coffee-id="limu" data-coffee-name="Western Limu Fully Washed Grade 2">
+                <span>📦 Sample Request</span>
+              </button>
+              <a href="index.html#ethiopia-coffee-map" class="coffee-card-btn btn-map-link" title="Locate Limu on Interactive Map">
+                <span>📍 View Map</span>
+              </a>
+            </div>
           </div>
         </div>
+      </div>
+
+      <!-- Empty State for Search -->
+      <div id="coffee-empty-state" style="display:none; text-align:center; padding:36px 16px; background:var(--surface-2); border-radius:var(--radius); border:1px dashed var(--border); margin-top:20px;">
+        <p style="font-size:1.8rem; margin:0 0 8px;">☕🔍</p>
+        <h4 style="margin:0 0 6px; color:var(--text);">No Coffees Match Your Filter</h4>
+        <p style="margin:0 0 16px; color:var(--text-muted); font-size:0.88rem;">Try adjusting your keyword or reset filters to view all available specialty Arabica lots.</p>
+        <button type="button" id="coffee-reset-filters-btn" class="btn btn-sm" style="padding:8px 18px;">Reset All Filters</button>
       </div>
 
       <!-- Export Inquiries & Sample Requests -->
@@ -337,15 +452,81 @@
           <h3>📦 Direct Container Export & Sample Requests</h3>
           <p>Mullege exports green Arabica beans in 60kg jute bags with GrainPro liners or bulk containers. Request cupping samples or contract terms from our Addis Ababa export desk.</p>
         </div>
-        <a href="contact.html" class="inquiry-btn">
+        <button type="button" class="inquiry-btn open-sample-modal-btn" data-coffee-id="yirgacheffe" data-coffee-name="General Specialty Inquiries">
           <span>Request Coffee Samples</span>
           <span>→</span>
-        </a>
+        </button>
       </div>
     </section>
   </main>
+
+  <!-- Sample Request Modal Dialog -->
+  <div id="sample-request-modal" class="sample-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sample-modal-title" aria-hidden="true">
+    <div class="sample-modal-card">
+      <div class="sample-modal-header">
+        <div>
+          <h3 id="sample-modal-title">📦 Request Cupping Samples</h3>
+          <p>Direct from Mullege Exporter Plc export lab in Addis Ababa</p>
+        </div>
+        <button type="button" id="sample-modal-close" class="sample-modal-close-btn" aria-label="Close sample request dialog">✕</button>
+      </div>
+
+      <div id="sample-modal-status" style="display:none; margin-bottom:14px;"></div>
+
+      <form id="sample-request-form">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="sample-lot-select">Selected Coffee Lot</label>
+          <select id="sample-lot-select" required>
+            <option value="yirgacheffe">Yirgacheffe Specialty (Grade 1/2 · Washed/Natural)</option>
+            <option value="sidama">Sidama Specialty (Grade 1/2 · Washed/Natural)</option>
+            <option value="kaffa-bita">Bita Farm Heritage (Kaffa Organic Estate)</option>
+            <option value="guji">Guji Highland Specialty (Grade 1 · Natural/Honey)</option>
+            <option value="harrar">Eastern Harrar Longberry (Sun-Dried Natural)</option>
+            <option value="limu">Western Limu / Djimmah (Grade 2 · Fully Washed)</option>
+          </select>
+        </div>
+
+        <div class="sample-form-row" style="margin-bottom:12px;">
+          <div class="form-group">
+            <label for="sample-format">Sample Format</label>
+            <select id="sample-format" required>
+              <option value="green-250">Green Beans (250g Vacuum-Sealed)</option>
+              <option value="green-500">Green Beans (500g Vacuum-Sealed)</option>
+              <option value="roasted-250">Sample Roasted for Cupping (250g)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="sample-destination">Destination Country</label>
+            <input type="text" id="sample-destination" placeholder="e.g. Germany, Japan, USA, UAE" required>
+          </div>
+        </div>
+
+        <div class="sample-form-row" style="margin-bottom:12px;">
+          <div class="form-group">
+            <label for="sample-company">Company / Roastery Name</label>
+            <input type="text" id="sample-company" placeholder="e.g. Blue Peak Roasters" required>
+          </div>
+          <div class="form-group">
+            <label for="sample-email">Corporate Email</label>
+            <input type="email" id="sample-email" placeholder="buyer@roastery.com" required>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:16px;">
+          <label for="sample-notes">Special Requests / GrainPro liner / Volume Inquiries</label>
+          <textarea id="sample-notes" rows="2" style="min-height:70px;" placeholder="Estimated container volume, arrival deadlines, target port..."></textarea>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" id="sample-modal-cancel" class="btn" style="background:var(--surface-2); color:var(--text); border:1px solid var(--border);">Cancel</button>
+          <button type="submit" class="btn" style="background:var(--primary); color:#ffffff;">Dispatch Sample Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <footer>
-    © 2025 Mullege Coffee Exporter Plc. All Rights Reserved.
+    © 2026 Mullege Coffee Exporter Plc. All Rights Reserved.
   </footer>
   <button id="scroll-to-top" class="scroll-to-top" type="button" aria-label="Scroll to top" title="Scroll to top">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

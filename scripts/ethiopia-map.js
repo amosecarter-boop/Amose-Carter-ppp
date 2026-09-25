@@ -56,7 +56,7 @@ const MAP_DATA = {
             flavors: ["Jasmine", "Ripe Peach", "Bergamot", "Dark Cocoa", "Sweet Panela"],
             infrastructure: "500+ Hectares certified organic estate, dedicated wet mill, 120 raised beds, local agronomy school.",
             stationsCount: "1 Private Estate + 2 Eco Wet Mills",
-            coffeePageAnchor: "bita-farm",
+            coffeePageAnchor: "bita",
             description: "Mullege's flagship private estate in the ancient Kaffa forest. Cultivating native heirloom Arabica under 100% natural shade with organic compost and zero synthetic inputs.",
             communityProject: {
                 id: "kaffa-spring",
@@ -578,11 +578,30 @@ async function initGoogleMapsCoffeeOrigins() {
         function showStationTooltip(e, st) {
             if (!tooltipEl) return;
             const reg = MAP_DATA.regions.find(r => r.id === st.regionId);
+            const weather = (window.MullegeWeather && typeof window.MullegeWeather.getWeatherForStation === 'function')
+                ? window.MullegeWeather.getWeatherForStation(st.id)
+                : null;
+
+            const weatherHtml = weather ? `
+                <div class="tooltip-station-highlight" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.25);">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-weight:700; color:#34d399; font-size:0.75rem;">
+                            ${weather.wmo.icon} ${window.MullegeWeather.formatTemp(weather.tempC)} · ${weather.wmo.label}
+                        </span>
+                        <span style="font-size:0.68rem; color:#a7f3d0;">💧 ${weather.humidity}% RH</span>
+                    </div>
+                    <div style="font-size:0.66rem; color:#e2e8f0; margin-top:2px;">
+                        💨 ${weather.windSpeed} km/h · ${weather.drying.text}
+                    </div>
+                </div>
+            ` : '';
+
             tooltipEl.innerHTML = `
                 <div class="tooltip-header" style="border-left: 4px solid ${st.color}">
                     <span class="tooltip-title">${st.icon} ${st.name}</span>
                     <span class="tooltip-tag">${st.badge}</span>
                 </div>
+                ${weatherHtml}
                 <div class="tooltip-specs">
                     <div class="tooltip-spec-row">
                         <span>Capacity:</span> <strong>${st.capacity}</strong>
@@ -591,7 +610,7 @@ async function initGoogleMapsCoffeeOrigins() {
                         <span>Region:</span> <strong>${reg ? reg.name : ''}</strong>
                     </div>
                 </div>
-                <div class="tooltip-project-body" style="padding-top: 6px;">
+                <div class="tooltip-project-body" style="padding-top: 4px;">
                     <div class="tooltip-proj-badge">${reg ? reg.tagline : ''}</div>
                 </div>
             `;
@@ -734,6 +753,13 @@ async function initGoogleMapsCoffeeOrigins() {
             label.textContent = st.label;
             container.appendChild(label);
 
+            // Live Weather Badge above station marker
+            const weatherBadge = document.createElement('div');
+            weatherBadge.className = 'gmp-marker-weather-badge';
+            weatherBadge.setAttribute('data-station-weather-id', st.id);
+            weatherBadge.innerHTML = `<span class="mw-icon">🌤️</span><span class="mw-temp">--</span>`;
+            container.appendChild(weatherBadge);
+
             container.addEventListener('mouseenter', (e) => {
                 showStationTooltip(e, st);
             });
@@ -840,12 +866,24 @@ async function initGoogleMapsCoffeeOrigins() {
             updateRegionPills(regionId);
         }
 
+        const SENSORY_PROFILES = {
+            kaffa: { floral: 86, acidity: 82, sweetness: 92, body: 90 },
+            yirgacheffe: { floral: 98, acidity: 94, sweetness: 90, body: 72 },
+            sidama: { floral: 88, acidity: 88, sweetness: 95, body: 86 },
+            guji: { floral: 94, acidity: 90, sweetness: 96, body: 84 },
+            limu: { floral: 80, acidity: 86, sweetness: 92, body: 85 },
+            harrar: { floral: 65, acidity: 70, sweetness: 85, body: 96 },
+            addis: { floral: 85, acidity: 85, sweetness: 90, body: 90 }
+        };
+
         function updateInspectorPanel(reg) {
             const inspectorEl = document.getElementById('region-inspector-card');
             if (!inspectorEl) return;
 
             const stations = MAP_DATA.stations.filter(s => s.regionId === reg.id);
             const primaryStation = stations[0] || null;
+            const sensory = SENSORY_PROFILES[reg.id] || { floral: 85, acidity: 85, sweetness: 90, body: 85 };
+            const targetAnchor = reg.coffeePageAnchor || reg.id;
 
             inspectorEl.innerHTML = `
                 <div class="inspector-badge-row">
@@ -883,9 +921,33 @@ async function initGoogleMapsCoffeeOrigins() {
                 </div>
 
                 <div class="inspector-detail-section">
-                    <h4 class="inspector-section-lbl">Cupping Profile</h4>
+                    <h4 class="inspector-section-lbl">Cupping Profile & Notes</h4>
                     <div class="inspector-flavors-row">
                         ${reg.flavors.map(f => `<span class="flavor-chip">${f}</span>`).join('')}
+                    </div>
+                </div>
+
+                ${(window.MullegeWeather && typeof window.MullegeWeather.renderInspectorWeatherHtml === 'function') ? window.MullegeWeather.renderInspectorWeatherHtml(reg.id) : ''}
+
+                <div class="inspector-detail-section">
+                    <h4 class="inspector-section-lbl">Sensory Characteristic Meters</h4>
+                    <div class="inspector-sensory-grid">
+                        <div class="sensory-gauge">
+                            <div class="gauge-label-row"><span>🌸 Floral / Jasmine</span><span>${sensory.floral}%</span></div>
+                            <div class="gauge-track"><div class="gauge-fill" style="width:${sensory.floral}%; background:${reg.color}"></div></div>
+                        </div>
+                        <div class="sensory-gauge">
+                            <div class="gauge-label-row"><span>🍋 Citrus / Acidity</span><span>${sensory.acidity}%</span></div>
+                            <div class="gauge-track"><div class="gauge-fill" style="width:${sensory.acidity}%; background:${reg.color}"></div></div>
+                        </div>
+                        <div class="sensory-gauge">
+                            <div class="gauge-label-row"><span>🍯 Sweetness / Cane</span><span>${sensory.sweetness}%</span></div>
+                            <div class="gauge-track"><div class="gauge-fill" style="width:${sensory.sweetness}%; background:${reg.color}"></div></div>
+                        </div>
+                        <div class="sensory-gauge">
+                            <div class="gauge-label-row"><span>🍫 Cocoa / Body</span><span>${sensory.body}%</span></div>
+                            <div class="gauge-track"><div class="gauge-fill" style="width:${sensory.body}%; background:${reg.color}"></div></div>
+                        </div>
                     </div>
                 </div>
 
@@ -915,15 +977,56 @@ async function initGoogleMapsCoffeeOrigins() {
                 ` : ''}
 
                 <div class="inspector-footer-cta">
-                    <a href="our-coffee.html" class="inspector-action-btn">
+                    <a href="our-coffee.html?origin=${encodeURIComponent(targetAnchor)}#coffee-${encodeURIComponent(targetAnchor)}" class="inspector-action-btn">
                         <span>Explore ${reg.name.split(' ')[0]} Coffees in Catalog</span>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <line x1="5" y1="12" x2="19" y2="12"></line>
                             <polyline points="12 5 19 12 12 19"></polyline>
                         </svg>
                     </a>
+                    <button type="button" class="copy-specs-btn" id="copy-origin-specs-btn" title="Copy technical specifications to clipboard">
+                        <span>📋 Copy Technical Specs</span>
+                    </button>
                 </div>
             `;
+
+            // Wire Copy Specifications button
+            const copyBtn = inspectorEl.querySelector('#copy-origin-specs-btn');
+            if (copyBtn) {
+                copyBtn.addEventListener('click', () => {
+                    const text = `Mullege Origin Specifications - ${reg.name}\nAltitude: ${reg.altitude}\nHarvest Window: ${reg.harvest}\nProcessing: ${reg.process}\nSCA Score Benchmark: ${reg.score}\nTerroir: ${reg.terroir}\nFlavors: ${reg.flavors.join(', ')}\nInfrastructure: ${reg.infrastructure}`;
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(text).then(() => {
+                            copyBtn.classList.add('copied');
+                            copyBtn.innerHTML = '<span>✅ Copied to Clipboard!</span>';
+                            setTimeout(() => {
+                                copyBtn.classList.remove('copied');
+                                copyBtn.innerHTML = '<span>📋 Copy Technical Specs</span>';
+                            }, 2400);
+                        }).catch(() => {});
+                    }
+                });
+            }
+
+            // Wire Weather block interactions in inspector
+            const weatherUnitBtn = inspectorEl.querySelector('#weather-unit-toggle');
+            if (weatherUnitBtn && window.MullegeWeather) {
+                weatherUnitBtn.addEventListener('click', () => {
+                    window.MullegeWeather.toggleUnit();
+                    updateInspectorPanel(reg);
+                });
+            }
+            const weatherRefreshBtn = inspectorEl.querySelector('#weather-refresh-btn');
+            if (weatherRefreshBtn && window.MullegeWeather) {
+                weatherRefreshBtn.addEventListener('click', async () => {
+                    weatherRefreshBtn.classList.add('spinning');
+                    await window.MullegeWeather.fetchLiveWeather(true);
+                    updateInspectorPanel(reg);
+                });
+            }
+            if (window.MullegeWeather && typeof window.MullegeWeather.highlightActiveRegionCard === 'function') {
+                window.MullegeWeather.highlightActiveRegionCard(reg.id);
+            }
 
             // Trigger subtle entry animation on inspector card content
             inspectorEl.classList.remove('inspector-content-enter');
@@ -1133,9 +1236,58 @@ async function initGoogleMapsCoffeeOrigins() {
             });
         }
 
+        const weatherToggleBtn = document.getElementById('map-weather-toggle');
+        let showWeatherBadges = true;
+        if (weatherToggleBtn) {
+            weatherToggleBtn.addEventListener('click', () => {
+                showWeatherBadges = !showWeatherBadges;
+                weatherToggleBtn.classList.toggle('active', showWeatherBadges);
+                weatherToggleBtn.setAttribute('aria-pressed', showWeatherBadges.toString());
+                const mapViewport = document.getElementById('map-viewport-container');
+                if (mapViewport) {
+                    mapViewport.classList.toggle('hide-marker-weather', !showWeatherBadges);
+                }
+            });
+        }
+
         if (gotoProjectsBtn) {
             gotoProjectsBtn.addEventListener('click', () => {
                 scrollToCommunityProject('all');
+            });
+        }
+
+        // Expose selectRegion to window for weather ticker & interactive external cards
+        window.selectMapRegion = selectRegion;
+
+        // Subscribe to live weather updates to dynamically refresh Google Maps station badges
+        if (window.MullegeWeather && typeof window.MullegeWeather.onUpdate === 'function') {
+            window.MullegeWeather.onUpdate((weatherData, unit) => {
+                stationMarkers.forEach(({ el, data }) => {
+                    const stWeather = weatherData[data.id];
+                    if (!stWeather) return;
+                    const badge = el.querySelector('.gmp-marker-weather-badge');
+                    if (badge) {
+                        badge.innerHTML = `<span class="mw-icon">${stWeather.wmo.icon}</span><span class="mw-temp">${window.MullegeWeather.formatTemp(stWeather.tempC, unit)}</span>`;
+                        badge.title = `${data.name}: ${window.MullegeWeather.formatTemp(stWeather.tempC, unit)}, ${stWeather.wmo.label} (${stWeather.humidity}% RH)`;
+                    }
+                });
+
+                const currentReg = MAP_DATA.regions.find(r => r.id === activeRegionId);
+                if (currentReg) {
+                    const existingWeatherBox = document.getElementById('inspector-weather-box');
+                    if (existingWeatherBox) {
+                        const tempDiv = document.createElement('div');
+                        tempDiv.innerHTML = window.MullegeWeather.renderInspectorWeatherHtml(currentReg.id);
+                        const newBox = tempDiv.firstElementChild;
+                        if (newBox) {
+                            existingWeatherBox.replaceWith(newBox);
+                            const unitBtn = newBox.querySelector('#weather-unit-toggle');
+                            if (unitBtn) unitBtn.addEventListener('click', () => { window.MullegeWeather.toggleUnit(); });
+                            const refBtn = newBox.querySelector('#weather-refresh-btn');
+                            if (refBtn) refBtn.addEventListener('click', () => { window.MullegeWeather.fetchLiveWeather(true); });
+                        }
+                    }
+                }
             });
         }
 

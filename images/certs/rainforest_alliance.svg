@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="raGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#006039" />
+      <stop offset="100%" stop-color="#004325" />
+    </linearGradient>
+    <linearGradient id="raBright" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22c55e" />
+      <stop offset="100%" stop-color="#16a34a" />
+    </linearGradient>
+    <filter id="raShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <!-- Main Badge Outer -->
+  <circle cx="100" cy="100" r="94" fill="url(#raGreen)" stroke="#ffffff" stroke-width="4" filter="url(#raShadow)"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" />
+  
+  <!-- Outer Ring Text -->
+  <path id="raTopPath" d="M 22 100 A 78 78 0 0 1 178 100" fill="none" />
+  <text font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="14.5" fill="#ffffff" letter-spacing="2">
+    <textPath href="#raTopPath" startOffset="50%" text-anchor="middle">RAINFOREST ALLIANCE</textPath>
+  </text>
+  
+  <path id="raBottomPath" d="M 32 100 A 68 68 0 0 0 168 100" fill="none" />
+  <text font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="13" fill="#86efac" letter-spacing="3.5">
+    <textPath href="#raBottomPath" startOffset="50%" text-anchor="middle">★ CERTIFIED ★</textPath>
+  </text>
+  
+  <!-- Inner circular field with frog motif -->
+  <circle cx="100" cy="100" r="50" fill="#ffffff" />
+  
+  <!-- Stylized Tree Frog (Green & Red-Eye accents) -->
+  <g transform="translate(100, 100)">
+    <!-- Frog Body -->
+    <ellipse cx="0" cy="4" rx="20" ry="26" fill="url(#raGreen)" />
+    <!-- Frog Head -->
+    <circle cx="0" cy="-15" r="17" fill="url(#raGreen)" />
+    <!-- Big Eyes with Red Iris -->
+    <circle cx="-13" cy="-22" r="9" fill="#dc2626" />
+    <circle cx="-13" cy="-22" r="6" fill="#000000" />
+    <circle cx="-15" cy="-24" r="2" fill="#ffffff" />
+    
+    <circle cx="13" cy="-22" r="9" fill="#dc2626" />
+    <circle cx="13" cy="-22" r="6" fill="#000000" />
+    <circle cx="15" cy="-24" r="2" fill="#ffffff" />
+    
+    <!-- Frog Front Limbs & Webbed Toes -->
+    <path d="M -16 -4 C -32 -14, -36 10, -22 14" fill="none" stroke="url(#raGreen)" stroke-width="6" stroke-linecap="round" />
+    <circle cx="-34" cy="-1" r="4.5" fill="#15803d" />
+    <circle cx="-29" cy="-8" r="4.5" fill="#15803d" />
+    
+    <path d="M 16 -4 C 32 -14, 36 10, 22 14" fill="none" stroke="url(#raGreen)" stroke-width="6" stroke-linecap="round" />
+    <circle cx="34" cy="-1" r="4.5" fill="#15803d" />
+    <circle cx="29" cy="-8" r="4.5" fill="#15803d" />
+    
+    <!-- Frog Hind Legs -->
+    <path d="M -12 20 C -34 32, -32 44, -18 36" fill="none" stroke="url(#raGreen)" stroke-width="6.5" stroke-linecap="round" />
+    <path d="M 12 20 C 34 32, 32 44, 18 36" fill="none" stroke="url(#raGreen)" stroke-width="6.5" stroke-linecap="round" />
+    
+    <!-- Back pattern spots -->
+    <circle cx="-5" cy="0" r="3" fill="#86efac" />
+    <circle cx="6" cy="4" r="3" fill="#86efac" />
+    <circle cx="-3" cy="14" r="2.5" fill="#86efac" />
+  </g>
+</svg>

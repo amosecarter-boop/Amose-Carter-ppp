@@ -65,7 +65,7 @@
     margin-bottom: 18px;
     font-family: Arial, sans-serif;
     font-size: 13px;
-    color: #0d47a1;
+    color: #122844;
     text-decoration: none;
     font-weight: 600;
     padding: 7px 14px;
@@ -73,11 +73,18 @@
     border: 1px solid #e2e8f0;
     border-radius: 8px;
     box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .back-btn:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(0,0,0,.08);
   }
 
   /* Letterhead */
   .lh {
-    background: linear-gradient(135deg, #0d47a1 0%, #1565c0 55%, #1976d2 100%);
+    background: linear-gradient(135deg, #091728 0%, #122844 55%, #1e3d64 100%);
     color: #fff;
     padding: 22px 32px 18px;
     display: flex;
@@ -94,9 +101,9 @@
   .ct-title-bar {
     text-align: center;
     padding: 18px 32px 12px;
-    border-bottom: 2px solid #1565c0;
+    border-bottom: 2px solid #1e3d64;
   }
-  .ct-title { font-size: 14pt; font-weight: 700; font-family: Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #0d47a1; }
+  .ct-title { font-size: 14pt; font-weight: 700; font-family: Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #122844; }
   .ct-ref   { font-size: 8.5pt; color: #64748b; margin-top: 4px; font-family: Arial, sans-serif; }
 
   .ct-body { padding: 22px 32px 20px; }
@@ -104,9 +111,9 @@
 
   .parties { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 10pt; }
   .parties td { padding: 8px 12px; vertical-align: top; border: 1px solid #e2e8f0; }
-  .party-head { background: #eff6ff; font-weight: 700; color: #1e40af; width: 28%; font-family: Arial, sans-serif; font-size: 9pt; text-transform: uppercase; letter-spacing: .04em; }
+  .party-head { background: #eff6ff; font-weight: 700; color: #1e3d64; width: 28%; font-family: Arial, sans-serif; font-size: 9pt; text-transform: uppercase; letter-spacing: .04em; }
 
-  .section { margin: 20px 0 8px; font-family: Arial, sans-serif; font-size: 11pt; font-weight: 700; color: #0d47a1; border-left: 3px solid #1565c0; padding-left: 10px; }
+  .section { margin: 20px 0 8px; font-family: Arial, sans-serif; font-size: 11pt; font-weight: 700; color: #122844; border-left: 3px solid #1e3d64; padding-left: 10px; }
 
   .info-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 14px 16px; margin-bottom: 14px; }
   .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
@@ -132,7 +139,7 @@
   .sal-note   { font-size: 8pt; color: #64748b; font-family: Arial, sans-serif; margin-top: 2px; }
 
   .sig-section { margin-top: 28px; padding-top: 18px; border-top: 2px solid #e2e8f0; }
-  .sig-title { font-family: Arial, sans-serif; font-size: 9pt; font-weight: 700; color: #0d47a1; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 18px; }
+  .sig-title { font-family: Arial, sans-serif; font-size: 9pt; font-weight: 700; color: #122844; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 18px; }
   .sig-grid  { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 18px; }
   .sig-line  { border-top: 1px solid #94a3b8; margin: 36px 0 6px; }
   .sig-name  { font-weight: 700; font-size: 10pt; font-family: Arial, sans-serif; color: #1e293b; }

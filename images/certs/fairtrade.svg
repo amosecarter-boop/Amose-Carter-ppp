@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="ftBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00a3e0" />
+      <stop offset="100%" stop-color="#0072bc" />
+    </linearGradient>
+    <linearGradient id="ftGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#78be20" />
+      <stop offset="100%" stop-color="#439b15" />
+    </linearGradient>
+    <filter id="ftShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <!-- Background Badge (Black container with smooth border) -->
+  <rect x="8" y="8" width="184" height="184" rx="36" fill="#111827" stroke="#374151" stroke-width="3" filter="url(#ftShadow)"/>
+  
+  <!-- Swirl Mark Container -->
+  <g transform="translate(100, 78)">
+    <circle cx="0" cy="0" r="54" fill="#111827" />
+    
+    <!-- Top Blue Swirl (Sky) -->
+    <path d="M 0 -52 A 52 52 0 0 1 52 0 C 52 28, 20 20, 0 8 C -24 -6, -40 -12, -40 -36 A 52 52 0 0 1 0 -52 Z" fill="url(#ftBlue)" />
+    
+    <!-- Bottom Green Swirl (Earth) -->
+    <path d="M 0 52 A 52 52 0 0 1 -52 0 C -52 -28, -20 -20, 0 -8 C 24 6, 40 12, 40 36 A 52 52 0 0 1 0 52 Z" fill="url(#ftGreen)" />
+    
+    <!-- Stylized Human Silhouette (Raising Arm) in center black -->
+    <!-- Head -->
+    <circle cx="-10" cy="-14" r="8" fill="#111827" />
+    <!-- Body & raised arm path -->
+    <path d="M -16 0 C -18 14, -6 32, 4 36 C -4 34, -8 24, -8 10 C -8 -2, 6 -10, 16 -24 C 22 -32, 26 -38, 28 -44 C 24 -40, 16 -30, 8 -22 C -2 -14, -14 -6, -16 0 Z" fill="#111827" />
+  </g>
+  
+  <!-- FAIRTRADE Wordmark -->
+  <rect x="24" y="146" width="152" height="26" rx="6" fill="#000000" stroke="#374151" stroke-width="1"/>
+  <text x="100" y="164" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="14.5" fill="#ffffff" text-anchor="middle" letter-spacing="3.5">FAIRTRADE</text>
+</svg>

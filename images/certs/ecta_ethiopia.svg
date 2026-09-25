@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="etGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#078930" />
+      <stop offset="100%" stop-color="#045a1f" />
+    </linearGradient>
+    <linearGradient id="etGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fcdd09" />
+      <stop offset="100%" stop-color="#d4af37" />
+    </linearGradient>
+    <linearGradient id="etRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#da121a" />
+      <stop offset="100%" stop-color="#990b11" />
+    </linearGradient>
+    <filter id="etShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <!-- Outer Badge -->
+  <circle cx="100" cy="100" r="94" fill="#0f172a" stroke="url(#etGold)" stroke-width="4.5" filter="url(#etShadow)"/>
+  <circle cx="100" cy="100" r="88" fill="#1e293b" />
+  
+  <!-- Tricolor Arc Rings (Ethiopian Flag Colors) -->
+  <path d="M 24 100 A 76 76 0 0 1 176 100" fill="none" stroke="url(#etGreen)" stroke-width="5" />
+  <path d="M 30 100 A 70 70 0 0 1 170 100" fill="none" stroke="url(#etGold)" stroke-width="4" />
+  <path d="M 36 100 A 64 64 0 0 1 164 100" fill="none" stroke="url(#etRed)" stroke-width="3" />
+  
+  <!-- Outer Arch Text: ECTA · ETHIOPIA -->
+  <path id="etTopPath" d="M 28 100 A 72 72 0 0 1 172 100" fill="none" />
+  <text font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="12" fill="#ffffff" letter-spacing="2.2">
+    <textPath href="#etTopPath" startOffset="50%" text-anchor="middle">COFFEE &amp; TEA AUTHORITY</textPath>
+  </text>
+  
+  <!-- Lower Arch: PREMIER EXPORTER -->
+  <path id="etBottomPath" d="M 30 100 A 70 70 0 0 0 170 100" fill="none" />
+  <text font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="12" fill="url(#etGold)" letter-spacing="2.5">
+    <textPath href="#etBottomPath" startOffset="50%" text-anchor="middle">★ PREMIER EXPORTER ★</textPath>
+  </text>
+  
+  <!-- Inner circular disk with coffee sprig -->
+  <circle cx="100" cy="98" r="40" fill="#0f172a" stroke="url(#etGold)" stroke-width="2" />
+  
+  <!-- Central Emblem: Branch with Coffee Cherries + Five Point Star -->
+  <g transform="translate(100, 96)">
+    <!-- Branch -->
+    <path d="M -24 16 Q 0 4 24 -16" stroke="#94a3b8" stroke-width="2.5" fill="none" />
+    
+    <!-- Leaves -->
+    <path d="M -14 10 C -22 4, -20 -6, -8 2 C -8 8, -12 12, -14 10 Z" fill="url(#etGreen)" />
+    <path d="M 10 -4 C 18 -10, 20 -20, 8 -12 C 8 -6, 12 -2, 10 -4 Z" fill="url(#etGreen)" />
+    
+    <!-- Ripe Cherries -->
+    <circle cx="-6" cy="6" r="6" fill="url(#etRed)" />
+    <circle cx="4" cy="-2" r="6.5" fill="url(#etRed)" />
+    <circle cx="-16" cy="18" r="5" fill="url(#etGold)" />
+    <circle cx="16" cy="-10" r="5.5" fill="url(#etGold)" />
+    
+    <!-- Star rays radiating -->
+    <polygon points="0,-24 4,-14 14,-14 6,-7 9,3 0,-2 -9,3 -6,-7 -14,-14 -4,-14" fill="url(#etGold)" />
+  </g>
+  
+  <!-- Small Star Ornaments -->
+  <circle cx="26" cy="100" r="3" fill="url(#etGold)" />
+  <circle cx="174" cy="100" r="3" fill="url(#etGold)" />
+</svg>

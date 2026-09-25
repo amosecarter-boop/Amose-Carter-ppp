@@ -15,7 +15,8 @@
 <script src="scripts/theme.js?v=20260827-1"></script>
 <script src="scripts/i18n.js?v=20260917-2"></script>
 <script src="scripts/scroll-to-top.js?v=20260917-1"></script>
-<script src="scripts/auth.js?v=20260827-1"></script>
+<script src="scripts/auth.js"></script>
+<script src="scripts/sidebar.js"></script>
 <script src="scripts/transliterator.js"></script>
 <script src="scripts/id-card.js"></script>
 <script>Auth.protect(['admin','hr','finance','viewer']);</script>
@@ -360,10 +361,10 @@
   .upload-doc-btn {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 7px 14px; font-size: 0.8rem; font-weight: 700;
-    background: linear-gradient(135deg,#0d47a1,#1565c0); color: #fff;
-    border-radius: 8px; cursor: pointer; transition: opacity .15s;
+    background: linear-gradient(145deg, var(--primary-light), var(--primary)); color: #fff;
+    border-radius: 8px; cursor: pointer; transition: opacity .15s, transform .15s;
   }
-  .upload-doc-btn:hover { opacity: .88; }
+  .upload-doc-btn:hover { opacity: .92; transform: translateY(-1px); }
 
   /* Toast */
   @keyframes toastIn  { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
@@ -457,6 +458,100 @@
     .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
     .review-cats-grid { grid-template-columns: repeat(2, 1fr); }
   }
+
+  /* HR Tab Links & Staff Tools Launchpad */
+  .hr-tab-link {
+    padding: 12px 16px 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+  }
+  .hr-tab-link:hover {
+    color: var(--primary);
+    background: var(--primary-subtle);
+    border-bottom-color: var(--border-hover);
+  }
+  body.night-mode .hr-tab-link:hover {
+    color: var(--primary-light);
+  }
+
+  .staff-tools-launchpad {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .staff-tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .staff-tool-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+  }
+  .staff-tool-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+    border-color: var(--primary-accent);
+  }
+  .st-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+  .st-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .st-body h4 {
+    margin: 0 0 3px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  body.night-mode .st-body h4 {
+    color: var(--primary-light);
+  }
+  .st-body p {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.35;
+  }
+  .st-arrow {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    opacity: 0.45;
+    transition: transform var(--transition-fast), opacity var(--transition-fast), color var(--transition-fast);
+    flex-shrink: 0;
+  }
+  .staff-tool-card:hover .st-arrow {
+    transform: translateX(3px);
+    opacity: 1;
+    color: var(--primary);
+  }
 </style>
 </head>
 <body>
@@ -473,12 +568,12 @@
 </header>
 
 <nav>
-  <a href="index.html">Home</a>
-  <a href="our-coffee.html">Our Coffee</a>
+  <a href="index.html">Main Website</a>
+  <a href="hr-portal.html" class="current">HR &amp; Staff Portal</a>
+  <a href="attendance.html">Attendance</a>
   <a href="leave.html">Leave Calculator</a>
   <a href="translate.html">Transliterator</a>
-  <a href="hr-portal.html" class="current">HR Portal</a>
-  <a href="attendance.html">Attendance</a>
+  <a href="id-card.html">ID Cards</a>
   <a href="contact.html">Contact</a>
 </nav>
 
@@ -519,6 +614,10 @@
   <button class="hr-tab" data-tab="performance">⭐ Performance</button>
   <button class="hr-tab" data-tab="leave-requests">🌿 Leave Requests</button>
   <button class="hr-tab" data-tab="payroll">💰 Payroll</button>
+  <button class="hr-tab" data-tab="company">🏛️ History &amp; Certifications</button>
+  <a href="attendance.html" class="hr-tab-link" id="att-tab-link">📅 Attendance</a>
+  <a href="leave.html" class="hr-tab-link" id="leave-tab-link">🧮 Leave Calc</a>
+  <a href="translate.html" class="hr-tab-link" id="translit-tab-link">🔤 Transliterator</a>
 </div>
 
 <main class="container">
@@ -595,6 +694,47 @@
           <li style="color:var(--text-muted);font-size:0.85rem">No employees yet.</li>
         </ul>
       </section>
+    </div>
+
+    <!-- Staff & HR Operational Utilities Launchpad -->
+    <div class="staff-tools-launchpad">
+      <h3 style="margin: 0 0 12px; font-size: 1.05rem; color: var(--primary); display: flex; align-items: center; gap: 8px;">
+        <span>🛠️</span> <span>Staff &amp; Operational Utilities</span>
+      </h3>
+      <div class="staff-tools-grid">
+        <a href="attendance.html" class="staff-tool-card">
+          <div class="st-icon" style="background:#eff6ff;color:#1d4ed8">📅</div>
+          <div class="st-body">
+            <h4>Attendance Tracker</h4>
+            <p>Daily check-in logs, monthly summaries &amp; punch records for staff</p>
+          </div>
+          <span class="st-arrow">→</span>
+        </a>
+        <a href="leave.html" class="staff-tool-card">
+          <div class="st-icon" style="background:#f0fdf4;color:#15803d">🧮</div>
+          <div class="st-body">
+            <h4>Annual Leave Calculator</h4>
+            <p>Compute Ethiopian fiscal year leave entitlements and start dates</p>
+          </div>
+          <span class="st-arrow">→</span>
+        </a>
+        <a href="translate.html" class="staff-tool-card">
+          <div class="st-icon" style="background:#fef3c7;color:#b45309">🔤</div>
+          <div class="st-body">
+            <h4>Name Transliterator</h4>
+            <p>Official Amharic ↔ English transliteration for staff names &amp; contracts</p>
+          </div>
+          <span class="st-arrow">→</span>
+        </a>
+        <a href="id-card.html" class="staff-tool-card">
+          <div class="st-icon" style="background:#f5f3ff;color:#7c3aed">🪪</div>
+          <div class="st-body">
+            <h4>ID Card Studio</h4>
+            <p>Official CR80 bilingual employee badge generator &amp; printing</p>
+          </div>
+          <span class="st-arrow">→</span>
+        </a>
+      </div>
     </div>
 
   </div>
@@ -1107,7 +1247,683 @@
     </section>
   </div>
 
+  <!-- ======================== COMPANY HISTORY & CERTIFICATIONS TAB ======================== -->
+  <div class="tab-panel" id="tab-company">
+    
+    <!-- Hero Banner & Heritage Stats -->
+    <div class="company-hero-card">
+      <div class="company-hero-badge">Est. 1953 · 70+ Years of Heritage</div>
+      <h2 class="company-hero-title">Mullege Coffee Exporter Plc — Heritage, History &amp; Certifications</h2>
+      <p class="company-hero-sub">
+        Founded in 1953 by Awel, Mullege has evolved from a pioneering regional coffee merchant into one of Ethiopia's premier private coffee exporters. Serving leading specialty roasters in 28+ countries with uncompromised traceability, certified organic estates, and eco-friendly wet processing.
+      </p>
+
+      <div class="company-stats-row">
+        <div class="company-stat-box">
+          <div class="company-stat-num"><span>🏛️</span> 1953</div>
+          <div class="company-stat-label">Founded by Awel</div>
+        </div>
+        <div class="company-stat-box">
+          <div class="company-stat-num"><span>🌍</span> 28+</div>
+          <div class="company-stat-label">Global Export Markets</div>
+        </div>
+        <div class="company-stat-box">
+          <div class="company-stat-num"><span>🏢</span> 3 Plants</div>
+          <div class="company-stat-label">Addis Export Facilities</div>
+        </div>
+        <div class="company-stat-box">
+          <div class="company-stat-num"><span>🌿</span> Bita Farm</div>
+          <div class="company-stat-label">Private Organic Estate</div>
+        </div>
+        <div class="company-stat-box">
+          <div class="company-stat-num"><span>🏅</span> 8 Standards</div>
+          <div class="company-stat-label">Verified Certifications</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Navigation Filters -->
+    <div class="company-subnav">
+      <button class="company-filter-btn active" data-filter="all">🌟 All Overview</button>
+      <button class="company-filter-btn" data-filter="timeline">🏛️ Historical Milestones</button>
+      <button class="company-filter-btn" data-filter="certs">🏅 International Certifications</button>
+      <button class="company-filter-btn" data-filter="esg">🌱 ESG &amp; Sustainability</button>
+      <button class="company-filter-btn" data-filter="licenses">📜 Licenses &amp; Facilities</button>
+    </div>
+
+    <!-- Universal Real-time Search & Filter Bar -->
+    <div class="history-search-filter-wrap">
+      <div class="history-search-box">
+        <span class="history-search-icon">🔍</span>
+        <input type="text" id="hr-company-search-input" placeholder="Search company history, certifications, or facilities..." autocomplete="off">
+        <button type="button" id="hr-company-search-clear" class="history-search-clear-btn" style="display:none">✕</button>
+      </div>
+      <div class="history-search-count">
+        <span class="history-search-count-pill" id="hr-company-count-badge">8 Milestones · 8 Standards</span>
+      </div>
+    </div>
+
+    <!-- 1. CHRONOLOGICAL TIMELINE SECTION -->
+    <section class="content-card company-section-block" id="company-sec-timeline" style="margin-bottom: 24px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+        <h3 style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 1.15rem; color: var(--primary);">
+          <span>🏛️</span> <span>Seven Decades of Ethiopian Coffee Excellence (1953 – Present)</span>
+        </h3>
+        <span class="timeline-badge">70+ Years Legacy</span>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.88rem; margin: 0 0 16px;">
+        Trace Mullege's journey from traditional southern Ethiopian highland trading to pioneering computerized optical sorting, organic estate farming, and international specialty supply chains.
+      </p>
+
+      <!-- Decade Quick Scrubber -->
+      <div class="timeline-decade-scrubber" id="hr-timeline-scrubber" style="margin-bottom: 20px;">
+        <span class="decade-scrub-label">⏳ Jump:</span>
+        <button type="button" class="decade-btn active" data-target="hr-m1953">1953</button>
+        <button type="button" class="decade-btn" data-target="hr-m1978">1978</button>
+        <button type="button" class="decade-btn" data-target="hr-m1996">1996</button>
+        <button type="button" class="decade-btn" data-target="hr-m2004">2004</button>
+        <button type="button" class="decade-btn" data-target="hr-m2012">2012</button>
+        <button type="button" class="decade-btn" data-target="hr-m2018">2018</button>
+        <button type="button" data-target="hr-m2023" class="decade-btn">2023</button>
+        <button type="button" data-target="hr-m2025" class="decade-btn">2025+</button>
+      </div>
+
+      <div class="company-timeline">
+        <!-- 1953 -->
+        <div class="timeline-item" id="hr-m1953" data-search="1953 awel foundation roots local coffee collection southern highlands farmgate trading">
+          <div class="timeline-marker"></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <span class="timeline-year-pill">1953</span>
+              <span class="timeline-badge">Founding Roots</span>
+            </div>
+            <h4 class="timeline-title">The Foundation by Awel</h4>
+            <p class="timeline-desc">
+              Awel establishes local coffee collection and trading in the fertile, mist-covered mountain valleys of southern Ethiopia. By honoring fair relationships with generational farming clans, Awel created the bedrock of trust and community respect that defines Mullege to this day.
+            </p>
+          </div>
+        </div>
+
+        <!-- 1978 -->
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <span class="timeline-year-pill">1978</span>
+              <span class="timeline-badge">Regional Expansion</span>
+            </div>
+            <h4 class="timeline-title">Highland Expansion into Kaffa &amp; Jimma</h4>
+            <p class="timeline-desc">
+              Extended collection infrastructure deep into the southwestern Kaffa biosphere—the ancestral birthplace of wild <em>Coffea arabica</em>. Introduced standardized raised African drying beds and shade-covered natural parchment preservation.
+            </p>
+          </div>
+        </div>
+
+        <!-- 1996 -->
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <span class="timeline-year-pill">1996</span>
+              <span class="timeline-badge">Corporatization</span>
+            </div>
+            <h4 class="timeline-title">Incorporation of Mullege Coffee Exporter Plc</h4>
+            <p class="timeline-desc">
+              Formally incorporated as a private limited company under Ethiopian commercial law. Licensed directly by the Ethiopian Coffee &amp; Tea Authority under Premier Exporter License No. <strong>ECTA/EXP/002</strong> and opened commercial headquarters in Addis Ababa.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2004 -->
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <span class="timeline-year-pill">2004</span>
+              <span class="timeline-badge">Estate Coffee</span>
+            </div>
+            <h4 class="timeline-title">Commissioning of Bita Organic Farm</h4>
+            <p class="timeline-desc">
+              Acquisition and comprehensive agronomic development of the 300+ hectare Bita Organic Estate in Kaffa Zone. Preserved the ancient native forest canopy and partnered with over 650 local outgrower families to produce certified organic specialty coffees.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2012 -->
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <span class="timeline-year-pill">2012</span>
+              <span class="timeline-badge">Technology</span>
+            </div>
+            <h4 class="timeline-title">Optical Trichromatic Sorting &amp; Modern Export Milling</h4>
+            <p class="timeline-desc">
+              Installed computerized optical color sorting machines, high-precision gravimetric density tables, and climate-controlled sample storage at the Saris industrial export plant in Addis Ababa, setting new benchmarks for zero-defect specialty lots.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2018 -->
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <span class="timeline-year-pill">2018</span>
+              <span class="timeline-badge">Eco-Washing</span>
+            </div>
+            <h4 class="timeline-title">Eco-Friendly Washing Station Network</h4>
+            <p class="timeline-desc">
+              Deployed modern eco-pulpers and closed-circuit bio-filtration ponds across 10+ washing stations in Yirgacheffe, Guji, and Sidama, reducing fresh water consumption by over 80% while safeguarding local river water basins.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2023 -->
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <span class="timeline-year-pill">2023</span>
+              <span class="timeline-badge">Safety &amp; Traceability</span>
+            </div>
+            <h4 class="timeline-title">ISO 22000 Certification &amp; Digital Batch Tracking</h4>
+            <p class="timeline-desc">
+              Awarded international ISO 22000:2018 Food Safety Management System certification. Implemented digital QR-lot traceability enabling global roasters to scan export sacks and inspect exact altitude, harvest week, washing station, and cupping scores.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2025-2026 -->
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <span class="timeline-year-pill">2025 – Present</span>
+              <span class="timeline-badge">Global Leadership</span>
+            </div>
+            <h4 class="timeline-title">Exporting 15,000+ Tons Globally &amp; Continuous Innovation</h4>
+            <p class="timeline-desc">
+              Now exporting premium specialty and commercial coffee to roasters across 28+ nations. Recognized as one of Ethiopia's highest-volume, highest-consistency specialty coffee institutions while funding community clean-water pipelines and school infrastructure.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. OFFICIAL INTERNATIONAL CERTIFICATIONS SECTION -->
+    <section class="content-card company-section-block" id="company-sec-certs" style="margin-bottom: 24px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+        <h3 style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 1.15rem; color: var(--primary);">
+          <span>🏅</span> <span>International Certifications &amp; Accreditations</span>
+        </h3>
+        <span class="timeline-badge"><span class="pulse-beacon"></span> 8 Verified Standards</span>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.88rem; margin: 0 0 16px;">
+        Mullege holds audited certifications with the world's most demanding organic, fair-trade, environmental, and food safety standards bodies.
+      </p>
+
+      <!-- Animated Infinite Sliding Logo Marquee in HR Portal -->
+      <div class="cert-marquee-container" title="Accredited certification seals">
+        <div class="cert-marquee-track">
+          <!-- Marquee Set 1 -->
+          <div class="cert-marquee-pill" data-cert="usda">
+            <img src="images/certs/usda_organic.svg" alt="USDA Organic" class="cert-marquee-logo-thumb">
+            <div>
+              <div class="cert-marquee-text">USDA Organic</div>
+              <div class="cert-marquee-sub">7 CFR 205</div>
+            </div>
+          </div>
+          <div class="cert-marquee-pill" data-cert="eu">
+            <img src="images/certs/eu_organic.svg" alt="EU Organic" class="cert-marquee-logo-thumb">
+            <div>
+              <div class="cert-marquee-text">EU Bio Organic</div>
+              <div class="cert-marquee-sub">Reg 2018/848</div>
+            </div>
+          </div>
+          <div class="cert-marquee-pill" data-cert="rfa">
+            <img src="images/certs/rainforest_alliance.svg" alt="Rainforest Alliance" class="cert-marquee-logo-thumb">
+            <div>
+              <div class="cert-marquee-text">Rainforest Alliance</div>
+              <div class="cert-marquee-sub">Standard v1.3</div>
+            </div>
+          </div>
+          <div class="cert-marquee-pill" data-cert="flo">
+            <img src="images/certs/fairtrade.svg" alt="Fairtrade" class="cert-marquee-logo-thumb">
+            <div>
+              <div class="cert-marquee-text">Fairtrade (FLO)</div>
+              <div class="cert-marquee-sub">FLO ID 38412</div>
+            </div>
+          </div>
+          <div class="cert-marquee-pill" data-cert="4c">
+            <img src="images/certs/4c_coffee.svg" alt="4C Code" class="cert-marquee-logo-thumb">
+            <div>
+              <div class="cert-marquee-text">4C Verified</div>
+              <div class="cert-marquee-sub">Code of Conduct</div>
+            </div>
+          </div>
+          <div class="cert-marquee-pill" data-cert="cafe">
+            <img src="images/certs/cafe_practices.svg" alt="Starbucks CAFE" class="cert-marquee-logo-thumb">
+            <div>
+              <div class="cert-marquee-text">C.A.F.E. Practices</div>
+              <div class="cert-marquee-sub">Preferred Supplier</div>
+            </div>
+          </div>
+          <div class="cert-marquee-pill" data-cert="iso">
+            <img src="images/certs/iso_22000.svg" alt="ISO 22000" class="cert-marquee-logo-thumb">
+            <div>
+              <div class="cert-marquee-text">ISO 22000:2018</div>
+              <div class="cert-marquee-sub">HACCP Accredited</div>
+            </div>
+          </div>
+          <div class="cert-marquee-pill" data-cert="ecta">
+            <img src="images/certs/ecta_ethiopia.svg" alt="ECTA Ethiopia" class="cert-marquee-logo-thumb">
+            <div>
+              <div class="cert-marquee-text">ECTA Export License</div>
+              <div class="cert-marquee-sub">Govt Lic. 002</div>
+            </div>
+          </div>
+
+          <!-- Marquee Set 2 (Duplicate for loop) -->
+          <div class="cert-marquee-pill" data-cert="usda">
+            <img src="images/certs/usda_organic.svg" alt="USDA Organic" class="cert-marquee-logo-thumb">
+            <div>
+              <div class="cert-marquee-text">USDA Organic</div>
+              <div class="cert-marquee-sub">7 CFR 205</div>
+            </div>
+          </div>
+          <div class="cert-marquee-pill" data-cert="eu">
+            <img src="images/certs/eu_organic.svg" alt="EU Organic" class="cert-marquee-logo-thumb">
+            <div>
+              <div class="cert-marquee-text">EU Bio Organic</div>
+              <div class="cert-marquee-sub">Reg 2018/848</div>
+            </div>
+          </div>
+          <div class="cert-marquee-pill" data-cert="rfa">
+            <img src="images/certs/rainforest_alliance.svg" alt="Rainforest Alliance" class="cert-marquee-logo-thumb">
+            <div>
+              <div class="cert-marquee-text">Rainforest Alliance</div>
+              <div class="cert-marquee-sub">Standard v1.3</div>
+            </div>
+          </div>
+          <div class="cert-marquee-pill" data-cert="flo">
+            <img src="images/certs/fairtrade.svg" alt="Fairtrade" class="cert-marquee-logo-thumb">
+            <div>
+              <div class="cert-marquee-text">Fairtrade (FLO)</div>
+              <div class="cert-marquee-sub">FLO ID 38412</div>
+            </div>
+          </div>
+          <div class="cert-marquee-pill" data-cert="4c">
+            <img src="images/certs/4c_coffee.svg" alt="4C Code" class="cert-marquee-logo-thumb">
+            <div>
+              <div class="cert-marquee-text">4C Verified</div>
+              <div class="cert-marquee-sub">Code of Conduct</div>
+            </div>
+          </div>
+          <div class="cert-marquee-pill" data-cert="cafe">
+            <img src="images/certs/cafe_practices.svg" alt="Starbucks CAFE" class="cert-marquee-logo-thumb">
+            <div>
+              <div class="cert-marquee-text">C.A.F.E. Practices</div>
+              <div class="cert-marquee-sub">Preferred Supplier</div>
+            </div>
+          </div>
+          <div class="cert-marquee-pill" data-cert="iso">
+            <img src="images/certs/iso_22000.svg" alt="ISO 22000" class="cert-marquee-logo-thumb">
+            <div>
+              <div class="cert-marquee-text">ISO 22000:2018</div>
+              <div class="cert-marquee-sub">HACCP Accredited</div>
+            </div>
+          </div>
+          <div class="cert-marquee-pill" data-cert="ecta">
+            <img src="images/certs/ecta_ethiopia.svg" alt="ECTA Ethiopia" class="cert-marquee-logo-thumb">
+            <div>
+              <div class="cert-marquee-text">ECTA Export License</div>
+              <div class="cert-marquee-sub">Govt Lic. 002</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="certs-grid-enhanced">
+        <!-- USDA Organic -->
+        <div class="cert-card-enhanced" data-cert-card="usda">
+          <div class="cert-card-header-interactive" tabindex="0" role="button" aria-expanded="false">
+            <div class="cert-logo-container cert-glow-usda" title="Touch logo to reveal details">
+              <img src="images/certs/usda_organic.svg" alt="USDA Organic Seal" class="cert-card-logo-img" loading="lazy">
+            </div>
+            <div class="cert-title-wrap">
+              <h4 class="cert-name">USDA Organic</h4>
+              <div class="cert-touch-hint">Touch logo for info ▾</div>
+            </div>
+            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
+          </div>
+          <div class="cert-card-details">
+            <div class="cert-card-details-inner">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                <span class="cert-standard" style="margin:0">National Organic Program (7 CFR Part 205)</span>
+                <span class="cert-status-chip"><span class="cert-status-dot"></span> Active</span>
+              </div>
+              <p class="cert-desc">100% shade-grown beans cultivated without synthetic pesticides, chemical fertilizers, or genetically modified inputs.</p>
+              <ul class="cert-meta-list">
+                <li class="cert-meta-item"><span class="cert-meta-label">Auditing Body:</span> <span class="cert-meta-val">ECOCERT / Control Union</span></li>
+                <li class="cert-meta-item"><span class="cert-meta-label">Scope:</span> <span class="cert-meta-val">Bita Estate &amp; Outgrowers</span></li>
+                <li class="cert-meta-item"><span class="cert-meta-label">Status:</span> <span class="cert-meta-val" style="color:#16a34a">Annually Renewed</span></li>
+              </ul>
+              <button type="button" class="cert-verify-btn" data-cert="usda">🔍 View Verification Dossier</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- EU Bio Organic -->
+        <div class="cert-card-enhanced" data-cert-card="eu">
+          <div class="cert-card-header-interactive" tabindex="0" role="button" aria-expanded="false">
+            <div class="cert-logo-container cert-glow-eu" title="Touch logo to reveal details">
+              <img src="images/certs/eu_organic.svg" alt="EU Organic Leaf" class="cert-card-logo-img" loading="lazy">
+            </div>
+            <div class="cert-title-wrap">
+              <h4 class="cert-name">European Union Organic</h4>
+              <div class="cert-touch-hint">Touch logo for info ▾</div>
+            </div>
+            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
+          </div>
+          <div class="cert-card-details">
+            <div class="cert-card-details-inner">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                <span class="cert-standard" style="margin:0">EU Regulation 2018/848</span>
+                <span class="cert-status-chip"><span class="cert-status-dot"></span> Active</span>
+              </div>
+              <p class="cert-desc">Authorizes organic green coffee exports across all 27 European Union member states with verified supply chain chain-of-custody.</p>
+              <ul class="cert-meta-list">
+                <li class="cert-meta-item"><span class="cert-meta-label">Auditing Body:</span> <span class="cert-meta-val">CERES / ECOCERT</span></li>
+                <li class="cert-meta-item"><span class="cert-meta-label">Scope:</span> <span class="cert-meta-val">Washed &amp; Natural Arabica</span></li>
+                <li class="cert-meta-item"><span class="cert-meta-label">Status:</span> <span class="cert-meta-val" style="color:#16a34a">Active Certificate</span></li>
+              </ul>
+              <button type="button" class="cert-verify-btn" data-cert="eu">🔍 View Verification Dossier</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rainforest Alliance -->
+        <div class="cert-card-enhanced" data-cert-card="rfa">
+          <div class="cert-card-header-interactive" tabindex="0" role="button" aria-expanded="false">
+            <div class="cert-logo-container cert-glow-ra" title="Touch logo to reveal details">
+              <img src="images/certs/rainforest_alliance.svg" alt="Rainforest Alliance Seal" class="cert-card-logo-img" loading="lazy">
+            </div>
+            <div class="cert-title-wrap">
+              <h4 class="cert-name">Rainforest Alliance</h4>
+              <div class="cert-touch-hint">Touch logo for info ▾</div>
+            </div>
+            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
+          </div>
+          <div class="cert-card-details">
+            <div class="cert-card-details-inner">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                <span class="cert-standard" style="margin:0">Standard v1.3</span>
+                <span class="cert-status-chip"><span class="cert-status-dot"></span> Certified</span>
+              </div>
+              <p class="cert-desc">Rigorous compliance with forest canopy conservation, soil erosion mitigation, worker living wages, and native wildlife protection.</p>
+              <ul class="cert-meta-list">
+                <li class="cert-meta-item"><span class="cert-meta-label">Auditing Body:</span> <span class="cert-meta-val">Rainforest Alliance Global</span></li>
+                <li class="cert-meta-item"><span class="cert-meta-label">Scope:</span> <span class="cert-meta-val">Estates &amp; Washing Stations</span></li>
+                <li class="cert-meta-item"><span class="cert-meta-label">Status:</span> <span class="cert-meta-val" style="color:#16a34a">Certified Compliant</span></li>
+              </ul>
+              <button type="button" class="cert-verify-btn" data-cert="rfa">🔍 View Verification Dossier</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fairtrade International -->
+        <div class="cert-card-enhanced" data-cert-card="flo">
+          <div class="cert-card-header-interactive" tabindex="0" role="button" aria-expanded="false">
+            <div class="cert-logo-container cert-glow-fairtrade" title="Touch logo to reveal details">
+              <img src="images/certs/fairtrade.svg" alt="Fairtrade Logo" class="cert-card-logo-img" loading="lazy">
+            </div>
+            <div class="cert-title-wrap">
+              <h4 class="cert-name">Fairtrade International (FLO)</h4>
+              <div class="cert-touch-hint">Touch logo for info ▾</div>
+            </div>
+            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
+          </div>
+          <div class="cert-card-details">
+            <div class="cert-card-details-inner">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                <span class="cert-standard" style="margin:0">Small-Scale Producer Standard</span>
+                <span class="cert-status-chip"><span class="cert-status-dot"></span> Verified</span>
+              </div>
+              <p class="cert-desc">Ensures guaranteed minimum floor pricing to insulate farmers from market volatility and delivers direct community development premiums.</p>
+              <ul class="cert-meta-list">
+                <li class="cert-meta-item"><span class="cert-meta-label">FLO ID:</span> <span class="cert-meta-val">FLO-ID 38412</span></li>
+                <li class="cert-meta-item"><span class="cert-meta-label">Audit Partner:</span> <span class="cert-meta-val">FLOCERT GmbH</span></li>
+                <li class="cert-meta-item"><span class="cert-meta-label">Status:</span> <span class="cert-meta-val" style="color:#16a34a">Certified Producer</span></li>
+              </ul>
+              <button type="button" class="cert-verify-btn" data-cert="flo">🔍 View Verification Dossier</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4C Verified -->
+        <div class="cert-card-enhanced" data-cert-card="4c">
+          <div class="cert-card-header-interactive" tabindex="0" role="button" aria-expanded="false">
+            <div class="cert-logo-container cert-glow-4c" title="Touch logo to reveal details">
+              <img src="images/certs/4c_coffee.svg" alt="4C Common Code" class="cert-card-logo-img" loading="lazy">
+            </div>
+            <div class="cert-title-wrap">
+              <h4 class="cert-name">4C Code of Conduct</h4>
+              <div class="cert-touch-hint">Touch logo for info ▾</div>
+            </div>
+            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
+          </div>
+          <div class="cert-card-details">
+            <div class="cert-card-details-inner">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                <span class="cert-standard" style="margin:0">Common Code v4.0</span>
+                <span class="cert-status-chip"><span class="cert-status-dot"></span> Compliant</span>
+              </div>
+              <p class="cert-desc">Benchmarking zero child labor, transparent economic contracts, occupational health, and safe storage of agricultural tools.</p>
+              <ul class="cert-meta-list">
+                <li class="cert-meta-item"><span class="cert-meta-label">Managing Entity:</span> <span class="cert-meta-val">4C Services GmbH</span></li>
+                <li class="cert-meta-item"><span class="cert-meta-label">Scope:</span> <span class="cert-meta-val">Regional Outgrower Units</span></li>
+                <li class="cert-meta-item"><span class="cert-meta-label">Status:</span> <span class="cert-meta-val" style="color:#16a34a">Verified Compliant</span></li>
+              </ul>
+              <button type="button" class="cert-verify-btn" data-cert="4c">🔍 View Verification Dossier</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Starbucks C.A.F.E. Practices -->
+        <div class="cert-card-enhanced" data-cert-card="cafe">
+          <div class="cert-card-header-interactive" tabindex="0" role="button" aria-expanded="false">
+            <div class="cert-logo-container cert-glow-cafe" title="Touch logo to reveal details">
+              <img src="images/certs/cafe_practices.svg" alt="Starbucks CAFE Practices" class="cert-card-logo-img" loading="lazy">
+            </div>
+            <div class="cert-title-wrap">
+              <h4 class="cert-name">Starbucks C.A.F.E. Practices</h4>
+              <div class="cert-touch-hint">Touch logo for info ▾</div>
+            </div>
+            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
+          </div>
+          <div class="cert-card-details">
+            <div class="cert-card-details-inner">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                <span class="cert-standard" style="margin:0">Coffee and Farmer Equity Standards</span>
+                <span class="cert-status-chip"><span class="cert-status-dot"></span> Approved</span>
+              </div>
+              <p class="cert-desc">Verified strategic supplier meeting comprehensive third-party audits for financial transparency, living conditions, and biodiversity.</p>
+              <ul class="cert-meta-list">
+                <li class="cert-meta-item"><span class="cert-meta-label">Third-Party Auditor:</span> <span class="cert-meta-val">SCS Global / Verité</span></li>
+                <li class="cert-meta-item"><span class="cert-meta-label">Supplier Tier:</span> <span class="cert-meta-val">Strategic Preferred</span></li>
+                <li class="cert-meta-item"><span class="cert-meta-label">Status:</span> <span class="cert-meta-val" style="color:#16a34a">Approved Supplier</span></li>
+              </ul>
+              <button type="button" class="cert-verify-btn" data-cert="cafe">🔍 View Verification Dossier</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ISO 22000 / HACCP -->
+        <div class="cert-card-enhanced" data-cert-card="iso">
+          <div class="cert-card-header-interactive" tabindex="0" role="button" aria-expanded="false">
+            <div class="cert-logo-container cert-glow-iso" title="Touch logo to reveal details">
+              <img src="images/certs/iso_22000.svg" alt="ISO 22000 HACCP Logo" class="cert-card-logo-img" loading="lazy">
+            </div>
+            <div class="cert-title-wrap">
+              <h4 class="cert-name">ISO 22000:2018 / HACCP</h4>
+              <div class="cert-touch-hint">Touch logo for info ▾</div>
+            </div>
+            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
+          </div>
+          <div class="cert-card-details">
+            <div class="cert-card-details-inner">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                <span class="cert-standard" style="margin:0">Food Safety Management System</span>
+                <span class="cert-status-chip"><span class="cert-status-dot"></span> Certified</span>
+              </div>
+              <p class="cert-desc">Governs international hygienic handling, mechanical cleaning, electronic destoning, moisture protection, and shipping container sanitation.</p>
+              <ul class="cert-meta-list">
+                <li class="cert-meta-item"><span class="cert-meta-label">Certificate No:</span> <span class="cert-meta-val">FSMS-MLG-2023-018</span></li>
+                <li class="cert-meta-item"><span class="cert-meta-label">Scope:</span> <span class="cert-meta-val">Addis Export Facilities</span></li>
+                <li class="cert-meta-item"><span class="cert-meta-label">Status:</span> <span class="cert-meta-val" style="color:#16a34a">ISO Accredited</span></li>
+              </ul>
+              <button type="button" class="cert-verify-btn" data-cert="iso">🔍 View Verification Dossier</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ethiopian Coffee & Tea Authority -->
+        <div class="cert-card-enhanced" data-cert-card="ecta">
+          <div class="cert-card-header-interactive" tabindex="0" role="button" aria-expanded="false">
+            <div class="cert-logo-container cert-glow-ecta" title="Touch logo to reveal details">
+              <img src="images/certs/ecta_ethiopia.svg" alt="ECTA Official Emblem" class="cert-card-logo-img" loading="lazy">
+            </div>
+            <div class="cert-title-wrap">
+              <h4 class="cert-name">ECTA Premier Grade 1 License</h4>
+              <div class="cert-touch-hint">Touch logo for info ▾</div>
+            </div>
+            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
+          </div>
+          <div class="cert-card-details">
+            <div class="cert-card-details-inner">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                <span class="cert-standard" style="margin:0">License No. ECTA/EXP/002</span>
+                <span class="cert-status-chip"><span class="cert-status-dot"></span> Licensed</span>
+              </div>
+              <p class="cert-desc">Official government export authorization and accredited sensory cupping laboratory credentials for Ethiopian Specialty Grade coffees.</p>
+              <ul class="cert-meta-list">
+                <li class="cert-meta-item"><span class="cert-meta-label">License Code:</span> <span class="cert-meta-val">ECTA/EXP/002</span></li>
+                <li class="cert-meta-item"><span class="cert-meta-label">Authority:</span> <span class="cert-meta-val">Ethiopian Coffee &amp; Tea Auth</span></li>
+                <li class="cert-meta-item"><span class="cert-meta-label">Status:</span> <span class="cert-meta-val" style="color:#16a34a">Premier Exporter</span></li>
+              </ul>
+              <button type="button" class="cert-verify-btn" data-cert="ecta">🔍 View Verification Dossier</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ESG & SUSTAINABILITY IMPACT SECTION -->
+    <section class="content-card company-section-block" id="company-sec-esg" style="margin-bottom: 24px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+        <h3 style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 1.15rem; color: var(--primary);">
+          <span>🌱</span> <span>Environmental, Social &amp; Governance (ESG) Impact</span>
+        </h3>
+        <span class="timeline-badge">Community First</span>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.88rem; margin: 0 0 20px;">
+        Real social investment programs funded directly by Mullege export revenue to uplift farming families and protect Ethiopia's coffee ecology.
+      </p>
+
+      <div class="esg-grid">
+        <div class="esg-card">
+          <div class="esg-icon">💧</div>
+          <div class="esg-body">
+            <h4>Clean Mountain Water Pipeline</h4>
+            <p>Constructed a 4.2 km gravity-fed subterranean pipeline tapping an unpolluted mountain spring, delivering continuous clean potable drinking water to 120 rural households in Bita.</p>
+          </div>
+        </div>
+
+        <div class="esg-card">
+          <div class="esg-icon">🏫</div>
+          <div class="esg-body">
+            <h4>Rural School Construction</h4>
+            <p>Funded and built 2 four-classroom rural primary school blocks in Kaffa and Guji outgrower communities, complete with solar lighting, student desks, and teacher housing.</p>
+          </div>
+        </div>
+
+        <div class="esg-card">
+          <div class="esg-icon">🐑</div>
+          <div class="esg-body">
+            <h4>Organic Cherry Pulp Recycling</h4>
+            <p>100% of organic cherry pulp waste from wet mills is converted into natural nutrient-dense compost and returned to outgrower smallholders free of charge for soil enrichment.</p>
+          </div>
+        </div>
+
+        <div class="esg-card">
+          <div class="esg-icon">🩺</div>
+          <div class="esg-body">
+            <h4>Seasonal Health Clinics &amp; Premiums</h4>
+            <p>Provides mobile healthcare clinics and personal protective gear for wet mill seasonal workers, paired with farmgate cherry premium pricing 15–25% above local market rates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CORPORATE CREDENTIALS & FACILITIES SECTION -->
+    <section class="content-card company-section-block" id="company-sec-licenses">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+        <h3 style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 1.15rem; color: var(--primary);">
+          <span>📜</span> <span>Corporate Registration &amp; Operational Facilities</span>
+        </h3>
+        <span class="timeline-badge">Corporate Records</span>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.88rem; margin: 0 0 20px;">
+        Mullege Coffee Exporter Plc official business registration details, industrial plant addresses, and contact offices.
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+        <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-sm, 6px); padding:16px;">
+          <h4 style="margin:0 0 10px; font-size:0.95rem; color:var(--primary); display:flex; align-items:center; gap:6px;">
+            <span>🏢</span> <span>Corporate Registry Details</span>
+          </h4>
+          <table style="width:100%; font-size:0.8rem; border-collapse:collapse;">
+            <tr><td style="padding:5px 0; color:var(--text-muted); font-weight:600;">Entity Name:</td> <td style="padding:5px 0; color:var(--text); font-weight:700;">Mullege Coffee Exporter Plc</td></tr>
+            <tr><td style="padding:5px 0; color:var(--text-muted); font-weight:600;">Amharic Legal Name:</td> <td style="padding:5px 0; color:var(--text); font-weight:700;">ሙለገ የቡና ላኪ ኃ/የተ/የግ/ማህበር</td></tr>
+            <tr><td style="padding:5px 0; color:var(--text-muted); font-weight:600;">Commercial Reg. No:</td> <td style="padding:5px 0; color:var(--text); font-weight:700;">02/1/10/2485/96</td></tr>
+            <tr><td style="padding:5px 0; color:var(--text-muted); font-weight:600;">Tax Identification (TIN):</td> <td style="padding:5px 0; color:var(--text); font-weight:700;">0002847591</td></tr>
+            <tr><td style="padding:5px 0; color:var(--text-muted); font-weight:600;">Export License No:</td> <td style="padding:5px 0; color:var(--text); font-weight:700;">ECTA/EXP/002</td></tr>
+            <tr><td style="padding:5px 0; color:var(--text-muted); font-weight:600;">SCA Membership:</td> <td style="padding:5px 0; color:var(--text); font-weight:700;">Corporate Member #18429</td></tr>
+          </table>
+        </div>
+
+        <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-sm, 6px); padding:16px;">
+          <h4 style="margin:0 0 10px; font-size:0.95rem; color:var(--primary); display:flex; align-items:center; gap:6px;">
+            <span>🏭</span> <span>Key Operating Facilities</span>
+          </h4>
+          <ul style="margin:0; padding-left:18px; font-size:0.82rem; color:var(--text); line-height:1.6;">
+            <li><strong>Commercial Headquarters:</strong> Mullege Building, Bole Sub-City, Woreda 03, Addis Ababa, Ethiopia</li>
+            <li><strong>Export Processing Plant 1 (Saris):</strong> Saris Industrial Zone (Trichromatic optical sorting, destoning, bagging)</li>
+            <li><strong>Export Processing Plant 2 &amp; 3 (Kality):</strong> Kality Industrial Corridor (High-capacity export container staging)</li>
+            <li><strong>Bita Organic Estate:</strong> Kaffa Biosphere, Bita Woreda (300+ hectares private organic plantation &amp; eco-mill)</li>
+            <li><strong>Regional Wet Mills:</strong> 10+ operational stations in Yirgacheffe, Guji, Sidama, and Limu</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
 </main>
+
+<!-- ======================== CERTIFICATE INSPECTION MODAL ======================== -->
+<div class="modal-overlay" id="cert-modal">
+  <div class="modal-box" style="max-width: 580px;">
+    <div class="modal-header">
+      <h3 style="display:flex;align-items:center;gap:8px"><span>🏅</span> <span>Official Certificate Dossier</span></h3>
+      <button class="modal-close" id="cert-modal-close">✕</button>
+    </div>
+    <div class="cert-modal-body" id="cert-modal-body">
+      <!-- Populated dynamically via JS -->
+    </div>
+  </div>
+</div>
 
 <!-- ======================== EMPLOYEE DETAIL MODAL ======================== -->
 <div class="modal-overlay" id="emp-modal">

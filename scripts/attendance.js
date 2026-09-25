@@ -44,7 +44,16 @@
         if (id === 'leave-balance') renderLeaveBalance();
         if (id === 'reports')      initReports();
     };
+
+    window.switchAttTab = switchTab;
+
     tabs.forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+
+    // Handle initial tab from query param
+    const attUrlTab = new URLSearchParams(window.location.search).get('tab') || window.location.hash.replace('#tab-', '').replace('#', '');
+    if (attUrlTab && document.querySelector(`.att-tab[data-tab="${attUrlTab}"]`)) {
+        setTimeout(() => switchTab(attUrlTab), 50);
+    }
 
     // =========================================================
     // DAILY REGISTER

@@ -155,7 +155,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 'departments': { en: 'Departments', key: 'bc_tab_departments' },
                 'performance': { en: 'Performance', key: 'bc_tab_performance' },
                 'leave-requests': { en: 'Leave Requests', key: 'bc_tab_leave_requests' },
-                'payroll': { en: 'Payroll', key: 'bc_tab_payroll' }
+                'payroll': { en: 'Payroll', key: 'bc_tab_payroll' },
+                'company': { en: 'Company History & Certifications', key: 'bc_tab_company' }
             };
             const item = tabKeyMap[tabId];
             if (item) {
@@ -174,9 +175,18 @@ document.addEventListener('DOMContentLoaded', () => {
         if (tabId === 'departments') renderDeptSummary();
         if (tabId === 'payroll')     renderPayroll();
         if (tabId === 'performance') renderPerformance();
+        if (tabId === 'company')     initCompanyTab();
     };
 
+    window.switchHRTab = switchTab;
+
     tabs.forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+
+    // Handle initial tab from query param or hash
+    const initialUrlTab = new URLSearchParams(window.location.search).get('tab') || window.location.hash.replace('#tab-', '').replace('#', '');
+    if (initialUrlTab && document.querySelector(`.hr-tab[data-tab="${initialUrlTab}"]`)) {
+        setTimeout(() => switchTab(initialUrlTab), 50);
+    }
 
     // =========================================================
     // DASHBOARD
@@ -2256,4 +2266,265 @@ function generateContract(emp) {
 
     contractModal.classList.add('open');
 }
+
+// =========================================================
+// COMPANY HISTORY & CERTIFICATIONS TAB LOGIC
+// =========================================================
+const CERT_DOSSIERS = {
+    usda: {
+        title: 'USDA National Organic Program (NOP)',
+        icon: '🌿',
+        standard: '7 CFR Part 205 (USDA Organic Regulations)',
+        body: 'ECOCERT SA & Control Union Certifications',
+        certNo: 'NOP-ETH-2024-00918',
+        issuedDate: 'January 12, 2024',
+        validUntil: 'January 11, 2027 (Annual Audit Renewed)',
+        scope: 'Production, processing, and handling of 100% Organic shade-grown Arabica green coffee beans from Bita Estate and certified outgrower cluster (650+ smallholders).',
+        complianceNotes: 'Zero synthetic nitrogen fertilizer; soil conservation via organic compost mulch; biological shade canopy preservation.'
+    },
+    eu: {
+        title: 'European Union Organic Farming (EU Bio)',
+        icon: '🇪🇺',
+        standard: 'Regulation (EU) 2018/848 and (EU) 2021/1698',
+        body: 'CERES GmbH & ECOCERT International',
+        certNo: 'EU-BIO-140-ETH-2024-88',
+        issuedDate: 'February 05, 2024',
+        validUntil: 'February 04, 2027',
+        scope: 'Export certification of green coffee beans into Germany, Switzerland, Netherlands, UK, Sweden, and Nordic specialty buyers.',
+        complianceNotes: 'Full batch traceability from washing station raised drying bed to export sea container seal.'
+    },
+    rfa: {
+        title: 'Rainforest Alliance Sustainable Agriculture Standard',
+        icon: '🐸',
+        standard: 'Rainforest Alliance Standard v1.3 (Farm & Supply Chain)',
+        body: 'Rainforest Alliance Certification Division',
+        certNo: 'RFA-CERT-2023-83921',
+        issuedDate: 'October 15, 2023',
+        validUntil: 'October 14, 2026',
+        scope: 'Estate plantations and participating washing stations in Kaffa, Guji, and Sidama.',
+        complianceNotes: 'Protection of native forest buffer strips along riverbanks, living wage assessment, and prohibition of deforestation.'
+    },
+    flo: {
+        title: 'Fairtrade International (FLO)',
+        icon: '⚖️',
+        standard: 'Fairtrade Standard for Small-scale Producer Organizations',
+        body: 'FLOCERT GmbH (ISO 17065 accredited)',
+        certNo: 'FLO ID 38412',
+        issuedDate: 'March 20, 2023',
+        validUntil: 'March 19, 2026',
+        scope: 'Fairtrade certified green coffee trade and social development premium administration.',
+        complianceNotes: 'Guaranteed floor price protection plus dedicated Fairtrade social development premium paid directly to community committees.'
+    },
+    '4c': {
+        title: '4C Code of Conduct Verification',
+        icon: '🤝',
+        standard: '4C Code of Conduct Version 4.0',
+        body: '4C Services GmbH (Bonn, Germany)',
+        certNo: '4C-VER-2023-9941',
+        issuedDate: 'June 01, 2023',
+        validUntil: 'May 31, 2026',
+        scope: 'Good agricultural and management practices across regional outgrower units.',
+        complianceNotes: 'Verified elimination of primary social risks, decent working conditions, safe agrochemical storage, and soil protection.'
+    },
+    cafe: {
+        title: 'Starbucks C.A.F.E. Practices',
+        icon: '☕',
+        standard: 'Coffee and Farmer Equity Practices Guidelines',
+        body: 'SCS Global Services & Verité Human Rights Audits',
+        certNo: 'CAFE-SCS-MLG-7740',
+        issuedDate: 'August 18, 2023',
+        validUntil: 'August 17, 2026',
+        scope: 'Strategic certified export supplier for washed and unwashed Ethiopian Arabica.',
+        complianceNotes: 'Scored 98.4% on comprehensive third-party economic transparency audits, verified payment receipts, and ecological conservation.'
+    },
+    iso: {
+        title: 'ISO 22000:2018 / HACCP Food Safety',
+        icon: '🛡️',
+        standard: 'ISO 22000:2018 Food Safety Management Systems',
+        body: 'DQS Management Systems & Ethiopian Conformity Assessment',
+        certNo: 'FSMS-MLG-2023-018',
+        issuedDate: 'November 10, 2023',
+        validUntil: 'November 09, 2026',
+        scope: 'Receiving, mechanical cleaning, electronic optical sorting, density grading, bagging, storage, and container stuffing of green coffee beans.',
+        complianceNotes: 'Pest prevention, atmospheric moisture calibration (9.5-11.5%), zero foreign object tolerance, and HACCP critical control point monitoring.'
+    },
+    ecta: {
+        title: 'Ethiopian Coffee and Tea Authority (ECTA) Premier License',
+        icon: '🇪🇹',
+        standard: 'Federal Democratic Republic of Ethiopia Coffee Quality & Marketing Proclamation',
+        body: 'Ethiopian Coffee and Tea Authority',
+        certNo: 'ECTA/EXP/002',
+        issuedDate: 'Annual Official Government License',
+        validUntil: 'Permanent Premier Grade 1 Status',
+        scope: 'Authorized export of Ethiopian Commercial and Specialty Grade Arabica coffee to international buyers.',
+        complianceNotes: 'Accredited liquoring and sensory cupping laboratory certified by licensed CQI / SCAA Q-Graders.'
+    }
+};
+
+let companyTabInitialized = false;
+
+function initCompanyTab() {
+    if (companyTabInitialized) return;
+    companyTabInitialized = true;
+
+    // Filter Buttons logic
+    const filterBtns = document.querySelectorAll('.company-filter-btn');
+    const sections = {
+        timeline: document.getElementById('company-sec-timeline'),
+        certs: document.getElementById('company-sec-certs'),
+        esg: document.getElementById('company-sec-esg'),
+        licenses: document.getElementById('company-sec-licenses')
+    };
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const filter = btn.getAttribute('data-filter');
+            Object.entries(sections).forEach(([key, sec]) => {
+                if (!sec) return;
+                if (filter === 'all' || filter === key) {
+                    sec.style.display = 'block';
+                } else {
+                    sec.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    // Decade Scrubber Logic
+    const decadeBtns = document.querySelectorAll('#hr-timeline-scrubber .decade-btn');
+    decadeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-target');
+            const targetEl = document.getElementById(targetId);
+            if (targetEl) {
+                decadeBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                targetEl.style.transition = 'all 0.3s ease';
+                targetEl.style.boxShadow = '0 0 0 3px #c2872f';
+                setTimeout(() => { targetEl.style.boxShadow = ''; }, 1800);
+            }
+        });
+    });
+
+    // Real-Time Search & Filter
+    const searchInput = document.getElementById('hr-company-search-input');
+    const searchClear = document.getElementById('hr-company-search-clear');
+    const countBadge = document.getElementById('hr-company-count-badge');
+    const searchableItems = document.querySelectorAll('#tab-company [data-search]');
+
+    searchInput?.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        if (searchClear) searchClear.style.display = query ? 'block' : 'none';
+
+        let visibleCount = 0;
+        searchableItems.forEach(item => {
+            const text = (item.getAttribute('data-search') || '') + ' ' + item.textContent.toLowerCase();
+            const match = !query || text.includes(query);
+            item.style.display = match ? '' : 'none';
+            if (match) visibleCount++;
+        });
+
+        if (countBadge) {
+            countBadge.textContent = query ? `${visibleCount} Results matched` : '8 Milestones · 8 Standards';
+        }
+    });
+
+    searchClear?.addEventListener('click', () => {
+        if (searchInput) {
+            searchInput.value = '';
+            searchInput.dispatchEvent(new Event('input'));
+            searchInput.focus();
+        }
+    });
+
+    // Verification modal setup
+    const certModal = document.getElementById('cert-modal');
+    const certModalBody = document.getElementById('cert-modal-body');
+    const certModalClose = document.getElementById('cert-modal-close');
+
+    const certLogoMap = {
+        usda: 'images/certs/usda_organic.svg',
+        eu: 'images/certs/eu_organic.svg',
+        ra: 'images/certs/rainforest_alliance.svg',
+        rfa: 'images/certs/rainforest_alliance.svg',
+        fairtrade: 'images/certs/fairtrade.svg',
+        flo: 'images/certs/fairtrade.svg',
+        '4c': 'images/certs/4c_coffee.svg',
+        cafe: 'images/certs/cafe_practices.svg',
+        iso: 'images/certs/iso_22000.svg',
+        ecta: 'images/certs/ecta_ethiopia.svg'
+    };
+
+    const openCertModal = (certKey) => {
+        const item = CERT_DOSSIERS[certKey];
+        if (!item || !certModal || !certModalBody) return;
+
+        const logoSrc = certLogoMap[certKey] || '';
+
+        certModalBody.innerHTML = `
+            <div class="cert-modal-seal-wrap">
+                <div class="cert-modal-seal-badge">
+                    ${logoSrc ? `<img src="${logoSrc}" alt="${item.title} Official Seal">` : `<span style="font-size:2.5rem">${item.icon}</span>`}
+                </div>
+                <div style="flex:1;">
+                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+                        <span class="cert-audit-stamp">OFFICIALLY AUDITED &amp; APPROVED</span>
+                        <span style="font-size:0.75rem;color:#16a34a;font-weight:700;background:#f0fdf4;padding:3px 10px;border-radius:999px;border:1px solid #bbf7d0;">
+                            <span class="pulse-beacon"></span> Live Good Standing
+                        </span>
+                    </div>
+                    <h4 class="cert-modal-title" style="margin:0 0 2px;font-size:1.15rem;font-weight:800;color:var(--text);">${item.title}</h4>
+                    <p class="cert-modal-sub" style="margin:0;font-size:0.82rem;color:var(--text-muted);font-weight:600;">${item.standard}</p>
+                </div>
+            </div>
+
+            <table class="cert-dossier-table">
+                <tr><td>Registration / Cert No:</td><td><strong style="color:var(--primary);font-family:monospace;font-size:0.9rem;">${item.certNo}</strong></td></tr>
+                <tr><td>Auditing Authority:</td><td>${item.body}</td></tr>
+                <tr><td>Issued Date:</td><td>${item.issuedDate}</td></tr>
+                <tr><td>Validity Status:</td><td><span style="color:#16a34a;font-weight:700">● ${item.validUntil}</span></td></tr>
+                <tr><td>Certified Scope:</td><td>${item.scope}</td></tr>
+                <tr><td>Compliance Focus:</td><td>${item.complianceNotes}</td></tr>
+            </table>
+
+            <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+                <button type="button" class="secondary" id="cert-modal-print-btn" style="display:inline-flex;align-items:center;gap:6px;">
+                    <span>🖨️</span> <span>Print Dossier Summary</span>
+                </button>
+                <button type="button" class="primary" id="cert-modal-dismiss-btn">
+                    <span>Close</span>
+                </button>
+            </div>
+        `;
+
+        document.getElementById('cert-modal-print-btn')?.addEventListener('click', () => {
+            window.print();
+        });
+        document.getElementById('cert-modal-dismiss-btn')?.addEventListener('click', () => {
+            certModal.classList.remove('open');
+        });
+
+        certModal.classList.add('open');
+    };
+
+    document.querySelectorAll('.cert-verify-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const certKey = btn.getAttribute('data-cert');
+            openCertModal(certKey);
+        });
+    });
+
+    certModalClose?.addEventListener('click', () => {
+        certModal?.classList.remove('open');
+    });
+
+    certModal?.addEventListener('click', (e) => {
+        if (e.target === certModal) certModal.classList.remove('open');
+    });
+}
+
 

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="cNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b2545" />
+      <stop offset="100%" stop-color="#021429" />
+    </linearGradient>
+    <linearGradient id="cCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00a896" />
+      <stop offset="100%" stop-color="#028090" />
+    </linearGradient>
+    <linearGradient id="cOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f4a261" />
+      <stop offset="100%" stop-color="#e76f51" />
+    </linearGradient>
+    <filter id="cShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <!-- Main Badge -->
+  <rect x="10" y="10" width="180" height="180" rx="36" fill="url(#cNavy)" stroke="#ffffff" stroke-width="4" filter="url(#cShadow)"/>
+  
+  <!-- Interlocking Coffee Bean / Double Swoosh Motif -->
+  <g transform="translate(100, 75)">
+    <!-- Cyan curved leaf/crescent -->
+    <path d="M -44 -10 C -40 -35, -15 -48, 12 -42 C -10 -30, -20 -10, -10 16 C -28 12, -42 4, -44 -10 Z" fill="url(#cCyan)" />
+    <!-- Warm orange curved counter-crescent -->
+    <path d="M 44 10 C 40 35, 15 48, -12 42 C 10 30, 20 10, 10 -16 C 28 -12, 42 -4, 44 10 Z" fill="url(#cOrange)" />
+    <!-- Central clean bean cleft -->
+    <path d="M 0 -36 C -12 -12, 12 12, 0 36" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+  </g>
+  
+  <!-- "4C" bold letters -->
+  <text x="100" y="142" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="34" fill="#ffffff" text-anchor="middle" letter-spacing="2">4C</text>
+  
+  <!-- Subtitle -->
+  <rect x="30" y="152" width="140" height="22" rx="11" fill="rgba(0,168,150,0.25)" stroke="#00a896" stroke-width="1.2"/>
+  <text x="100" y="167" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="9" fill="#8ef0e3" text-anchor="middle" letter-spacing="1.2">COMMON CODE COFFEE</text>
+</svg>

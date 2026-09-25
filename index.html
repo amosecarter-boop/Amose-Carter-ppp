@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Mullege Coffee Exporter Plc, a leading Ethiopian coffee exporter in Addis Ababa.">
-  <title>Mullege Plc - Home</title>
+  <meta name="description" content="Employee and operations portal for Mullege Coffee Exporter Plc featuring HR management, Ethiopian leave calculator, transliterator, attendance, coffee showcase, real interactive Google Maps Ethiopian coffee origins explorer, featured farmer stories, and geolocated community infrastructure projects.">
+  <meta property="og:title" content="Mullege Coffee Exporter Portal">
+  <meta property="og:description" content="Employee and operations portal for Mullege Coffee Exporter Plc featuring HR management, Ethiopian leave calculator, transliterator, attendance, coffee showcase, real interactive Google Maps Ethiopian coffee origins explorer, featured farmer stories, and geolocated community infrastructure projects.">
+  <title>Mullege Coffee Exporter Portal</title>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="images/mullege-logo.png" type="image/png" sizes="1024x1024">
@@ -33,9 +35,13 @@
   <script src="scripts/i18n.js?v=20260917-2"></script>
   <script src="scripts/scroll-to-top.js?v=20260917-1"></script>
   <script src="scripts/d3.min.js"></script>
+  <script src="scripts/ethiopia-weather.js?v=20260924-1"></script>
   <script type="module" src="scripts/ethiopia-map.js"></script>
   <script src="scripts/farmer-carousel.js" defer></script>
   <script src="scripts/community-projects.js" defer></script>
+  <script src="scripts/landing-animations.js" defer></script>
+  <script src="scripts/auth.js"></script>
+  <script src="scripts/sidebar.js"></script>
   <style>
     .home-grid {
       display: grid;
@@ -58,7 +64,7 @@
     .quick-link-card:hover {
       transform: translateY(-3px);
       box-shadow: var(--shadow-lg);
-      border-color: var(--accent);
+      border-color: var(--border-hover);
     }
     .quick-link-card .ql-icon {
       font-size: 2rem;
@@ -68,19 +74,48 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #eff6ff;
+      background: var(--primary-subtle);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
+      transition: transform var(--transition-fast), background-color var(--transition);
+    }
+    .quick-link-card:hover .ql-icon {
+      transform: scale(1.06);
     }
     .quick-link-card .ql-text h3 {
       margin: 0 0 3px;
       font-size: 0.95rem;
       font-weight: 700;
       color: var(--primary);
+      transition: color var(--transition);
+    }
+    body.night-mode .quick-link-card .ql-text h3 {
+      color: var(--primary-light);
+    }
+    body.night-mode .quick-link-card .ql-icon {
+      background: rgba(92, 150, 238, 0.12);
+      border-color: rgba(92, 150, 238, 0.2);
     }
     .quick-link-card .ql-text p {
       margin: 0;
       font-size: 0.82rem;
       color: var(--text-muted);
+    }
+    .quick-link-card .ql-arrow {
+      margin-left: auto;
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      opacity: 0.45;
+      flex-shrink: 0;
+      transition: transform var(--transition-fast), opacity var(--transition-fast), color var(--transition-fast);
+    }
+    .quick-link-card:hover .ql-arrow {
+      transform: translateX(4px);
+      opacity: 1;
+      color: var(--primary);
+    }
+    body.night-mode .quick-link-card:hover .ql-arrow {
+      color: var(--primary-light);
     }
   </style>
 </head>
@@ -92,6 +127,7 @@
     </span>
   </div>
   <header>
+    <canvas id="hero-particle-canvas" class="hero-particle-canvas" aria-hidden="true"></canvas>
     <button id="lang-toggle" class="header-lang-toggle" type="button" aria-label="Switch to Amharic / ወደ አማርኛ ቀይር" title="Switch to Amharic / ወደ አማርኛ ቀይር">
       <span class="lang-flag">🌐</span> <span class="lang-label">አማርኛ</span> <span class="lang-pill">AM</span>
     </button>
@@ -103,39 +139,81 @@
       <img src="images/mullege-logo.png" alt="Mullege Coffee Exporter Plc Logo" class="site-header-logo" width="74" height="74" referrerPolicy="no-referrer">
       <h1>Mullege Coffee Exporter Plc</h1>
       <p data-i18n="hero_home_sub">Connecting Ethiopia's finest Arabica coffee with the world through sustainable farming, artisanal processing, and unmatched global quality.</p>
+      
+      <!-- Interactive Hero Quick Actions -->
+      <div class="hero-cta-bar">
+        <a href="#coffee-origins-map-section" class="hero-cta-btn primary">
+          <span>🗺️</span>
+          <span>Explore Origins Map</span>
+        </a>
+        <a href="company-history.html" class="hero-cta-btn secondary">
+          <span>🏛️</span>
+          <span>History &amp; Certifications</span>
+        </a>
+        <a href="#supply-chain-pipeline-section" class="hero-cta-btn secondary">
+          <span>⚡</span>
+          <span>Supply Pipeline</span>
+        </a>
+        <a href="#coffee-terroir-radar-section" class="hero-cta-btn secondary">
+          <span>☕</span>
+          <span>Terroir Flavor Radar</span>
+        </a>
+      </div>
+
+      <!-- Hero Visual Highlights Strip -->
+      <div class="hero-highlights-strip" aria-label="Mullege enterprise highlights">
+        <div class="hero-highlight-item">
+          <span class="hero-highlight-dot"></span>
+          <span>70+ Years Heritage</span>
+        </div>
+        <div class="hero-highlight-item">
+          <span class="hero-highlight-dot"></span>
+          <span>25,000 MT Annual Export</span>
+        </div>
+        <div class="hero-highlight-item">
+          <span class="hero-highlight-dot"></span>
+          <span>30+ Global Destinations</span>
+        </div>
+        <div class="hero-highlight-item">
+          <span class="hero-highlight-dot"></span>
+          <span>100% Traceable Specialty</span>
+        </div>
+      </div>
     </div>
   </header>
   <nav>
     <a href="index.html" class="current">Home</a>
     <a href="our-coffee.html">Our Coffee</a>
-    <a href="leave.html">Leave Calc</a>
-    <a href="translate.html">Transliterator</a>
-    <a href="hr-portal.html">HR Portal</a>
-    <a href="attendance.html">Attendance</a>
+    <a href="company-history.html">History &amp; Certifications</a>
+    <a href="hr-portal.html">HR &amp; Staff Portal</a>
     <a href="contact.html">Contact</a>
   </nav>
 
   <main class="container">
-    <!-- Enterprise Key Metrics (from mullege.com) -->
+    <!-- Enterprise Key Metrics with Smooth Counter Animations -->
     <section class="content-card">
       <h2 data-i18n="metrics_title">📈 Mullege at a Glance</h2>
       <div class="mullege-metrics-grid">
         <div class="metric-card">
+          <div class="metric-visual-ring" aria-hidden="true">🌱</div>
           <div class="metric-num">1953</div>
           <div class="metric-label" data-i18n="metric_est">Founded by Awel</div>
           <div class="metric-sub" data-i18n="metric_est_sub">Over 7 decades of coffee heritage</div>
         </div>
         <div class="metric-card">
+          <div class="metric-visual-ring" aria-hidden="true">🚢</div>
           <div class="metric-num">25,000+</div>
           <div class="metric-label" data-i18n="metric_vol">Metric Tons / Year</div>
           <div class="metric-sub" data-i18n="metric_vol_sub">Exported to 30+ global destinations</div>
         </div>
         <div class="metric-card">
+          <div class="metric-visual-ring" aria-hidden="true">⚙️</div>
           <div class="metric-num">10 + 3</div>
           <div class="metric-label" data-i18n="metric_mills">Processing Stations</div>
           <div class="metric-sub" data-i18n="metric_mills_sub">10 washing mills & 3 Addis export plants</div>
         </div>
         <div class="metric-card">
+          <div class="metric-visual-ring" aria-hidden="true">⛰️</div>
           <div class="metric-num">Bita Farm</div>
           <div class="metric-label" data-i18n="metric_origin">Private Estate in Kaffa</div>
           <div class="metric-sub" data-i18n="metric_origin_sub">Origin of Arabica coffee & 6 regions</div>
@@ -143,44 +221,379 @@
       </div>
     </section>
 
-    <!-- Vertically Integrated Supply Chain (from mullege.com) -->
-    <section class="content-card">
-      <h2 data-i18n="supply_title">🌱 Vertically Integrated Supply Chain</h2>
-      <p style="color:var(--text-muted);line-height:1.7;margin:0 0 12px" data-i18n="supply_intro">
-        From our organic estate at Bita Farm to state-of-the-art cleaning plants in Addis Ababa, Mullege controls every touchpoint to guarantee exceptional cup quality, fair farmer livelihoods, and environmental sustainability.
-      </p>
-      <div class="supply-chain-flow">
-        <div class="supply-step">
-          <div class="step-header">
-            <span class="step-badge">Stage 01</span>
-            <span class="step-icon">🌿</span>
-          </div>
-          <h3 class="step-title" data-i18n="step1_title">Bita Farm & Smallholders</h3>
-          <p class="step-desc" data-i18n="step1_desc">Sustainable shade-grown cultivation on our estate in Kaffa, working alongside 20,000+ smallholder farming families across Yirgacheffe, Sidama, Guji, and Limu.</p>
+    <!-- Interactive Bean-to-Cup Supply Chain Visual Stage Controller (Visual-First, Less Text) -->
+    <section class="content-card" id="supply-chain-pipeline-section">
+      <div class="pipeline-header-bar">
+        <div>
+          <h2 data-i18n="supply_title" style="margin:0 0 4px">🌱 Vertically Integrated Supply Chain</h2>
+          <span class="pipeline-live-badge pulsing">
+            <span class="pipeline-live-dot"></span>
+            <span>Live Supply Chain Monitor · Bean-to-Cup Pipeline</span>
+          </span>
         </div>
-        <div class="supply-step">
-          <div class="step-header">
-            <span class="step-badge">Stage 02</span>
-            <span class="step-icon">💧</span>
-          </div>
-          <h3 class="step-title" data-i18n="step2_title">Eco Wet Mills & Drying</h3>
-          <p class="step-desc" data-i18n="step2_desc">10 modernized pulping stations utilize recycled spring water, while hand-sorted natural cherries cure under the sun on raised African drying beds.</p>
+        <button type="button" class="pipeline-play-btn" id="pipeline-play-toggle" aria-label="Auto-play supply chain tour">
+          <span class="play-icon">▶</span>
+          <span>Auto-Play Tour</span>
+        </button>
+      </div>
+
+      <div class="supply-chain-interactive-wrapper">
+        <!-- 4 Step Interactive Selector -->
+        <div class="pipeline-steps-nav" role="tablist" aria-label="Supply chain stages">
+          <button type="button" class="pipeline-stage-btn active" role="tab" aria-selected="true" data-stage="0">
+            <div class="pipeline-stage-btn-top">
+              <span class="pipeline-stage-num">Stage 01</span>
+              <span class="pipeline-stage-icon">🌿</span>
+            </div>
+            <span class="pipeline-stage-title" data-i18n="step1_title">Bita Farm & Harvest</span>
+          </button>
+          <button type="button" class="pipeline-stage-btn" role="tab" aria-selected="false" data-stage="1">
+            <div class="pipeline-stage-btn-top">
+              <span class="pipeline-stage-num">Stage 02</span>
+              <span class="pipeline-stage-icon">💧</span>
+            </div>
+            <span class="pipeline-stage-title" data-i18n="step2_title">Eco Wet Mills & Drying</span>
+          </button>
+          <button type="button" class="pipeline-stage-btn" role="tab" aria-selected="false" data-stage="2">
+            <div class="pipeline-stage-btn-top">
+              <span class="pipeline-stage-num">Stage 03</span>
+              <span class="pipeline-stage-icon">🔬</span>
+            </div>
+            <span class="pipeline-stage-title" data-i18n="step3_title">Q-Grader Liquoring Lab</span>
+          </button>
+          <button type="button" class="pipeline-stage-btn" role="tab" aria-selected="false" data-stage="3">
+            <div class="pipeline-stage-btn-top">
+              <span class="pipeline-stage-num">Stage 04</span>
+              <span class="pipeline-stage-icon">🚢</span>
+            </div>
+            <span class="pipeline-stage-title" data-i18n="step4_title">Export Logistics</span>
+          </button>
         </div>
-        <div class="supply-step">
-          <div class="step-header">
-            <span class="step-badge">Stage 03</span>
-            <span class="step-icon">🔬</span>
-          </div>
-          <h3 class="step-title" data-i18n="step3_title">Q-Grader Liquoring Lab</h3>
-          <p class="step-desc" data-i18n="step3_desc">Our Addis Ababa laboratory features certified Q-Graders conducting physical defect audits, moisture calibration, and sensory cupping for every lot.</p>
+
+        <!-- Animated Progress Line -->
+        <div class="pipeline-progress-wrapper" aria-hidden="true">
+          <div class="pipeline-progress-fill"></div>
         </div>
-        <div class="supply-step">
-          <div class="step-header">
-            <span class="step-badge">Stage 04</span>
-            <span class="step-icon">🚢</span>
+
+        <!-- 4 Interactive Visual Stage Panels -->
+        <div class="pipeline-panels-deck">
+          <!-- Stage 01: Bita Farm & Smallholders -->
+          <div class="pipeline-stage-panel active" data-panel="0">
+            <div class="pipeline-media-col">
+              <img src="images/mullege_cherries.jpg" alt="Ripe hand-picked red Arabica coffee cherries at Bita Farm estate" loading="lazy" referrerPolicy="no-referrer">
+              <div class="pipeline-media-scrim"></div>
+              <div class="pipeline-media-badge">
+                <div>
+                  <h4 class="pipeline-media-title">Bita Farm & Smallholder Canopy</h4>
+                  <p class="pipeline-media-subtitle">Kaffa Biosphere Reserve · 2,050 MASL</p>
+                </div>
+                <span class="pipeline-media-tag">100% Organic Shade</span>
+              </div>
+            </div>
+            <div class="pipeline-data-col">
+              <div class="pipeline-data-header">
+                <h3>01. Sustainable Highland Cultivation</h3>
+                <p>Native cloud forest canopy farming partnered with 20,000+ smallholder families in Kaffa, Yirgacheffe, Sidama, and Guji.</p>
+              </div>
+              <div class="pipeline-meters-grid">
+                <div class="pipeline-meter-box">
+                  <div class="pipeline-meter-top">
+                    <span class="pipeline-meter-label">Hand-Pick Ripeness</span>
+                    <span class="pipeline-meter-val">98.5%</span>
+                  </div>
+                  <div class="pipeline-meter-track">
+                    <div class="stage-meter-fill gold" data-value="98.5%" style="width:98.5%"></div>
+                  </div>
+                </div>
+                <div class="pipeline-meter-box">
+                  <div class="pipeline-meter-top">
+                    <span class="pipeline-meter-label">Native Shade Canopy</span>
+                    <span class="pipeline-meter-val">100%</span>
+                  </div>
+                  <div class="pipeline-meter-track">
+                    <div class="stage-meter-fill green" data-value="100%" style="width:100%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="pipeline-tags-row">
+                <span class="pipeline-tag-chip">🌱 Heirloom Arabica</span>
+                <span class="pipeline-tag-chip">💰 +35% Farmgate Premium</span>
+                <span class="pipeline-tag-chip">🌧️ Volcanic Soil</span>
+              </div>
+            </div>
           </div>
-          <h3 class="step-title" data-i18n="step4_title">Export & Global Logistics</h3>
-          <p class="step-desc" data-i18n="step4_desc">3 export processing plants ready up to 15 containers daily (300 metric tons), shipping with climate-safe GrainPro liners worldwide.</p>
+
+          <!-- Stage 02: Eco Wet Mills & Drying Beds -->
+          <div class="pipeline-stage-panel" data-panel="1">
+            <div class="pipeline-media-col">
+              <img src="images/mullege_drying_beds.jpg" alt="African raised drying beds with sun-drying Arabica coffee parchment" loading="lazy" referrerPolicy="no-referrer">
+              <div class="pipeline-media-scrim"></div>
+              <div class="pipeline-media-badge">
+                <div>
+                  <h4 class="pipeline-media-title">Eco-Pulping & African Raised Beds</h4>
+                  <p class="pipeline-media-subtitle">10 Modern Stations across SNNPR & Oromia</p>
+                </div>
+                <span class="pipeline-media-tag">98% Water Recycled</span>
+              </div>
+            </div>
+            <div class="pipeline-data-col">
+              <div class="pipeline-data-header">
+                <h3>02. Ecological Processing & Solar Curing</h3>
+                <p>Closed-loop water filtration pulpers and constant hand-turning on raised bamboo beds under Ethiopia's highland sun.</p>
+              </div>
+              <div class="pipeline-meters-grid">
+                <div class="pipeline-meter-box">
+                  <div class="pipeline-meter-top">
+                    <span class="pipeline-meter-label">Pulping Water Recycled</span>
+                    <span class="pipeline-meter-val">98%</span>
+                  </div>
+                  <div class="pipeline-meter-track">
+                    <div class="stage-meter-fill green" data-value="98%" style="width:98%"></div>
+                  </div>
+                </div>
+                <div class="pipeline-meter-box">
+                  <div class="pipeline-meter-top">
+                    <span class="pipeline-meter-label">Moisture Calibration</span>
+                    <span class="pipeline-meter-val">11.5%</span>
+                  </div>
+                  <div class="pipeline-meter-track">
+                    <div class="stage-meter-fill gold" data-value="92%" style="width:92%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="pipeline-tags-row">
+                <span class="pipeline-tag-chip">💧 Gravity Bio-Ponds</span>
+                <span class="pipeline-tag-chip">☀️ Slow Sun Curing</span>
+                <span class="pipeline-tag-chip">🔄 Hand Turned Hourly</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 03: Q-Grader Liquoring Lab -->
+          <div class="pipeline-stage-panel" data-panel="2">
+            <div class="pipeline-media-col">
+              <img src="images/mullege_cupping_lab.jpg" alt="Certified Q-graders conducting sensory cupping audits in Addis Ababa" loading="lazy" referrerPolicy="no-referrer">
+              <div class="pipeline-media-scrim"></div>
+              <div class="pipeline-media-badge">
+                <div>
+                  <h4 class="pipeline-media-title">Addis Ababa Central Liquoring Lab</h4>
+                  <p class="pipeline-media-subtitle">Certified SCAA / CQI Q-Graders</p>
+                </div>
+                <span class="pipeline-media-tag">SCA 88 – 93+</span>
+              </div>
+            </div>
+            <div class="pipeline-data-col">
+              <div class="pipeline-data-header">
+                <h3>03. Sensory Cupping & Defect Audits</h3>
+                <p>Every harvest lot undergoes rigorous physical grading, moisture benchmarking, and double-blind cupping by certified graders.</p>
+              </div>
+              <div class="pipeline-meters-grid">
+                <div class="pipeline-meter-box">
+                  <div class="pipeline-meter-top">
+                    <span class="pipeline-meter-label">Average Specialty Score</span>
+                    <span class="pipeline-meter-val">91.5 SCA</span>
+                  </div>
+                  <div class="pipeline-meter-track">
+                    <div class="stage-meter-fill gold" data-value="91.5%" style="width:91.5%"></div>
+                  </div>
+                </div>
+                <div class="pipeline-meter-box">
+                  <div class="pipeline-meter-top">
+                    <span class="pipeline-meter-label">Laser Color Sorting</span>
+                    <span class="pipeline-meter-val">99.8%</span>
+                  </div>
+                  <div class="pipeline-meter-track">
+                    <div class="stage-meter-fill green" data-value="99.8%" style="width:99.8%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="pipeline-tags-row">
+                <span class="pipeline-tag-chip">☕ Sensory Protocol</span>
+                <span class="pipeline-tag-chip">🔬 Optical Laser Sort</span>
+                <span class="pipeline-tag-chip">📋 Full Batch Traceability</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 04: Climate-Shielded Global Export -->
+          <div class="pipeline-stage-panel" data-panel="3">
+            <div class="pipeline-media-col">
+              <img src="images/mullege_green_beans.jpg" alt="Hand-sorted export grade green Arabica coffee beans packed in GrainPro bags" loading="lazy" referrerPolicy="no-referrer">
+              <div class="pipeline-media-scrim"></div>
+              <div class="pipeline-media-badge">
+                <div>
+                  <h4 class="pipeline-media-title">Addis Export Processing Plants</h4>
+                  <p class="pipeline-media-subtitle">GrainPro Hermetic Liners · Port of Djibouti</p>
+                </div>
+                <span class="pipeline-media-tag">15 Containers/Day</span>
+              </div>
+            </div>
+            <div class="pipeline-data-col">
+              <div class="pipeline-data-header">
+                <h3>04. High-Velocity Climate-Safe Shipping</h3>
+                <p>3 Addis export mills process up to 300 metric tons daily with multi-stage density separation and climate-proof hermetic liners.</p>
+              </div>
+              <div class="pipeline-meters-grid">
+                <div class="pipeline-meter-box">
+                  <div class="pipeline-meter-top">
+                    <span class="pipeline-meter-label">Daily Capacity</span>
+                    <span class="pipeline-meter-val">15 Containers</span>
+                  </div>
+                  <div class="pipeline-meter-track">
+                    <div class="stage-meter-fill green" data-value="95%" style="width:95%"></div>
+                  </div>
+                </div>
+                <div class="pipeline-meter-box">
+                  <div class="pipeline-meter-top">
+                    <span class="pipeline-meter-label">GrainPro Protection</span>
+                    <span class="pipeline-meter-val">100% Sealed</span>
+                  </div>
+                  <div class="pipeline-meter-track">
+                    <div class="stage-meter-fill gold" data-value="100%" style="width:100%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="pipeline-tags-row">
+                <span class="pipeline-tag-chip">🚢 Djibouti Rail Corridor</span>
+                <span class="pipeline-tag-chip">🛡️ Zero Humidity Loss</span>
+                <span class="pipeline-tag-chip">🌐 30+ Global Ports</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Coffee Terroir & Sensory Radar Visualizer (Visual Sensory Experience) -->
+    <section class="content-card terroir-radar-section" id="coffee-terroir-radar-section">
+      <div class="map-header-intro" style="margin-bottom:18px">
+        <div class="map-header-text">
+          <h2 style="margin:0 0 4px">☕ Ethiopian Terroir & Sensory Radar</h2>
+          <p style="margin:0;color:var(--text-muted);font-size:0.88rem">
+            Click an iconic origin to inspect its animated cup profile, cupping score, and distinct aromatic spectrum.
+          </p>
+        </div>
+      </div>
+
+      <!-- Region Selection Tabs -->
+      <div class="radar-regions-nav" role="tablist" aria-label="Coffee origin profiles">
+        <button type="button" class="radar-region-tab active" data-region-key="yirgacheffe">
+          <span>🌸</span> <span>Yirgacheffe</span>
+        </button>
+        <button type="button" class="radar-region-tab" data-region-key="sidama">
+          <span>🫐</span> <span>Sidama</span>
+        </button>
+        <button type="button" class="radar-region-tab" data-region-key="guji">
+          <span>🍑</span> <span>Guji</span>
+        </button>
+        <button type="button" class="radar-region-tab" data-region-key="kaffa">
+          <span>🌿</span> <span>Kaffa & Bita</span>
+        </button>
+        <button type="button" class="radar-region-tab" data-region-key="limu">
+          <span>🍏</span> <span>Limu</span>
+        </button>
+        <button type="button" class="radar-region-tab" data-region-key="harrar">
+          <span>☀️</span> <span>Harrar</span>
+        </button>
+      </div>
+
+      <!-- 2-Column Radar Visualizer Layout -->
+      <div class="radar-interactive-layout">
+        <!-- Left: Animated SVG Radar Chart -->
+        <div class="radar-chart-container">
+          <svg class="radar-svg" viewBox="0 0 300 300" aria-label="Sensory Radar Chart">
+            <defs>
+              <radialGradient id="radar-glow-grad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#c2872f" stop-opacity="0.15" />
+                <stop offset="100%" stop-color="#c2872f" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Background Ambient Glow -->
+            <circle cx="150" cy="150" r="120" fill="url(#radar-glow-grad)" />
+
+            <!-- Concentric Grid Polygons (20%, 40%, 60%, 80%, 100%) -->
+            <polygon points="150,130 169,144 162,166 138,166 131,144" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 2" />
+            <polygon points="150,110 188,138 174,182 126,182 112,138" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 2" />
+            <polygon points="150,90 207,131 185,199 115,199 93,131" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 2" />
+            <polygon points="150,70 226,125 197,215 103,215 74,125" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 2" />
+            <polygon points="150,50 245,119 209,231 91,231 55,119" fill="none" stroke="var(--border-hover)" stroke-width="1.5" />
+
+            <!-- 5 Radial Axes Lines -->
+            <line x1="150" y1="150" x2="150" y2="45" stroke="var(--border)" stroke-width="1" />
+            <line x1="150" y1="150" x2="250" y2="119" stroke="var(--border)" stroke-width="1" />
+            <line x1="150" y1="150" x2="212" y2="235" stroke="var(--border)" stroke-width="1" />
+            <line x1="150" y1="150" x2="88" y2="235" stroke="var(--border)" stroke-width="1" />
+            <line x1="150" y1="150" x2="50" y2="119" stroke="var(--border)" stroke-width="1" />
+
+            <!-- Axis Labels -->
+            <text x="150" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">Floral</text>
+            <text x="262" y="122" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">Sweetness</text>
+            <text x="218" y="250" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">Acidity</text>
+            <text x="82" y="250" text-anchor="end" font-size="11" font-weight="700" fill="var(--text)">Body</text>
+            <text x="38" y="122" text-anchor="end" font-size="11" font-weight="700" fill="var(--text)">Complexity</text>
+
+            <!-- Dynamic Animated Radar Data Polygon -->
+            <polygon id="radar-poly" points="150,54 237,122 205,225 105,212 62,122" 
+                     fill="rgba(217, 119, 6, 0.2)" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round" />
+
+            <!-- 5 Interactive Dynamic Point Dots -->
+            <circle class="radar-point" cx="150" cy="54" r="5" fill="#d97706" stroke="#fff" stroke-width="1.5" />
+            <circle class="radar-point" cx="237" cy="122" r="5" fill="#d97706" stroke="#fff" stroke-width="1.5" />
+            <circle class="radar-point" cx="205" cy="225" r="5" fill="#d97706" stroke="#fff" stroke-width="1.5" />
+            <circle class="radar-point" cx="105" cy="212" r="5" fill="#d97706" stroke="#fff" stroke-width="1.5" />
+            <circle class="radar-point" cx="62" cy="122" r="5" fill="#d97706" stroke="#fff" stroke-width="1.5" />
+          </svg>
+        </div>
+
+        <!-- Right: Terroir Data & Aromatic Flavor Notes -->
+        <div class="radar-details-col">
+          <div class="radar-header-card">
+            <div>
+              <h3 class="radar-terroir-name" id="radar-terroir-name">Yirgacheffe (Gedeo)</h3>
+              <p class="radar-aroma-key" id="radar-aroma-key">Floral & Bergamot Citrus</p>
+            </div>
+            <div class="radar-sca-badge" id="radar-sca-score">92.25 SCA</div>
+          </div>
+
+          <!-- SCA Cup Score Bar -->
+          <div class="radar-sca-bar-wrap">
+            <div class="radar-sca-bar-top">
+              <span>SCA Specialty Cup Rating</span>
+              <span>Outstanding Specialty Grade</span>
+            </div>
+            <div class="radar-sca-track">
+              <div class="radar-sca-fill" id="radar-sca-fill" style="width: 61%;"></div>
+            </div>
+          </div>
+
+          <!-- Specs Grid -->
+          <div class="radar-specs-grid">
+            <div class="radar-spec-box">
+              <div class="radar-spec-label">Elevation</div>
+              <div class="radar-spec-val" id="radar-elevation-val">1,950 – 2,200m</div>
+            </div>
+            <div class="radar-spec-box">
+              <div class="radar-spec-label">Processing</div>
+              <div class="radar-spec-val" id="radar-process-val">Washed & Natural</div>
+            </div>
+            <div class="radar-spec-box">
+              <div class="radar-spec-label">Harvest Season</div>
+              <div class="radar-spec-val" id="radar-harvest-val">Nov – Jan</div>
+            </div>
+          </div>
+
+          <!-- Flavor Notes -->
+          <div class="radar-flavor-block">
+            <div class="radar-flavor-title">Sensory Tasting Notes</div>
+            <div class="radar-flavor-tags" id="radar-flavor-tags">
+              <span class="radar-note-chip">Jasmine Blossom</span>
+              <span class="radar-note-chip">Bergamot</span>
+              <span class="radar-note-chip">Sweet Peach</span>
+              <span class="radar-note-chip">Earl Grey Tea</span>
+              <span class="radar-note-chip">Meyer Lemon</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -218,6 +631,9 @@
         <button type="button" class="region-nav-pill" data-region-id="harrar">☀️ Harrar</button>
         <button type="button" class="region-nav-pill" data-region-id="addis">🏢 Addis Ababa Hub</button>
       </div>
+
+      <!-- Real-Time Stations Weather & Microclimate Ticker Bar -->
+      <div class="station-weather-bar-wrapper" id="station-weather-bar" aria-label="Real-time weather at coffee stations"></div>
 
       <!-- 2-Column Map & Inspector View -->
       <div class="coffee-map-layout">
@@ -316,6 +732,7 @@
             <button type="button" class="map-ctrl-btn" id="map-zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
             <button type="button" class="map-ctrl-btn" id="map-zoom-reset" title="Reset map view" aria-label="Reset map view">↺</button>
             <button type="button" class="map-ctrl-btn" id="map-type-toggle" title="Toggle Satellite / Terrain view" aria-label="Toggle Satellite / Terrain view">🛰️</button>
+            <button type="button" class="map-ctrl-btn active" id="map-weather-toggle" title="Toggle real-time weather badges on map" aria-label="Toggle real-time weather badges on map">🌦️</button>
             <button type="button" class="map-ctrl-btn active" id="map-flow-toggle" title="Toggle supply chain flow lines" aria-label="Toggle supply chain flow lines">🚚</button>
             <button type="button" class="map-ctrl-btn map-project-location-btn" id="map-goto-projects" data-project-id="all" title="Scroll to Community Projects" aria-label="Scroll to Community Projects">🏛️</button>
           </div>
@@ -940,43 +1357,57 @@
     </div>
 
     <!-- Certifications & Sustainability (from mullege.com) -->
-    <section class="content-card">
-      <h2 data-i18n="cert_title">🏅 International Certifications & Sustainability</h2>
+    <section class="content-card" id="certifications">
+      <h2 data-i18n="cert_title">🏅 International Certifications &amp; Sustainability</h2>
       <div class="cert-grid">
         <div class="cert-card">
-          <div class="cert-badge-icon">🌿</div>
+          <div class="cert-badge-icon cert-glow-usda">
+            <img src="images/certs/usda_organic.svg" alt="USDA Organic Logo" loading="lazy">
+          </div>
           <div class="cert-info">
             <h4>USDA Organic</h4>
             <p data-i18n="cert_usda">Certified shade-grown beans cultivated without synthetic pesticides or chemicals.</p>
           </div>
         </div>
         <div class="cert-card">
-          <div class="cert-badge-icon">🤝</div>
+          <div class="cert-badge-icon cert-glow-4c">
+            <img src="images/certs/4c_coffee.svg" alt="4C Common Code Logo" loading="lazy">
+          </div>
           <div class="cert-info">
             <h4>4C Verified</h4>
             <p data-i18n="cert_4c">Common Code for the Coffee Community compliance, ensuring fair wages and safe working conditions.</p>
           </div>
         </div>
         <div class="cert-card">
-          <div class="cert-badge-icon">☕</div>
+          <div class="cert-badge-icon cert-glow-cafe">
+            <img src="images/certs/cafe_practices.svg" alt="Starbucks CAFE Practices Logo" loading="lazy">
+          </div>
           <div class="cert-info">
             <h4>Starbucks C.A.F.E.</h4>
             <p data-i18n="cert_cafe">Certified under Coffee and Farmer Equity practices for economic transparency and environmental leadership.</p>
           </div>
         </div>
         <div class="cert-card">
-          <div class="cert-badge-icon">🏫</div>
+          <div class="cert-badge-icon cert-glow-ra">
+            <img src="images/certs/rainforest_alliance.svg" alt="Rainforest Alliance Logo" loading="lazy">
+          </div>
           <div class="cert-info">
-            <h4>Community CSR</h4>
-            <p data-i18n="cert_csr">Constructing rural schools, funding clean drinking water pipelines, and offering agronomic farmer training.</p>
+            <h4>Rainforest Alliance</h4>
+            <p>Certified sustainable agriculture protecting native shade forest biospheres and ensuring living wages.</p>
           </div>
         </div>
+      </div>
+      <div style="text-align:center;margin-top:22px;">
+        <a href="company-history.html#sec-certs" class="btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:10px 24px;border-radius:999px;font-weight:700;text-decoration:none;">
+          <span>🏅</span>
+          <span>Explore All 8 Audited International Certifications &amp; Dossiers →</span>
+        </a>
       </div>
     </section>
 
     <!-- Operations & Quick Links -->
     <section class="content-card">
-      <h2>🔗 Operations & Internal Tools</h2>
+      <h2>🔗 Operations &amp; Discover Mullege</h2>
       <div class="home-grid">
         <a href="our-coffee.html" class="quick-link-card">
           <div class="ql-icon">☕</div>
@@ -984,47 +1415,61 @@
             <h3>Browse Coffees</h3>
             <p>Explore our premium Ethiopian coffee selection</p>
           </div>
+          <span class="ql-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="leave.html" class="quick-link-card">
-          <div class="ql-icon">📅</div>
+        <a href="company-history.html" class="quick-link-card">
+          <div class="ql-icon">🏛️</div>
           <div class="ql-text">
-            <h3>Leave Calculator</h3>
-            <p>Compute annual leave across Ethiopian fiscal years</p>
+            <h3>History &amp; Certifications</h3>
+            <p>70+ years heritage, organic estate &amp; 8 audited standards</p>
           </div>
+          <span class="ql-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="translate.html" class="quick-link-card">
-          <div class="ql-icon">🔤</div>
+        <a href="#coffee-origins-map-section" class="quick-link-card">
+          <div class="ql-icon">🗺️</div>
           <div class="ql-text">
-            <h3>Name Transliterator</h3>
-            <p>Amharic ↔ English name conversion tool</p>
+            <h3>Coffee Origins Map</h3>
+            <p>Interactive regional estates and eco-washing stations</p>
           </div>
+          <span class="ql-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#supply-chain-pipeline-section" class="quick-link-card">
+          <div class="ql-icon">🌱</div>
+          <div class="ql-text">
+            <h3>Supply Chain Journey</h3>
+            <p>From organic Bita Farm to 3 Addis export plants</p>
+          </div>
+          <span class="ql-arrow" aria-hidden="true">→</span>
         </a>
         <a href="hr-portal.html" class="quick-link-card">
           <div class="ql-icon">👥</div>
           <div class="ql-text">
-            <h3>HR Employee Portal</h3>
-            <p>Manage and export employee records</p>
+            <h3>HR &amp; Staff Portal</h3>
+            <p>Staff sign-in, employee directory &amp; operations</p>
           </div>
+          <span class="ql-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="attendance.html" class="quick-link-card">
-          <div class="ql-icon">📋</div>
+        <a href="#coffee-terroir-radar-section" class="quick-link-card">
+          <div class="ql-icon">☕</div>
           <div class="ql-text">
-            <h3>Attendance Tracker</h3>
-            <p>Monitor employee attendance and punch records</p>
+            <h3>Terroir Flavor Radar</h3>
+            <p>Sensory cupping scores and Ethiopian flavor profiles</p>
           </div>
+          <span class="ql-arrow" aria-hidden="true">→</span>
         </a>
         <a href="contact.html" class="quick-link-card">
           <div class="ql-icon">✉️</div>
           <div class="ql-text">
             <h3>Contact Us</h3>
-            <p>Send us a message or find our location</p>
+            <p>Headquarters in Addis Ababa &amp; export inquiries</p>
           </div>
+          <span class="ql-arrow" aria-hidden="true">→</span>
         </a>
       </div>
     </section>
   </main>
   <footer>
-    © 2025 Mullege Coffee Exporter Plc. All Rights Reserved.
+    © 2026 Mullege Coffee Exporter Plc. All Rights Reserved.
   </footer>
   <button id="scroll-to-top" class="scroll-to-top" type="button" aria-label="Scroll to top" title="Scroll to top">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

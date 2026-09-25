@@ -94,7 +94,7 @@
             contact_val_hours: 'Mon – Fri: 8:30 AM – 5:30 PM (EAT)',
 
             // Footer
-            footer_copyright: '© 2025 Mullege Coffee Exporter Plc. All Rights Reserved.',
+            footer_copyright: '© 2026 Mullege Coffee Exporter Plc. All Rights Reserved.',
 
             // Breadcrumbs
             bc_home: 'Home',
@@ -115,6 +115,7 @@
             bc_tab_performance: 'Performance',
             bc_tab_leave_requests: 'Leave Requests',
             bc_tab_payroll: 'Payroll',
+            bc_tab_company: 'Company History & Certifications',
             bc_badge_overview: 'Portal Overview',
             bc_badge_coffee: 'Coffee Selection',
             bc_badge_leave: 'HR Tool',
@@ -179,6 +180,11 @@
             map_metric_mills: "10 Eco Wet Mills",
             map_metric_plants: "3 Export Plants",
             map_metric_elev: "1,600 – 2,350m",
+            weather_bar_title: "🌦️ Coffee Origins Live Microclimate Barometer",
+            weather_bar_sub: "Real-time temperature, humidity & drying conditions at Bita Farm and regional mills",
+            weather_flagship_bita: "Flagship Organic Estate",
+            weather_drying_optimal: "Optimal Sun-Drying on Raised Beds",
+            weather_sync_btn: "Sync",
 
             // Featured Farmer Carousel & Social Impact
             farmer_section_title: "🌱 Voices from the Origin: Featured Farmer Stories",
@@ -292,7 +298,7 @@
             contact_val_hours: 'ከሰኞ – አርብ፡ ከጠዋቱ 2:30 – ከሰዓት 11:30',
 
             // Footer
-            footer_copyright: '© 2025 ሙለገ የቡና ላኪ ኃ/የተ/የግ/ማህበር። መብቱ በሕግ የተጠበቀ ነው።',
+            footer_copyright: '© 2026 ሙለገ የቡና ላኪ ኃ/የተ/የግ/ማህበር። መብቱ በሕግ የተጠበቀ ነው።',
 
             // Breadcrumbs
             bc_home: 'መነሻ',
@@ -313,6 +319,7 @@
             bc_tab_performance: 'አፈፃፀም',
             bc_tab_leave_requests: 'የፈቃድ ጥያቄዎች',
             bc_tab_payroll: 'የደመወዝ ክፍያ',
+            bc_tab_company: 'የኩባንያ ታሪክ እና የምስክር ወረቀቶች',
             bc_badge_overview: 'የፖርታል አጠቃላይ እይታ',
             bc_badge_coffee: 'የቡና ምርጫ',
             bc_badge_leave: 'የሰው ኃይል መሣሪያ',
@@ -377,6 +384,11 @@
             map_metric_mills: "10 እሸት መፈልፈያዎች",
             map_metric_plants: "3 የኤክስፖርት ፋብሪካዎች",
             map_metric_elev: "1,600 – 2,350ሜ ከፍታ",
+            weather_bar_title: "🌦️ የቡና መገኛዎች የቀጥታ የአየር ሁኔታ እና ማይክሮክላይሜት ባሮሜትር",
+            weather_bar_sub: "በቢታ እርሻ እና በዋና ዋና የቡና ማጠቢያ ጣቢያዎች ወቅታዊ የሙቀት፣ እርጥበት እና የማድረቅ ሁኔታዎች",
+            weather_flagship_bita: "ዋና የኦርጋኒክ እርሻ",
+            weather_drying_optimal: "ለተነጠፉ የማድረቂያ አልጋዎች ምቹ ሁኔታ",
+            weather_sync_btn: "አድስ",
 
             // Featured Farmer Carousel & Social Impact
             farmer_section_title: "🌱 የቡና አብቃዮች ድምፅ፦ የተመረጡ የአርሶ አደር ታሪኮች",
