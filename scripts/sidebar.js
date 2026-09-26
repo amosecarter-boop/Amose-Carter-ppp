@@ -161,7 +161,7 @@
             sidebar.innerHTML = `
                 <div class="sidebar-header">
                     <div class="sidebar-brand">
-                        <img src="images/mullege-logo.png" alt="Mullege Logo" class="sidebar-logo" width="34" height="34" referrerPolicy="no-referrer">
+                        <img src="images/mullege-company-logo.svg" alt="Mullege Coffee Logo" class="sidebar-logo" width="38" height="38" referrerPolicy="no-referrer">
                         <div class="sidebar-brand-text">
                             <span class="sidebar-title">Mullege Staff Tools</span>
                             <span class="sidebar-sub">Operations Command Center</span>
@@ -510,6 +510,7 @@
                         // In-page tab switching if applicable
                         if (hrTab && currentPage === 'hr-portal.html' && typeof window.switchHRTab === 'function') {
                             e.preventDefault();
+                            if (window.MullegePageTransition) window.MullegePageTransition.flash('Switching Portal Section…', 340);
                             window.switchHRTab(hrTab);
                             if (!sidebar.classList.contains('pinned')) closeSidebar();
                             renderRecentSection();
@@ -518,6 +519,7 @@
 
                         if (attTab && currentPage === 'attendance.html' && typeof window.switchAttTab === 'function') {
                             e.preventDefault();
+                            if (window.MullegePageTransition) window.MullegePageTransition.flash('Switching Attendance View…', 340);
                             window.switchAttTab(attTab);
                             if (!sidebar.classList.contains('pinned')) closeSidebar();
                             renderRecentSection();
@@ -585,6 +587,7 @@
                     const tabId = link.getAttribute('data-hr-tab');
                     if (currentPage === 'hr-portal.html' && typeof window.switchHRTab === 'function') {
                         e.preventDefault();
+                        if (window.MullegePageTransition) window.MullegePageTransition.flash('Switching Portal Section…', 340);
                         window.switchHRTab(tabId);
                         sidebar.querySelectorAll('.sidebar-nav-link').forEach(l => l.classList.remove('active'));
                         link.classList.add('active');
@@ -601,6 +604,7 @@
                     const tabId = link.getAttribute('data-att-tab');
                     if (currentPage === 'attendance.html' && typeof window.switchAttTab === 'function') {
                         e.preventDefault();
+                        if (window.MullegePageTransition) window.MullegePageTransition.flash('Switching Attendance View…', 340);
                         window.switchAttTab(tabId);
                         sidebar.querySelectorAll('.sidebar-subnav-link').forEach(l => l.classList.remove('active'));
                         link.classList.add('active');

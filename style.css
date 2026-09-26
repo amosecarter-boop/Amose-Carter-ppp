@@ -1889,58 +1889,62 @@ body.night-mode .metric-num {
     margin: 0;
 }
 
-/* Certifications Showcase */
+/* Certifications Showcase (Compact Small Logo + Touch-to-Reveal) */
 .cert-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
     margin-top: 16px;
+    align-items: start;
 }
 
 .cert-card {
     display: flex;
-    align-items: flex-start;
-    gap: 14px;
+    flex-direction: column;
     background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 16px;
-    transition: box-shadow 0.2s ease;
+    padding: 12px 15px;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
 }
 
-.cert-card:hover {
+.cert-card:hover,
+.cert-card.is-open {
     box-shadow: var(--shadow);
+    border-color: var(--primary-accent, #2563eb);
 }
 
 .cert-badge-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.4rem;
+    font-size: 1.1rem;
     flex-shrink: 0;
-    padding: 4px;
+    padding: 3px;
     overflow: hidden;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    cursor: pointer;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .cert-badge-icon img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    transition: transform 0.3s ease;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
+    transition: transform 0.22s ease;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.12));
 }
 
-.cert-card:hover .cert-badge-icon {
-    transform: translateY(-2px) scale(1.08);
-}
-.cert-card:hover .cert-badge-icon img {
-    transform: rotate(-4deg) scale(1.08);
+.cert-badge-icon:hover,
+.cert-card.is-open .cert-badge-icon {
+    transform: scale(1.12);
+    border-color: #38bdf8;
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.22);
 }
 
 .cert-card:nth-child(2) .cert-badge-icon { background: #f0fdf4; }
@@ -1948,8 +1952,8 @@ body.night-mode .metric-num {
 .cert-card:nth-child(4) .cert-badge-icon { background: #eff6ff; }
 
 .cert-info h4 {
-    margin: 0 0 4px;
-    font-size: 0.92rem;
+    margin: 0;
+    font-size: 0.94rem;
     font-weight: 700;
     color: var(--text);
 }
@@ -1958,7 +1962,7 @@ body.night-mode .metric-num {
     margin: 0;
     font-size: 0.8rem;
     color: var(--text-muted);
-    line-height: 1.4;
+    line-height: 1.45;
 }
 
 /* Coffee Specifications & Cupping Table */
@@ -7602,23 +7606,24 @@ body.night-mode .timeline-year-pill {
 /* Certifications Enhanced Grid */
 .certs-grid-enhanced {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 18px;
-    margin-bottom: 30px;
+    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+    align-items: start;
 }
 .cert-card-enhanced {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--radius-sm, 6px);
-    padding: 20px;
+    border-radius: 10px;
+    padding: 12px 15px;
     display: flex;
     flex-direction: column;
     position: relative;
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 .cert-card-enhanced:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
     border-color: var(--primary-accent, #2563eb);
 }
 .cert-card-top {
@@ -7815,41 +7820,41 @@ body.night-mode .cert-verify-btn:hover {
     margin-left: 2px;
 }
 
-/* Enhanced Certification Cards with Official Logos & Touch-to-Reveal */
+/* Enhanced Certification Cards with Small Official Logos & Touch-to-Reveal */
 .cert-logo-container {
     position: relative;
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
     background: var(--surface);
     border: 1.5px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 3.5px;
+    padding: 3px;
     flex-shrink: 0;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
 }
-.company-cert-card:hover .cert-logo-container,
+.cert-logo-container:hover,
 .company-cert-card.is-open .cert-logo-container,
-.cert-card-enhanced:hover .cert-logo-container,
-.cert-card-enhanced.is-open .cert-logo-container {
-    transform: translateY(-2px) scale(1.15) rotate(-3deg);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+.cert-card-enhanced.is-open .cert-logo-container,
+.cert-card.is-open .cert-badge-icon {
+    transform: scale(1.12);
+    border-color: #38bdf8;
+    box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
 }
 .cert-card-logo-img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    filter: drop-shadow(0 1.5px 3px rgba(0, 0, 0, 0.12));
-    transition: transform 0.3s ease;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.12));
+    transition: transform 0.22s ease;
 }
-.company-cert-card:hover .cert-card-logo-img,
+.cert-logo-container:hover .cert-card-logo-img,
 .company-cert-card.is-open .cert-card-logo-img,
-.cert-card-enhanced:hover .cert-card-logo-img,
 .cert-card-enhanced.is-open .cert-card-logo-img {
-    transform: scale(1.08);
+    transform: scale(1.06);
 }
 
 /* Header showing ONLY small logo & certificate name by default */
@@ -7857,121 +7862,260 @@ body.night-mode .cert-verify-btn:hover {
 .cert-card-header-interactive {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 11px;
     cursor: pointer;
     user-select: none;
     width: 100%;
     padding: 2px 0;
+    min-height: 40px;
 }
 .cert-title-wrap {
     flex: 1;
     min-width: 0;
+    display: flex;
+    align-items: center;
 }
 .company-cert-title,
 .cert-name {
-    font-size: 1.02rem;
+    font-size: 0.96rem;
     font-weight: 700;
     color: var(--text);
     margin: 0;
     line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     transition: color 0.2s ease;
 }
-.company-cert-card:hover .company-cert-title,
+.company-cert-header-interactive:hover .company-cert-title,
 .company-cert-card.is-open .company-cert-title,
-.cert-card-enhanced:hover .cert-name,
+.cert-card-header-interactive:hover .cert-name,
 .cert-card-enhanced.is-open .cert-name {
     color: var(--primary-accent, #2563eb);
 }
 .cert-touch-hint {
-    font-size: 0.68rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    margin-top: 2px;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    letter-spacing: 0.02em;
-    transition: color 0.2s ease;
-}
-.company-cert-card:hover .cert-touch-hint,
-.company-cert-card.is-open .cert-touch-hint,
-.cert-card-enhanced:hover .cert-touch-hint,
-.cert-card-enhanced.is-open .cert-touch-hint {
-    color: var(--primary-accent, #2563eb);
+    display: none;
 }
 
 .cert-expand-indicator {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     background: var(--surface-2);
     border: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     color: var(--text-muted);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, color 0.2s ease;
     flex-shrink: 0;
 }
-.company-cert-card:hover .cert-expand-indicator,
 .company-cert-card.is-open .cert-expand-indicator,
-.cert-card-enhanced:hover .cert-expand-indicator,
-.cert-card-enhanced.is-open .cert-expand-indicator {
+.cert-card-enhanced.is-open .cert-expand-indicator,
+.cert-card.is-open .cert-expand-indicator {
     transform: rotate(180deg);
     background: var(--primary);
     color: #ffffff;
     border-color: var(--primary);
-    box-shadow: 0 2px 8px rgba(22, 56, 97, 0.25);
 }
 
-/* Rest of the information hidden by default, smoothly reveals on touch/hover */
+/* Rest of the information hidden by default, smoothly reveals when logo/card is touched or clicked (.is-open) */
 .company-cert-details,
 .cert-card-details {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, margin-top 0.3s ease;
+    transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, margin-top 0.25s ease;
     opacity: 0;
     overflow: hidden;
     margin-top: 0;
     width: 100%;
+    pointer-events: none;
 }
 .company-cert-details-inner,
 .cert-card-details-inner {
     min-height: 0;
     overflow: hidden;
-    padding-top: 12px;
-    border-top: 1px dashed var(--border);
+    padding-top: 0;
+    border-top: 1px dashed transparent;
+    transition: padding-top 0.25s ease, border-color 0.25s ease;
 }
-.company-cert-card:hover .company-cert-details,
 .company-cert-card.is-open .company-cert-details,
-.cert-card-enhanced:hover .cert-card-details,
-.cert-card-enhanced.is-open .cert-card-details {
+.cert-card-enhanced.is-open .cert-card-details,
+.cert-card.is-open .cert-card-details {
     grid-template-rows: 1fr;
     opacity: 1;
     margin-top: 12px;
+    pointer-events: auto;
+}
+.company-cert-card.is-open .company-cert-details-inner,
+.cert-card-enhanced.is-open .cert-card-details-inner,
+.cert-card.is-open .cert-card-details-inner {
+    padding-top: 12px;
+    border-top-color: var(--border);
+}
+
+.company-certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+    gap: 14px;
+    align-items: start;
 }
 
 .company-cert-card,
 .cert-card-enhanced {
-    padding: 16px 18px;
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 15px;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
 }
 .company-cert-card.is-open,
 .cert-card-enhanced.is-open {
     border-color: var(--primary-accent, #2563eb);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
 }
 
-/* Distinct glowing halos by cert category */
-.cert-glow-usda { box-shadow: 0 0 12px rgba(0, 105, 62, 0.2); border-color: rgba(0, 105, 62, 0.35); }
-.cert-glow-eu { box-shadow: 0 0 12px rgba(78, 163, 50, 0.2); border-color: rgba(78, 163, 50, 0.35); }
-.cert-glow-ra { box-shadow: 0 0 12px rgba(0, 96, 57, 0.2); border-color: rgba(0, 96, 57, 0.35); }
-.cert-glow-fairtrade { box-shadow: 0 0 12px rgba(0, 163, 224, 0.2); border-color: rgba(0, 163, 224, 0.35); }
-.cert-glow-4c { box-shadow: 0 0 12px rgba(0, 168, 150, 0.2); border-color: rgba(0, 168, 150, 0.35); }
-.cert-glow-cafe { box-shadow: 0 0 12px rgba(0, 98, 65, 0.2); border-color: rgba(0, 98, 65, 0.35); }
-.cert-glow-iso { box-shadow: 0 0 12px rgba(30, 58, 138, 0.2); border-color: rgba(30, 58, 138, 0.35); }
-.cert-glow-ecta { box-shadow: 0 0 12px rgba(217, 119, 6, 0.2); border-color: rgba(217, 119, 6, 0.35); }
+/* Distinct subtle border accents by cert category */
+.cert-glow-usda { box-shadow: 0 0 10px rgba(0, 105, 62, 0.16); border-color: rgba(0, 105, 62, 0.32); }
+.cert-glow-eu { box-shadow: 0 0 10px rgba(78, 163, 50, 0.16); border-color: rgba(78, 163, 50, 0.32); }
+.cert-glow-ra { box-shadow: 0 0 10px rgba(0, 96, 57, 0.16); border-color: rgba(0, 96, 57, 0.32); }
+.cert-glow-fairtrade { box-shadow: 0 0 10px rgba(0, 163, 224, 0.16); border-color: rgba(0, 163, 224, 0.32); }
+.cert-glow-4c { box-shadow: 0 0 10px rgba(0, 168, 150, 0.16); border-color: rgba(0, 168, 150, 0.32); }
+.cert-glow-cafe { box-shadow: 0 0 10px rgba(0, 98, 65, 0.16); border-color: rgba(0, 98, 65, 0.32); }
+.cert-glow-iso { box-shadow: 0 0 10px rgba(30, 58, 138, 0.16); border-color: rgba(30, 58, 138, 0.32); }
+.cert-glow-ecta { box-shadow: 0 0 10px rgba(217, 119, 6, 0.16); border-color: rgba(217, 119, 6, 0.32); }
+
+/* Sky-blue monospace license / export ID pill with copy feedback */
+.cert-export-id-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #0284c7;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 3px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    font-variant-numeric: tabular-nums;
+}
+.cert-export-id-chip:hover {
+    background: rgba(56, 189, 248, 0.2);
+    border-color: #0284c7;
+    transform: translateY(-1px);
+}
+body.night-mode .cert-export-id-chip {
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.14);
+    border-color: rgba(56, 189, 248, 0.35);
+}
+
+/* Official SPO & Exporter Verification Registry Card (Dark Institutional Slate) */
+.spo-registry-card {
+    background: linear-gradient(145deg, #0b172a 0%, #0f233f 60%, #132c4e 100%);
+    color: #f8fafc;
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 16px 40px rgba(11, 23, 42, 0.28);
+    position: relative;
+    overflow: hidden;
+    margin-top: 22px;
+}
+.spo-registry-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    margin-bottom: 18px;
+}
+.spo-registry-seal-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.spo-registry-seal-logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: #ffffff;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+}
+.spo-registry-seal-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.spo-registry-kv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+.spo-kv-box {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+.spo-kv-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+    margin-bottom: 5px;
+    display: block;
+}
+.spo-kv-val {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #f8fafc;
+    line-height: 1.35;
+}
+.spo-id-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-variant-numeric: tabular-nums;
+}
+.spo-id-mono:hover {
+    background: rgba(56, 189, 248, 0.25);
+    border-color: #7dd3fc;
+}
+.spo-registry-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    font-size: 0.78rem;
+    color: #cbd5e1;
+}
 
 /* Rotating Hologram Ring & Stamp in Verification Modal */
 .cert-modal-seal-wrap {
@@ -8486,3 +8630,577 @@ body.night-mode .company-timeline-node {
         opacity: 1 !important;
     }
 }
+
+/* =========================================================================
+   ENHANCED HERITAGE HERO SHOWCASE & 6-METRIC ARCHITECTURAL GRID
+   ========================================================================= */
+.company-hero-card {
+    background:
+        radial-gradient(circle at 88% 18%, rgba(194, 135, 47, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(51, 159, 217, 0.2) 0%, transparent 50%),
+        linear-gradient(135deg, #071527 0%, #0d2340 48%, #153966 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: 3px solid #d99f43;
+    border-radius: 18px;
+    padding: 32px 30px 28px;
+    color: #ffffff;
+    margin-bottom: 26px;
+    box-shadow: 0 20px 48px rgba(7, 21, 39, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    position: relative;
+    overflow: hidden;
+}
+
+.company-hero-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+    position: relative;
+    z-index: 2;
+}
+
+.company-hero-card .company-hero-badge {
+    margin-bottom: 0;
+    background: rgba(217, 159, 67, 0.18);
+    border: 1px solid rgba(252, 211, 77, 0.45);
+    color: #fde68a;
+    padding: 5px 14px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+.company-hero-reg-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.76rem;
+    color: #cbd5e1;
+    font-weight: 600;
+}
+
+.company-hero-reg-meta .reg-chip {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #7dd3fc;
+    background: rgba(51, 159, 217, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+.company-hero-split {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 28px;
+    align-items: stretch;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 24px;
+}
+
+@media (max-width: 960px) {
+    .company-hero-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+.company-hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.company-hero-card h2,
+.company-hero-title {
+    font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin: 0 0 14px;
+    text-wrap: balance;
+}
+
+.company-hero-card h2 .hero-gold-accent,
+.company-hero-title .hero-gold-accent {
+    background: linear-gradient(92deg, #fde68a 0%, #f59e0b 55%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.company-hero-card > p,
+.company-hero-copy > p,
+.company-hero-sub {
+    font-size: 0.96rem;
+    line-height: 1.72;
+    color: #dbeafe;
+    margin: 0 0 18px;
+    max-width: 78ch;
+}
+
+.company-hero-card p strong,
+.company-hero-sub strong {
+    color: #fde68a;
+    font-weight: 700;
+}
+
+/* 3-Era Heritage Lineage Strip inside Hero */
+.company-lineage-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    background: rgba(7, 17, 32, 0.48);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 12px 14px;
+}
+
+@media (max-width: 720px) {
+    .company-lineage-strip {
+        grid-template-columns: 1fr;
+    }
+}
+
+.lineage-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding-right: 8px;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lineage-step:last-child {
+    border-right: none;
+    padding-right: 0;
+}
+
+@media (max-width: 720px) {
+    .lineage-step {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 8px;
+    }
+    .lineage-step:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+}
+
+.lineage-year-badge {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #091728;
+    background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%);
+    padding: 3px 8px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.lineage-step-text {
+    font-size: 0.78rem;
+    line-height: 1.38;
+    color: #e2e8f0;
+}
+
+.lineage-step-text strong {
+    display: block;
+    color: #ffffff;
+    font-size: 0.82rem;
+    margin-bottom: 1px;
+}
+
+/* Right Emblem Crest Card inside Hero */
+.company-hero-emblem-panel {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.hero-emblem-logo-frame {
+    width: 148px;
+    height: 114px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 8px 12px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32), 0 0 0 3px rgba(51, 159, 217, 0.38);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.hero-emblem-logo-frame:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4), 0 0 0 4px rgba(252, 211, 77, 0.65);
+}
+
+.hero-emblem-logo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.hero-emblem-caption {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.03em;
+    margin-bottom: 3px;
+}
+
+.hero-emblem-sub {
+    font-size: 0.71rem;
+    color: #93c5fd;
+    margin-bottom: 12px;
+    line-height: 1.35;
+}
+
+.hero-emblem-actions {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+}
+
+.hero-emblem-btn {
+    flex: 1;
+    padding: 7px 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(15, 23, 42, 0.55);
+    color: #f8fafc;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.hero-emblem-btn:hover {
+    background: #339fd9;
+    border-color: #7dd3fc;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* 6-Card Architectural Metrics Grid (.company-metrics-pills) */
+.company-metrics-pills {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 1120px) {
+    .company-metrics-pills {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .company-metrics-pills {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.company-metric-pill {
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.11) 0%, rgba(15, 23, 42, 0.52) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-top: 2.5px solid rgba(252, 211, 77, 0.65);
+    border-radius: 12px;
+    padding: 14px 14px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.company-metric-pill:nth-child(even) {
+    border-top-color: rgba(56, 189, 248, 0.75);
+}
+
+.company-metric-pill:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.17) 0%, rgba(15, 36, 61, 0.72) 100%);
+    border-color: rgba(252, 211, 77, 0.65);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+}
+
+.company-metric-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 2px;
+}
+
+.company-metric-pill .num {
+    font-size: 1.38rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.company-metric-pill .metric-icon {
+    font-size: 1.05rem;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.company-metric-pill .label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #fde68a;
+    line-height: 1.25;
+}
+
+.company-metric-pill .sub {
+    font-size: 0.69rem;
+    font-weight: 500;
+    color: #cbd5e1;
+    line-height: 1.2;
+}
+
+/* Section Headers & Supporting Card Classes in company-history.html */
+.company-section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.company-section-header h3 {
+    margin: 0 0 4px;
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+body.night-mode .company-section-header h3 {
+    color: var(--primary-light);
+}
+
+.company-section-header p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+}
+
+.timeline-span-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+body.night-mode .timeline-span-badge {
+    color: var(--primary-light);
+}
+
+.company-timeline-year-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #b45309;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+}
+
+body.night-mode .company-timeline-year-tag {
+    color: #fcd34d;
+}
+
+.company-timeline-content h4 {
+    margin: 0 0 6px;
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.company-timeline-content p {
+    margin: 0 0 10px;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+}
+
+.timeline-pill {
+    display: inline-block;
+    font-size: 0.73rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 6px;
+}
+
+/* Certification Detail Inner Elements */
+.company-cert-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.71rem;
+    font-weight: 700;
+    color: #15803d;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+body.night-mode .company-cert-tag {
+    color: #86efac;
+    background: rgba(22, 163, 74, 0.18);
+    border-color: rgba(22, 163, 74, 0.35);
+}
+
+.company-cert-standard {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+}
+
+body.night-mode .company-cert-standard {
+    color: var(--primary-light);
+}
+
+.company-cert-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin: 0 0 10px;
+}
+
+.company-cert-auditor {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.company-cert-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+}
+
+.company-cert-valid {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #16a34a;
+}
+
+/* Facilities Grid */
+.company-facilities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 16px;
+}
+
+.facility-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.facility-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-accent, #2563eb);
+    box-shadow: var(--shadow);
+}
+
+.facility-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+.facility-card-header h4 {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.facility-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+body.night-mode .facility-badge {
+    color: var(--primary-light);
+}
+
+.facility-card p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+
