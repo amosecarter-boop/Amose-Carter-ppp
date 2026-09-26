@@ -9363,3 +9363,234 @@ body.night-mode .facility-badge {
     line-height: 1.45;
 }
 
+/* =========================================================================
+   CERTIFICATION LOGO HOVER TOOLTIPS (TRIGGERED ON CERTIFICATION CARD HOVER)
+   ========================================================================= */
+.cert-card,
+.cert-card-enhanced,
+.company-cert-card,
+.tpl-cert-tab,
+.tpl-dossier-left {
+    position: relative;
+}
+
+.cert-card:hover,
+.cert-card:focus-within,
+.cert-card-enhanced:hover,
+.cert-card-enhanced:focus-within,
+.company-cert-card:hover,
+.company-cert-card:focus-within,
+.tpl-cert-tab:hover,
+.tpl-cert-tab:focus-visible,
+.tpl-dossier-left:hover {
+    z-index: 60;
+}
+
+.cert-badge-icon,
+.cert-logo-container,
+.tpl-cert-logo-wrap,
+.tpl-dossier-logo-box {
+    position: relative !important;
+    overflow: visible !important;
+}
+
+.tpl-cert-logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+/* Highlight certification logo when hovering anywhere on the certification card */
+.cert-card:hover .cert-badge-icon,
+.cert-card:focus-within .cert-badge-icon,
+.cert-card-enhanced:hover .cert-logo-container,
+.cert-card-enhanced:focus-within .cert-logo-container,
+.company-cert-card:hover .cert-logo-container,
+.company-cert-card:focus-within .cert-logo-container,
+.tpl-dossier-left:hover .tpl-dossier-logo-box {
+    transform: scale(1.1);
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22), 0 6px 14px rgba(37, 99, 235, 0.2);
+}
+
+/* Floating Tooltip Box Anchored to the Certification Logo */
+.cert-logo-tooltip {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: -4px;
+    width: 268px;
+    max-width: calc(100vw - 44px);
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.98);
+    border: 1px solid #93c5fd;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(37, 99, 235, 0.1);
+    color: #0f172a;
+    text-align: left;
+    white-space: normal;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px) scale(0.96);
+    transform-origin: bottom left;
+    transition:
+        opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0.22s ease;
+    z-index: 120;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Night Mode Tooltip Styling */
+body.night-mode .cert-logo-tooltip {
+    background: rgba(11, 24, 46, 0.98);
+    border-color: rgba(96, 165, 250, 0.5);
+    box-shadow: 0 18px 42px rgba(2, 8, 20, 0.72), 0 0 0 1px rgba(56, 189, 248, 0.22);
+    color: #f8fafc;
+}
+
+/* Downward Caret Arrow pointing directly to the Certification Logo */
+.cert-logo-tooltip::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 15px;
+    width: 11px;
+    height: 11px;
+    background: rgba(255, 255, 255, 0.98);
+    border-right: 1px solid #93c5fd;
+    border-bottom: 1px solid #93c5fd;
+    transform: rotate(45deg);
+}
+
+body.night-mode .cert-logo-tooltip::after {
+    background: rgba(11, 24, 46, 0.98);
+    border-right-color: rgba(96, 165, 250, 0.5);
+    border-bottom-color: rgba(96, 165, 250, 0.5);
+}
+
+.tpl-dossier-logo-box .cert-logo-tooltip::after {
+    left: 26px;
+}
+
+/* Show Tooltip when hovering or focusing on the Certification Card */
+.cert-card:hover .cert-logo-tooltip,
+.cert-card:focus-within .cert-logo-tooltip,
+.cert-card-enhanced:hover .cert-logo-tooltip,
+.cert-card-enhanced:focus-within .cert-logo-tooltip,
+.company-cert-card:hover .cert-logo-tooltip,
+.company-cert-card:focus-within .cert-logo-tooltip,
+.tpl-cert-tab:hover .cert-logo-tooltip,
+.tpl-cert-tab:focus-visible .cert-logo-tooltip,
+.tpl-dossier-left:hover .cert-logo-tooltip,
+.cert-badge-icon:hover .cert-logo-tooltip,
+.cert-logo-container:hover .cert-logo-tooltip,
+.tpl-dossier-logo-box:hover .cert-logo-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+/* Tooltip Internal Typography & Badges */
+.cert-tooltip-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+}
+
+.cert-tooltip-eyebrow {
+    font-size: 0.63rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #1d4ed8;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+body.night-mode .cert-tooltip-eyebrow {
+    color: #60a5fa;
+}
+
+.cert-tooltip-std {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(37, 99, 235, 0.1);
+    color: #1e40af;
+    border: 1px solid rgba(37, 99, 235, 0.25);
+}
+
+body.night-mode .cert-tooltip-std {
+    background: rgba(59, 130, 246, 0.2);
+    color: #93c5fd;
+    border-color: rgba(96, 165, 250, 0.35);
+}
+
+.cert-tooltip-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 4px;
+    line-height: 1.25;
+}
+
+body.night-mode .cert-tooltip-title {
+    color: #ffffff;
+}
+
+.cert-tooltip-body {
+    font-size: 0.74rem;
+    font-weight: 500;
+    line-height: 1.46;
+    color: #334155;
+    margin: 0 0 8px;
+}
+
+body.night-mode .cert-tooltip-body {
+    color: #cbd5e1;
+}
+
+.cert-tooltip-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.35);
+}
+
+.cert-tooltip-chip {
+    font-size: 0.64rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+body.night-mode .cert-tooltip-chip {
+    background: rgba(16, 185, 129, 0.16);
+    color: #6ee7b7;
+    border-color: rgba(52, 211, 153, 0.35);
+}
+
+@media print {
+    .cert-logo-tooltip {
+        display: none !important;
+    }
+}
+
+

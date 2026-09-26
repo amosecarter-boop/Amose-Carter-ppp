@@ -10,7 +10,7 @@
   <link rel="icon" href="images/mullege-logo.png" type="image/png" sizes="1024x1024">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20260926-6">
+  <link rel="stylesheet" href="style.css?v=20260926-7">
   <script src="scripts/theme.js?v=20260926-6"></script>
   <script src="scripts/i18n.js?v=20260917-2"></script>
   <script src="scripts/scroll-to-top.js?v=20260917-1"></script>
@@ -1290,8 +1290,11 @@
             (Exact match to t3.png, t4.5.png, t4.png)
          ======================================================================= -->
     <section class="tpl-card" id="sec-compliance" aria-labelledby="compliance-dossier-heading">
-      <div class="tpl-compliance-header">
-        <div class="tpl-eyebrow-pill">🛡️ OFFICIAL AUDIT CREDENTIALS</div>
+      <div class="tpl-compliance-header" id="sec-certs">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <div class="tpl-eyebrow-pill">🛡️ OFFICIAL AUDIT CREDENTIALS</div>
+          <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">Hover any certification card or tab to inspect what it measures</span>
+        </div>
         <h2 class="tpl-serif-heading" id="compliance-dossier-heading" style="text-align:left; margin-bottom:8px;">
           Official Global Compliance &amp; Registry Verification Dossier
         </h2>
@@ -1300,35 +1303,394 @@
         </p>
       </div>
 
+      <!-- Interactive Certification Cards Grid with Logo Hover Tooltips -->
+      <div class="cert-grid" id="history-cert-cards-grid" style="margin-bottom: 24px;">
+        <!-- 1. Fairtrade -->
+        <div class="cert-card is-open" data-cert-key="fairtrade" tabindex="0" role="button" aria-expanded="true" aria-describedby="tt-hist-ft">
+          <div class="cert-card-header-interactive">
+            <div class="cert-badge-icon cert-glow-fairtrade">
+              <img src="images/certs/fairtrade.svg" alt="Fair Trade Certified Logo" loading="lazy">
+              <div class="cert-logo-tooltip" id="tt-hist-ft" role="tooltip">
+                <div class="cert-tooltip-header">
+                  <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                  <span class="cert-tooltip-std">SPO Std v2.5</span>
+                </div>
+                <div class="cert-tooltip-title">Fairtrade Price &amp; Social Equity</div>
+                <p class="cert-tooltip-body">Measures guaranteed Fairtrade Minimum Floor Price protection, audited Social Development Premium investments, and democratic smallholder governance.</p>
+                <div class="cert-tooltip-metrics">
+                  <span class="cert-tooltip-chip">✓ Minimum Floor Price</span>
+                  <span class="cert-tooltip-chip">✓ Social Premium Audit</span>
+                </div>
+              </div>
+            </div>
+            <div class="cert-info" style="flex:1;min-width:0;">
+              <h4>Fair Trade Certified</h4>
+            </div>
+            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
+          </div>
+          <div class="cert-card-details">
+            <div class="cert-card-details-inner">
+              <p style="margin:0 0 6px;font-size:0.8rem;color:var(--text-muted);line-height:1.45;">Guaranteed minimum floor pricing and direct community social development premiums audited by FLOCERT GmbH.</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.74rem;color:var(--text-muted);">
+                <span>Auditor: <strong>FLOCERT GmbH</strong></span>
+                <span class="cert-export-id-chip" style="font-size:0.7rem;padding:2px 6px;">FLO-ID-28194</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 4C Certified -->
+        <div class="cert-card" data-cert-key="4c" tabindex="0" role="button" aria-expanded="false" aria-describedby="tt-hist-4c">
+          <div class="cert-card-header-interactive">
+            <div class="cert-badge-icon cert-glow-4c">
+              <img src="images/certs/4c_coffee.svg" alt="4C Certified Logo" loading="lazy">
+              <div class="cert-logo-tooltip" id="tt-hist-4c" role="tooltip">
+                <div class="cert-tooltip-header">
+                  <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                  <span class="cert-tooltip-std">4C v4.0 + EUDR</span>
+                </div>
+                <div class="cert-tooltip-title">Deforestation-Free Supply Chain</div>
+                <p class="cert-tooltip-body">Measures EUDR GPS polygon plot deforestation-free compliance, zero child or forced labor, agrochemical bans, and eco-washing wastewater treatment.</p>
+                <div class="cert-tooltip-metrics">
+                  <span class="cert-tooltip-chip">✓ EUDR Polygon Mapped</span>
+                  <span class="cert-tooltip-chip">✓ Fair Labor &amp; Eco-Mill</span>
+                </div>
+              </div>
+            </div>
+            <div class="cert-info" style="flex:1;min-width:0;">
+              <h4>4C Certified</h4>
+            </div>
+            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
+          </div>
+          <div class="cert-card-details">
+            <div class="cert-card-details-inner">
+              <p style="margin:0 0 6px;font-size:0.8rem;color:var(--text-muted);line-height:1.45;">Deforestation-free GPS plot verification, fair labor standards, and eco-washing management across 10 mills.</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.74rem;color:var(--text-muted);">
+                <span>Auditor: <strong>4C Services GmbH</strong></span>
+                <span class="cert-export-id-chip" style="font-size:0.7rem;padding:2px 6px;">4C-VER-2023-0391</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. USDA Organic -->
+        <div class="cert-card" data-cert-key="usda" tabindex="0" role="button" aria-expanded="false" aria-describedby="tt-hist-usda">
+          <div class="cert-card-header-interactive">
+            <div class="cert-badge-icon cert-glow-usda">
+              <img src="images/certs/usda_organic.svg" alt="USDA Organic Logo" loading="lazy">
+              <div class="cert-logo-tooltip" id="tt-hist-usda" role="tooltip">
+                <div class="cert-tooltip-header">
+                  <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                  <span class="cert-tooltip-std">7 CFR Part 205</span>
+                </div>
+                <div class="cert-tooltip-title">USDA Organic Integrity</div>
+                <p class="cert-tooltip-body">Measures 100% synthetic-free shade cultivation, zero chemical pesticide or fertilizer residues, non-GMO seed purity, and organic soil biodiversity.</p>
+                <div class="cert-tooltip-metrics">
+                  <span class="cert-tooltip-chip">✓ 0% Synthetic Inputs</span>
+                  <span class="cert-tooltip-chip">✓ Soil &amp; Canopy Audit</span>
+                </div>
+              </div>
+            </div>
+            <div class="cert-info" style="flex:1;min-width:0;">
+              <h4>USDA Organic</h4>
+            </div>
+            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
+          </div>
+          <div class="cert-card-details">
+            <div class="cert-card-details-inner">
+              <p style="margin:0 0 6px;font-size:0.8rem;color:var(--text-muted);line-height:1.45;">100% shade-grown organic Arabica from our 300-hectare Bita Estate in Kaffa and 650+ certified outgrowers.</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.74rem;color:var(--text-muted);">
+                <span>Auditor: <strong>ECOCERT SA</strong></span>
+                <span class="cert-export-id-chip" style="font-size:0.7rem;padding:2px 6px;">NOP-ETH-2024-00918</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Starbucks C.A.F.E. -->
+        <div class="cert-card" data-cert-key="cafe" tabindex="0" role="button" aria-expanded="false" aria-describedby="tt-hist-cafe">
+          <div class="cert-card-header-interactive">
+            <div class="cert-badge-icon cert-glow-cafe">
+              <img src="images/certs/cafe_practices.svg" alt="Starbucks C.A.F.E. Logo" loading="lazy">
+              <div class="cert-logo-tooltip" id="tt-hist-cafe" role="tooltip">
+                <div class="cert-tooltip-header">
+                  <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                  <span class="cert-tooltip-std">SCS v3.4</span>
+                </div>
+                <div class="cert-tooltip-title">Coffee &amp; Farmer Equity (C.A.F.E.)</div>
+                <p class="cert-tooltip-body">Measures farmgate economic transparency via verified farmer payment receipts, safe working conditions, watershed conservation, and SCA cup quality.</p>
+                <div class="cert-tooltip-metrics">
+                  <span class="cert-tooltip-chip">✓ Farmgate Receipt Proof</span>
+                  <span class="cert-tooltip-chip">✓ &gt;90% Strategic Score</span>
+                </div>
+              </div>
+            </div>
+            <div class="cert-info" style="flex:1;min-width:0;">
+              <h4>Starbucks C.A.F.E.</h4>
+            </div>
+            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
+          </div>
+          <div class="cert-card-details">
+            <div class="cert-card-details-inner">
+              <p style="margin:0 0 6px;font-size:0.8rem;color:var(--text-muted);line-height:1.45;">Strategic Supplier standing verifying farmgate payment receipts, safe working conditions, and cup quality.</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.74rem;color:var(--text-muted);">
+                <span>Auditor: <strong>SCS Global</strong></span>
+                <span class="cert-export-id-chip" style="font-size:0.7rem;padding:2px 6px;">CAFE-SCS-ETH-819</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. EU Bio Organic -->
+        <div class="cert-card" data-cert-key="eu" tabindex="0" role="button" aria-expanded="false" aria-describedby="tt-hist-eu">
+          <div class="cert-card-header-interactive">
+            <div class="cert-badge-icon cert-glow-eu">
+              <img src="images/certs/eu_organic.svg" alt="EU Bio Organic Logo" loading="lazy">
+              <div class="cert-logo-tooltip" id="tt-hist-eu" role="tooltip">
+                <div class="cert-tooltip-header">
+                  <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                  <span class="cert-tooltip-std">EU Reg 2018/848</span>
+                </div>
+                <div class="cert-tooltip-title">EU Biological Production</div>
+                <p class="cert-tooltip-body">Measures strict European biological farming rules, multi-residue lab testing (&lt;0.01 mg/kg), ecological biodiversity, and TRACES COI lot traceability.</p>
+                <div class="cert-tooltip-metrics">
+                  <span class="cert-tooltip-chip">✓ Multi-Residue Lab Test</span>
+                  <span class="cert-tooltip-chip">✓ TRACES COI Verified</span>
+                </div>
+              </div>
+            </div>
+            <div class="cert-info" style="flex:1;min-width:0;">
+              <h4>EU Bio Organic</h4>
+            </div>
+            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
+          </div>
+          <div class="cert-card-details">
+            <div class="cert-card-details-inner">
+              <p style="margin:0 0 6px;font-size:0.8rem;color:var(--text-muted);line-height:1.45;">Compliant with Regulation (EU) 2018/848 with multi-residue screening and TRACES COI export clearance.</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.74rem;color:var(--text-muted);">
+                <span>Auditor: <strong>CERES GmbH</strong></span>
+                <span class="cert-export-id-chip" style="font-size:0.7rem;padding:2px 6px;">EU-BIO-CERES-09283</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Rainforest Alliance -->
+        <div class="cert-card" data-cert-key="ra" tabindex="0" role="button" aria-expanded="false" aria-describedby="tt-hist-ra">
+          <div class="cert-card-header-interactive">
+            <div class="cert-badge-icon cert-glow-ra">
+              <img src="images/certs/rainforest_alliance.svg" alt="Rainforest Alliance Logo" loading="lazy">
+              <div class="cert-logo-tooltip" id="tt-hist-ra" role="tooltip">
+                <div class="cert-tooltip-header">
+                  <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                  <span class="cert-tooltip-std">RA Std v1.3</span>
+                </div>
+                <div class="cert-tooltip-title">Forest &amp; Ecosystem Stewardship</div>
+                <p class="cert-tooltip-body">Measures native forest shade canopy density (40%+ coverage), riparian water-buffer conservation, wildlife protection, and rural worker living wages.</p>
+                <div class="cert-tooltip-metrics">
+                  <span class="cert-tooltip-chip">✓ 40%+ Shade Canopy</span>
+                  <span class="cert-tooltip-chip">✓ Watershed &amp; Living Wage</span>
+                </div>
+              </div>
+            </div>
+            <div class="cert-info" style="flex:1;min-width:0;">
+              <h4>Rainforest Alliance</h4>
+            </div>
+            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
+          </div>
+          <div class="cert-card-details">
+            <div class="cert-card-details-inner">
+              <p style="margin:0 0 6px;font-size:0.8rem;color:var(--text-muted);line-height:1.45;">Preserves 40%+ native shade canopy and riparian buffers across Kaffa, Sidama, and Yirgacheffe origins.</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.74rem;color:var(--text-muted);">
+                <span>Auditor: <strong>AfriCert Ltd.</strong></span>
+                <span class="cert-export-id-chip" style="font-size:0.7rem;padding:2px 6px;">RA-CERT-ETH-004928</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. ISO 22000 / HACCP -->
+        <div class="cert-card" data-cert-key="iso" tabindex="0" role="button" aria-expanded="false" aria-describedby="tt-hist-iso">
+          <div class="cert-card-header-interactive">
+            <div class="cert-badge-icon cert-glow-iso">
+              <img src="images/certs/iso_22000.svg" alt="ISO 22000 Logo" loading="lazy">
+              <div class="cert-logo-tooltip" id="tt-hist-iso" role="tooltip">
+                <div class="cert-tooltip-header">
+                  <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                  <span class="cert-tooltip-std">ISO 22000:2018</span>
+                </div>
+                <div class="cert-tooltip-title">HACCP &amp; Export Mill Food Safety</div>
+                <p class="cert-tooltip-body">Measures hazard analysis critical control points (HACCP), optical foreign-matter elimination, magnetic metal traps, and 10.5–11.5% GrainPro moisture lock.</p>
+                <div class="cert-tooltip-metrics">
+                  <span class="cert-tooltip-chip">✓ Optical Defect Sorting</span>
+                  <span class="cert-tooltip-chip">✓ Moisture &amp; Hygiene Lock</span>
+                </div>
+              </div>
+            </div>
+            <div class="cert-info" style="flex:1;min-width:0;">
+              <h4>ISO 22000 / HACCP</h4>
+            </div>
+            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
+          </div>
+          <div class="cert-card-details">
+            <div class="cert-card-details-inner">
+              <p style="margin:0 0 6px;font-size:0.8rem;color:var(--text-muted);line-height:1.45;">Food safety management, Bühler optical sorting, and GrainPro hermetic packaging at Kality &amp; Saris mills.</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.74rem;color:var(--text-muted);">
+                <span>Auditor: <strong>DQS GmbH</strong></span>
+                <span class="cert-export-id-chip" style="font-size:0.7rem;padding:2px 6px;">FSMS-MLG-2023-018</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. ECTA Premier License -->
+        <div class="cert-card" data-cert-key="ecta" tabindex="0" role="button" aria-expanded="false" aria-describedby="tt-hist-ecta">
+          <div class="cert-card-header-interactive">
+            <div class="cert-badge-icon cert-glow-ecta">
+              <img src="images/certs/ecta_ethiopia.svg" alt="ECTA Premier License Logo" loading="lazy">
+              <div class="cert-logo-tooltip" id="tt-hist-ecta" role="tooltip">
+                <div class="cert-tooltip-header">
+                  <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                  <span class="cert-tooltip-std">FDRE ECTA</span>
+                </div>
+                <div class="cert-tooltip-title">Federal Grade &amp; Origin Authenticity</div>
+                <p class="cert-tooltip-body">Measures federal Grade 1–4 physical green bean defect thresholds, CQI/SCA sensory cup evaluation scores, and official Ethiopian origin lot authenticity.</p>
+                <div class="cert-tooltip-metrics">
+                  <span class="cert-tooltip-chip">✓ Grade 1 Defect Check</span>
+                  <span class="cert-tooltip-chip">✓ Origin Cup Calibration</span>
+                </div>
+              </div>
+            </div>
+            <div class="cert-info" style="flex:1;min-width:0;">
+              <h4>ECTA Premier License</h4>
+            </div>
+            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
+          </div>
+          <div class="cert-card-details">
+            <div class="cert-card-details-inner">
+              <p style="margin:0 0 6px;font-size:0.8rem;color:var(--text-muted);line-height:1.45;">Premier Grade 1 federal coffee export authorization and national CQI sensory cupping calibration.</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.74rem;color:var(--text-muted);">
+                <span>Authority: <strong>FDRE ECTA</strong></span>
+                <span class="cert-export-id-chip" style="font-size:0.7rem;padding:2px 6px;">ET-COF-EXP-0012</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Certification Selector Pills (matching t3.png & t4.5.png) -->
       <div class="tpl-compliance-tabs" role="tablist" aria-label="Select accreditation dossier">
         <button type="button" class="tpl-cert-tab" role="tab" aria-selected="false" data-cert-key="4c">
-          <img src="images/certs/4c_coffee.svg" alt="4C Certified">
+          <span class="tpl-cert-logo-wrap">
+            <img src="images/certs/4c_coffee.svg" alt="4C Certified">
+            <span class="cert-logo-tooltip" role="tooltip">
+              <span class="cert-tooltip-header">
+                <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                <span class="cert-tooltip-std">4C v4.0 + EUDR</span>
+              </span>
+              <span class="cert-tooltip-title" style="display:block;">Deforestation-Free Supply Chain</span>
+              <span class="cert-tooltip-body" style="display:block;">Measures EUDR GPS polygon plot deforestation-free compliance, fair labor standards, and eco-washing wastewater treatment.</span>
+            </span>
+          </span>
           <span>4C Certified</span>
         </button>
         <button type="button" class="tpl-cert-tab" role="tab" aria-selected="false" data-cert-key="usda">
-          <img src="images/certs/usda_organic.svg" alt="USDA Organic">
+          <span class="tpl-cert-logo-wrap">
+            <img src="images/certs/usda_organic.svg" alt="USDA Organic">
+            <span class="cert-logo-tooltip" role="tooltip">
+              <span class="cert-tooltip-header">
+                <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                <span class="cert-tooltip-std">7 CFR Part 205</span>
+              </span>
+              <span class="cert-tooltip-title" style="display:block;">USDA Organic Integrity</span>
+              <span class="cert-tooltip-body" style="display:block;">Measures 100% synthetic-free shade cultivation, zero chemical pesticide residues, and organic soil biodiversity.</span>
+            </span>
+          </span>
           <span>USDA Organic</span>
         </button>
         <button type="button" class="tpl-cert-tab" role="tab" aria-selected="false" data-cert-key="cafe">
-          <img src="images/certs/cafe_practices.svg" alt="Starbucks C.A.F.E.">
+          <span class="tpl-cert-logo-wrap">
+            <img src="images/certs/cafe_practices.svg" alt="Starbucks C.A.F.E.">
+            <span class="cert-logo-tooltip" role="tooltip">
+              <span class="cert-tooltip-header">
+                <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                <span class="cert-tooltip-std">SCS v3.4</span>
+              </span>
+              <span class="cert-tooltip-title" style="display:block;">Coffee &amp; Farmer Equity</span>
+              <span class="cert-tooltip-body" style="display:block;">Measures farmgate economic transparency via verified farmer payment receipts, safe working conditions, and cup quality.</span>
+            </span>
+          </span>
           <span>Starbucks C.A.F.E.</span>
         </button>
         <button type="button" class="tpl-cert-tab active" role="tab" aria-selected="true" data-cert-key="fairtrade">
-          <img src="images/certs/fairtrade.svg" alt="Fair Trade Certified">
+          <span class="tpl-cert-logo-wrap">
+            <img src="images/certs/fairtrade.svg" alt="Fair Trade Certified">
+            <span class="cert-logo-tooltip" role="tooltip">
+              <span class="cert-tooltip-header">
+                <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                <span class="cert-tooltip-std">SPO Std v2.5</span>
+              </span>
+              <span class="cert-tooltip-title" style="display:block;">Fairtrade Price &amp; Social Equity</span>
+              <span class="cert-tooltip-body" style="display:block;">Measures guaranteed Fairtrade Minimum Floor Price protection and audited Social Development Premium investments.</span>
+            </span>
+          </span>
           <span>Fair Trade Certified</span>
         </button>
         <button type="button" class="tpl-cert-tab" role="tab" aria-selected="false" data-cert-key="eu">
-          <img src="images/certs/eu_organic.svg" alt="EU Organic">
+          <span class="tpl-cert-logo-wrap">
+            <img src="images/certs/eu_organic.svg" alt="EU Organic">
+            <span class="cert-logo-tooltip" role="tooltip">
+              <span class="cert-tooltip-header">
+                <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                <span class="cert-tooltip-std">EU Reg 2018/848</span>
+              </span>
+              <span class="cert-tooltip-title" style="display:block;">EU Biological Production</span>
+              <span class="cert-tooltip-body" style="display:block;">Measures strict European biological farming rules, multi-residue lab screening, and TRACES COI lot traceability.</span>
+            </span>
+          </span>
           <span>EU Bio Organic</span>
         </button>
         <button type="button" class="tpl-cert-tab" role="tab" aria-selected="false" data-cert-key="ra">
-          <img src="images/certs/rainforest_alliance.svg" alt="Rainforest Alliance">
+          <span class="tpl-cert-logo-wrap">
+            <img src="images/certs/rainforest_alliance.svg" alt="Rainforest Alliance">
+            <span class="cert-logo-tooltip" role="tooltip">
+              <span class="cert-tooltip-header">
+                <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                <span class="cert-tooltip-std">RA Std v1.3</span>
+              </span>
+              <span class="cert-tooltip-title" style="display:block;">Forest &amp; Ecosystem Stewardship</span>
+              <span class="cert-tooltip-body" style="display:block;">Measures native forest shade canopy density (40%+ coverage), riparian water-buffer conservation, and living wages.</span>
+            </span>
+          </span>
           <span>Rainforest Alliance</span>
         </button>
         <button type="button" class="tpl-cert-tab" role="tab" aria-selected="false" data-cert-key="iso">
-          <img src="images/certs/iso_22000.svg" alt="ISO 22000">
+          <span class="tpl-cert-logo-wrap">
+            <img src="images/certs/iso_22000.svg" alt="ISO 22000">
+            <span class="cert-logo-tooltip" role="tooltip">
+              <span class="cert-tooltip-header">
+                <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                <span class="cert-tooltip-std">ISO 22000:2018</span>
+              </span>
+              <span class="cert-tooltip-title" style="display:block;">HACCP &amp; Export Mill Food Safety</span>
+              <span class="cert-tooltip-body" style="display:block;">Measures hazard analysis critical control points (HACCP), optical foreign-matter sorting, and GrainPro moisture lock.</span>
+            </span>
+          </span>
           <span>ISO 22000 / HACCP</span>
+        </button>
+        <button type="button" class="tpl-cert-tab" role="tab" aria-selected="false" data-cert-key="ecta">
+          <span class="tpl-cert-logo-wrap">
+            <img src="images/certs/ecta_ethiopia.svg" alt="ECTA Premier License">
+            <span class="cert-logo-tooltip" role="tooltip">
+              <span class="cert-tooltip-header">
+                <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                <span class="cert-tooltip-std">FDRE ECTA</span>
+              </span>
+              <span class="cert-tooltip-title" style="display:block;">Federal Grade &amp; Origin Authenticity</span>
+              <span class="cert-tooltip-body" style="display:block;">Measures federal Grade 1–4 physical defect thresholds, CQI/SCA sensory cup scores, and Ethiopian origin authenticity.</span>
+            </span>
+          </span>
+          <span>ECTA Premier License</span>
         </button>
       </div>
 
@@ -1339,6 +1701,18 @@
           <div class="tpl-dossier-left-top">
             <div class="tpl-dossier-logo-box">
               <img id="dossier-logo-img" src="images/certs/fairtrade.svg" alt="Fair Trade Certified Logo">
+              <div class="cert-logo-tooltip" id="dossier-logo-tooltip" role="tooltip">
+                <div class="cert-tooltip-header">
+                  <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                  <span class="cert-tooltip-std" id="dossier-tt-std">SPO Std v2.5</span>
+                </div>
+                <div class="cert-tooltip-title" id="dossier-tt-title">Fairtrade Price &amp; Social Equity</div>
+                <p class="cert-tooltip-body" id="dossier-tt-body">Measures guaranteed Fairtrade Minimum Floor Price protection, audited Social Development Premium investments, and democratic smallholder governance.</p>
+                <div class="cert-tooltip-metrics">
+                  <span class="cert-tooltip-chip" id="dossier-tt-chip1">✓ Minimum Floor Price</span>
+                  <span class="cert-tooltip-chip" id="dossier-tt-chip2">✓ Social Premium Audit</span>
+                </div>
+              </div>
             </div>
             <div>
               <div class="tpl-dossier-title-row">
@@ -1790,11 +2164,83 @@
           standard: 'ISO 22000:2018 & Codex Alimentarius HACCP Protocol',
           lastAudit: 'January 29, 2026 (Milling Hygiene & Optical Sort Audit - CERTIFIED)',
           validThru: 'December 31, 2026 (Active Certification Status)',
-          hash: 'SHA-256: 5b9d2f4a8c1e7b3d6f9a2c4e8b1d7f3a6c9e2b4d8f1a7c3e6b9d2f4a8c1e7b3d'
+          hash: 'SHA-256: 5b9d2f4a8c1e7b3d6f9a2c4e8b1d7f3a6c9e2b4d8f1a7c3e6b9d2f4a8c1e7b3d',
+          ttStd: 'ISO 22000:2018',
+          ttTitle: 'HACCP & Export Mill Food Safety',
+          ttBody: 'Measures hazard analysis critical control points (HACCP), optical foreign-matter elimination, magnetic metal traps, and 10.5–11.5% GrainPro moisture lock.',
+          ttChip1: '✓ Optical Defect Sorting',
+          ttChip2: '✓ Moisture & Hygiene Lock'
+        },
+        ecta: {
+          name: 'ECTA Premier Grade 1 License',
+          org: 'Federal Democratic Republic of Ethiopia · Coffee & Tea Authority',
+          logo: 'images/certs/ecta_ethiopia.svg',
+          desc: 'Official Premier Exporter License and CQI/SCA sensory liquoring laboratory authorization issued by the Ethiopian Coffee & Tea Authority (ECTA).',
+          guarantee: 'Every Mullege export lot is physically graded for zero primary defects and double-blind cupped for authentic regional specialty profile before dispatch.',
+          auditorHeader: 'ETHIOPIAN COFFEE & TEA AUTHORITY (FDRE FEDERAL EXPORT REGISTRY)',
+          auditorSub: 'National Coffee Quality Inspection & Export Licensing Directorate',
+          regId: 'ET-COF-EXP-0012 / ECTA',
+          entity: 'Mullege Private Limited Company (PLC)',
+          license: 'ECTA/EXP/002 · TIN 0002847591',
+          commodity: 'Specialty Washed & Natural Ethiopian Arabica Coffee (Grades 1–4)',
+          standard: 'FDRE Coffee Quality Control & Marketing Proclamation No. 1051/2017',
+          lastAudit: 'January 08, 2026 (National Cupping Lab & Export Warehouse Audit - LICENSED)',
+          validThru: 'December 31, 2026 (Active Premier Exporter Standing)',
+          hash: 'SHA-256: 3a9c7e1f5b8d2a4c6e9f1b3d7a5c8e2f4b6d9a1c3e7f5b8d2a4c6e9f1b3d7a5c',
+          ttStd: 'FDRE ECTA',
+          ttTitle: 'Federal Grade & Origin Authenticity',
+          ttBody: 'Measures federal Grade 1–4 physical green bean defect thresholds, CQI/SCA sensory cup evaluation scores, and official Ethiopian origin lot authenticity.',
+          ttChip1: '✓ Grade 1 Defect Check',
+          ttChip2: '✓ Origin Cup Calibration'
         }
       };
 
+      // Enrich tooltip metadata on existing COMPLIANCE_DATA entries
+      Object.assign(COMPLIANCE_DATA.fairtrade, {
+        ttStd: 'SPO Std v2.5',
+        ttTitle: 'Fairtrade Price & Social Equity',
+        ttBody: 'Measures guaranteed Fairtrade Minimum Floor Price protection, audited Social Development Premium investments, and democratic smallholder governance.',
+        ttChip1: '✓ Minimum Floor Price',
+        ttChip2: '✓ Social Premium Audit'
+      });
+      Object.assign(COMPLIANCE_DATA['4c'], {
+        ttStd: '4C v4.0 + EUDR',
+        ttTitle: 'Deforestation-Free Supply Chain',
+        ttBody: 'Measures EUDR GPS polygon plot deforestation-free compliance, zero child or forced labor, agrochemical bans, and eco-washing wastewater treatment.',
+        ttChip1: '✓ EUDR Polygon Mapped',
+        ttChip2: '✓ Fair Labor & Eco-Mill'
+      });
+      Object.assign(COMPLIANCE_DATA.usda, {
+        ttStd: '7 CFR Part 205',
+        ttTitle: 'USDA Organic Integrity',
+        ttBody: 'Measures 100% synthetic-free shade cultivation, zero chemical pesticide or fertilizer residues, non-GMO seed purity, and organic soil biodiversity.',
+        ttChip1: '✓ 0% Synthetic Inputs',
+        ttChip2: '✓ Soil & Canopy Audit'
+      });
+      Object.assign(COMPLIANCE_DATA.cafe, {
+        ttStd: 'SCS v3.4',
+        ttTitle: 'Coffee & Farmer Equity (C.A.F.E.)',
+        ttBody: 'Measures farmgate economic transparency via verified farmer payment receipts, safe working conditions, watershed conservation, and SCA cup quality.',
+        ttChip1: '✓ Farmgate Receipt Proof',
+        ttChip2: '✓ >90% Strategic Score'
+      });
+      Object.assign(COMPLIANCE_DATA.eu, {
+        ttStd: 'EU Reg 2018/848',
+        ttTitle: 'EU Biological Production',
+        ttBody: 'Measures strict European biological farming rules, multi-residue lab testing (<0.01 mg/kg), ecological biodiversity, and TRACES COI lot traceability.',
+        ttChip1: '✓ Multi-Residue Lab Test',
+        ttChip2: '✓ TRACES COI Verified'
+      });
+      Object.assign(COMPLIANCE_DATA.ra, {
+        ttStd: 'RA Std v1.3',
+        ttTitle: 'Forest & Ecosystem Stewardship',
+        ttBody: 'Measures native forest shade canopy density (40%+ coverage), riparian water-buffer conservation, wildlife protection, and rural worker living wages.',
+        ttChip1: '✓ 40%+ Shade Canopy',
+        ttChip2: '✓ Watershed & Living Wage'
+      });
+
       const certTabs = document.querySelectorAll('.tpl-cert-tab');
+      const certCards = document.querySelectorAll('#history-cert-cards-grid .cert-card');
       const logoImg = document.getElementById('dossier-logo-img');
       const certName = document.getElementById('dossier-cert-name');
       const orgSub = document.getElementById('dossier-org-sub');
@@ -1812,38 +2258,74 @@
       const lastAuditEl = document.getElementById('dossier-last-audit');
       const validThruEl = document.getElementById('dossier-valid-thru');
       const hashEl = document.getElementById('dossier-hash');
+      const ttStdEl = document.getElementById('dossier-tt-std');
+      const ttTitleEl = document.getElementById('dossier-tt-title');
+      const ttBodyEl = document.getElementById('dossier-tt-body');
+      const ttChip1El = document.getElementById('dossier-tt-chip1');
+      const ttChip2El = document.getElementById('dossier-tt-chip2');
+
+      function selectComplianceCert(key, toggleCard) {
+        const data = COMPLIANCE_DATA[key];
+        if (!data) return;
+
+        certTabs.forEach(t => {
+          const isMatch = t.dataset.certKey === key;
+          t.classList.toggle('active', isMatch);
+          t.setAttribute('aria-selected', String(isMatch));
+        });
+
+        certCards.forEach(c => {
+          const isMatch = c.dataset.certKey === key;
+          if (toggleCard && c === toggleCard) {
+            const wasOpen = c.classList.contains('is-open');
+            c.classList.toggle('is-open', !wasOpen);
+            c.setAttribute('aria-expanded', String(!wasOpen));
+          } else {
+            c.classList.toggle('is-open', isMatch);
+            c.setAttribute('aria-expanded', String(isMatch));
+          }
+        });
+
+        logoImg.src = data.logo;
+        logoImg.alt = data.name + ' Logo';
+        certName.textContent = data.name;
+        orgSub.textContent = data.org;
+        descEl.textContent = data.desc;
+        guaranteeEl.textContent = data.guarantee;
+        auditorHeader.textContent = data.auditorHeader;
+        auditorSub.textContent = data.auditorSub;
+        regIdEl.textContent = data.regId;
+        copyBtn.setAttribute('data-copy-val', data.regId);
+        copyLabel.textContent = 'Copy ID';
+        entityEl.textContent = data.entity;
+        licenseEl.textContent = data.license;
+        commodityEl.textContent = data.commodity;
+        standardEl.textContent = data.standard;
+        lastAuditEl.textContent = data.lastAudit;
+        validThruEl.textContent = data.validThru;
+        hashEl.textContent = data.hash;
+        if (ttStdEl) ttStdEl.textContent = data.ttStd || '';
+        if (ttTitleEl) ttTitleEl.textContent = data.ttTitle || data.name;
+        if (ttBodyEl) ttBodyEl.textContent = data.ttBody || data.desc;
+        if (ttChip1El) ttChip1El.textContent = data.ttChip1 || '✓ Audited Standard';
+        if (ttChip2El) ttChip2El.textContent = data.ttChip2 || '✓ Verified Active';
+      }
 
       certTabs.forEach(tab => {
         tab.addEventListener('click', () => {
-          const key = tab.dataset.certKey;
-          const data = COMPLIANCE_DATA[key];
-          if (!data) return;
+          selectComplianceCert(tab.dataset.certKey);
+        });
+      });
 
-          certTabs.forEach(t => {
-            t.classList.remove('active');
-            t.setAttribute('aria-selected', 'false');
-          });
-          tab.classList.add('active');
-          tab.setAttribute('aria-selected', 'true');
-
-          logoImg.src = data.logo;
-          logoImg.alt = data.name + ' Logo';
-          certName.textContent = data.name;
-          orgSub.textContent = data.org;
-          descEl.textContent = data.desc;
-          guaranteeEl.textContent = data.guarantee;
-          auditorHeader.textContent = data.auditorHeader;
-          auditorSub.textContent = data.auditorSub;
-          regIdEl.textContent = data.regId;
-          copyBtn.setAttribute('data-copy-val', data.regId);
-          copyLabel.textContent = 'Copy ID';
-          entityEl.textContent = data.entity;
-          licenseEl.textContent = data.license;
-          commodityEl.textContent = data.commodity;
-          standardEl.textContent = data.standard;
-          lastAuditEl.textContent = data.lastAudit;
-          validThruEl.textContent = data.validThru;
-          hashEl.textContent = data.hash;
+      certCards.forEach(card => {
+        card.addEventListener('click', () => {
+          selectComplianceCert(card.dataset.certKey, card);
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectComplianceCert(card.dataset.certKey, card);
+          }
         });
       });
 

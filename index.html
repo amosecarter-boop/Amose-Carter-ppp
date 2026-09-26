@@ -12,7 +12,7 @@
   <link rel="icon" href="images/mullege-logo.png" type="image/png" sizes="1024x1024">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Noto+Sans+Ethiopic&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20260926-6">
+  <link rel="stylesheet" href="style.css?v=20260926-7">
   <script>
     // Tier 1 Google Maps Platform Quota Defense & Authentication Error Listener
     window.gm_authFailure = () => {
@@ -1360,13 +1360,25 @@
     <section class="content-card" id="certifications">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
         <h2 data-i18n="cert_title" style="margin:0;">🏅 International Certifications &amp; Sustainability</h2>
-        <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">Touch any logo to reveal certification details</span>
+        <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">Hover any card to see what each certification measures · Click to expand</span>
       </div>
       <div class="cert-grid" id="home-cert-grid">
-        <div class="cert-card" tabindex="0" role="button" aria-expanded="false">
+        <div class="cert-card" tabindex="0" role="button" aria-expanded="false" aria-describedby="tt-home-usda">
           <div class="cert-card-header-interactive">
-            <div class="cert-badge-icon cert-glow-usda" title="Touch logo to reveal details">
+            <div class="cert-badge-icon cert-glow-usda">
               <img src="images/certs/usda_organic.svg" alt="USDA Organic Logo" loading="lazy">
+              <div class="cert-logo-tooltip" id="tt-home-usda" role="tooltip">
+                <div class="cert-tooltip-header">
+                  <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                  <span class="cert-tooltip-std">7 CFR Part 205</span>
+                </div>
+                <div class="cert-tooltip-title">USDA Organic Integrity</div>
+                <p class="cert-tooltip-body">Measures 100% synthetic-free shade cultivation, zero chemical pesticide or fertilizer residues, non-GMO seed purity, and organic soil biodiversity.</p>
+                <div class="cert-tooltip-metrics">
+                  <span class="cert-tooltip-chip">✓ 0% Synthetic Inputs</span>
+                  <span class="cert-tooltip-chip">✓ Soil &amp; Canopy Audit</span>
+                </div>
+              </div>
             </div>
             <div class="cert-info" style="flex:1;min-width:0;">
               <h4>USDA Organic</h4>
@@ -1384,10 +1396,22 @@
           </div>
         </div>
 
-        <div class="cert-card" tabindex="0" role="button" aria-expanded="false">
+        <div class="cert-card" tabindex="0" role="button" aria-expanded="false" aria-describedby="tt-home-eu">
           <div class="cert-card-header-interactive">
-            <div class="cert-badge-icon cert-glow-eu" title="Touch logo to reveal details">
+            <div class="cert-badge-icon cert-glow-eu">
               <img src="images/certs/eu_organic.svg" alt="EU Organic Logo" loading="lazy">
+              <div class="cert-logo-tooltip" id="tt-home-eu" role="tooltip">
+                <div class="cert-tooltip-header">
+                  <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                  <span class="cert-tooltip-std">EU Reg 2018/848</span>
+                </div>
+                <div class="cert-tooltip-title">EU Biological Production</div>
+                <p class="cert-tooltip-body">Measures strict European biological farming rules, multi-residue lab testing (&lt;0.01 mg/kg), ecological biodiversity, and TRACES COI lot traceability.</p>
+                <div class="cert-tooltip-metrics">
+                  <span class="cert-tooltip-chip">✓ Multi-Residue Lab Test</span>
+                  <span class="cert-tooltip-chip">✓ TRACES COI Verified</span>
+                </div>
+              </div>
             </div>
             <div class="cert-info" style="flex:1;min-width:0;">
               <h4>EU Organic Farming</h4>
@@ -1405,10 +1429,22 @@
           </div>
         </div>
 
-        <div class="cert-card" tabindex="0" role="button" aria-expanded="false">
+        <div class="cert-card" tabindex="0" role="button" aria-expanded="false" aria-describedby="tt-home-ra">
           <div class="cert-card-header-interactive">
-            <div class="cert-badge-icon cert-glow-ra" title="Touch logo to reveal details">
+            <div class="cert-badge-icon cert-glow-ra">
               <img src="images/certs/rainforest_alliance.svg" alt="Rainforest Alliance Logo" loading="lazy">
+              <div class="cert-logo-tooltip" id="tt-home-ra" role="tooltip">
+                <div class="cert-tooltip-header">
+                  <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                  <span class="cert-tooltip-std">RA Std v1.3</span>
+                </div>
+                <div class="cert-tooltip-title">Forest &amp; Ecosystem Stewardship</div>
+                <p class="cert-tooltip-body">Measures native forest shade canopy density (40%+ coverage), riparian water-buffer conservation, wildlife protection, and rural worker living wages.</p>
+                <div class="cert-tooltip-metrics">
+                  <span class="cert-tooltip-chip">✓ 40%+ Shade Canopy</span>
+                  <span class="cert-tooltip-chip">✓ Watershed &amp; Living Wage</span>
+                </div>
+              </div>
             </div>
             <div class="cert-info" style="flex:1;min-width:0;">
               <h4>Rainforest Alliance</h4>
@@ -1426,10 +1462,22 @@
           </div>
         </div>
 
-        <div class="cert-card" tabindex="0" role="button" aria-expanded="false">
+        <div class="cert-card" tabindex="0" role="button" aria-expanded="false" aria-describedby="tt-home-ft">
           <div class="cert-card-header-interactive">
-            <div class="cert-badge-icon cert-glow-fairtrade" title="Touch logo to reveal details">
+            <div class="cert-badge-icon cert-glow-fairtrade">
               <img src="images/certs/fairtrade.svg" alt="Fairtrade International Logo" loading="lazy">
+              <div class="cert-logo-tooltip" id="tt-home-ft" role="tooltip">
+                <div class="cert-tooltip-header">
+                  <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                  <span class="cert-tooltip-std">SPO Std v2.5</span>
+                </div>
+                <div class="cert-tooltip-title">Fairtrade Price &amp; Social Equity</div>
+                <p class="cert-tooltip-body">Measures guaranteed Fairtrade Minimum Floor Price protection, audited Social Development Premium investments, and democratic smallholder governance.</p>
+                <div class="cert-tooltip-metrics">
+                  <span class="cert-tooltip-chip">✓ Minimum Floor Price</span>
+                  <span class="cert-tooltip-chip">✓ Social Premium Audit</span>
+                </div>
+              </div>
             </div>
             <div class="cert-info" style="flex:1;min-width:0;">
               <h4>Fairtrade International</h4>
@@ -1447,10 +1495,22 @@
           </div>
         </div>
 
-        <div class="cert-card" tabindex="0" role="button" aria-expanded="false">
+        <div class="cert-card" tabindex="0" role="button" aria-expanded="false" aria-describedby="tt-home-4c">
           <div class="cert-card-header-interactive">
-            <div class="cert-badge-icon cert-glow-4c" title="Touch logo to reveal details">
+            <div class="cert-badge-icon cert-glow-4c">
               <img src="images/certs/4c_coffee.svg" alt="4C Common Code Logo" loading="lazy">
+              <div class="cert-logo-tooltip" id="tt-home-4c" role="tooltip">
+                <div class="cert-tooltip-header">
+                  <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                  <span class="cert-tooltip-std">4C v4.0 + EUDR</span>
+                </div>
+                <div class="cert-tooltip-title">Deforestation-Free Supply Chain</div>
+                <p class="cert-tooltip-body">Measures EUDR GPS polygon plot deforestation-free compliance, zero child or forced labor, agrochemical bans, and eco-washing wastewater treatment.</p>
+                <div class="cert-tooltip-metrics">
+                  <span class="cert-tooltip-chip">✓ EUDR Polygon Mapped</span>
+                  <span class="cert-tooltip-chip">✓ Fair Labor &amp; Eco-Mill</span>
+                </div>
+              </div>
             </div>
             <div class="cert-info" style="flex:1;min-width:0;">
               <h4>4C Code of Conduct</h4>
@@ -1468,10 +1528,22 @@
           </div>
         </div>
 
-        <div class="cert-card" tabindex="0" role="button" aria-expanded="false">
+        <div class="cert-card" tabindex="0" role="button" aria-expanded="false" aria-describedby="tt-home-cafe">
           <div class="cert-card-header-interactive">
-            <div class="cert-badge-icon cert-glow-cafe" title="Touch logo to reveal details">
+            <div class="cert-badge-icon cert-glow-cafe">
               <img src="images/certs/cafe_practices.svg" alt="Starbucks CAFE Practices Logo" loading="lazy">
+              <div class="cert-logo-tooltip" id="tt-home-cafe" role="tooltip">
+                <div class="cert-tooltip-header">
+                  <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                  <span class="cert-tooltip-std">SCS v3.4</span>
+                </div>
+                <div class="cert-tooltip-title">Coffee &amp; Farmer Equity (C.A.F.E.)</div>
+                <p class="cert-tooltip-body">Measures farmgate economic transparency via verified farmer payment receipts, safe working conditions, watershed conservation, and SCA cup quality.</p>
+                <div class="cert-tooltip-metrics">
+                  <span class="cert-tooltip-chip">✓ Farmgate Receipt Proof</span>
+                  <span class="cert-tooltip-chip">✓ &gt;90% Strategic Score</span>
+                </div>
+              </div>
             </div>
             <div class="cert-info" style="flex:1;min-width:0;">
               <h4>C.A.F.E. Practices</h4>
@@ -1489,10 +1561,22 @@
           </div>
         </div>
 
-        <div class="cert-card" tabindex="0" role="button" aria-expanded="false">
+        <div class="cert-card" tabindex="0" role="button" aria-expanded="false" aria-describedby="tt-home-iso">
           <div class="cert-card-header-interactive">
-            <div class="cert-badge-icon cert-glow-iso" title="Touch logo to reveal details">
+            <div class="cert-badge-icon cert-glow-iso">
               <img src="images/certs/iso_22000.svg" alt="ISO 22000 HACCP Logo" loading="lazy">
+              <div class="cert-logo-tooltip" id="tt-home-iso" role="tooltip">
+                <div class="cert-tooltip-header">
+                  <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                  <span class="cert-tooltip-std">ISO 22000:2018</span>
+                </div>
+                <div class="cert-tooltip-title">HACCP &amp; Export Mill Food Safety</div>
+                <p class="cert-tooltip-body">Measures hazard analysis critical control points (HACCP), optical foreign-matter elimination, magnetic metal traps, and 10.5–11.5% GrainPro moisture lock.</p>
+                <div class="cert-tooltip-metrics">
+                  <span class="cert-tooltip-chip">✓ Optical Defect Sorting</span>
+                  <span class="cert-tooltip-chip">✓ Moisture &amp; Hygiene Lock</span>
+                </div>
+              </div>
             </div>
             <div class="cert-info" style="flex:1;min-width:0;">
               <h4>ISO 22000:2018 &amp; HACCP</h4>
@@ -1510,10 +1594,22 @@
           </div>
         </div>
 
-        <div class="cert-card" tabindex="0" role="button" aria-expanded="false">
+        <div class="cert-card" tabindex="0" role="button" aria-expanded="false" aria-describedby="tt-home-ecta">
           <div class="cert-card-header-interactive">
-            <div class="cert-badge-icon cert-glow-ecta" title="Touch logo to reveal details">
+            <div class="cert-badge-icon cert-glow-ecta">
               <img src="images/certs/ecta_ethiopia.svg" alt="ECTA Export License Logo" loading="lazy">
+              <div class="cert-logo-tooltip" id="tt-home-ecta" role="tooltip">
+                <div class="cert-tooltip-header">
+                  <span class="cert-tooltip-eyebrow">🔬 What It Measures</span>
+                  <span class="cert-tooltip-std">FDRE ECTA</span>
+                </div>
+                <div class="cert-tooltip-title">Federal Grade &amp; Origin Authenticity</div>
+                <p class="cert-tooltip-body">Measures federal Grade 1–4 physical green bean defect thresholds, CQI/SCA sensory cup evaluation scores, and official Ethiopian origin lot authenticity.</p>
+                <div class="cert-tooltip-metrics">
+                  <span class="cert-tooltip-chip">✓ Grade 1 Defect Check</span>
+                  <span class="cert-tooltip-chip">✓ Origin Cup Calibration</span>
+                </div>
+              </div>
             </div>
             <div class="cert-info" style="flex:1;min-width:0;">
               <h4>ECTA Premier License</h4>
