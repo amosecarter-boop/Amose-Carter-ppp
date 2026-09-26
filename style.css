@@ -14,11 +14,11 @@
     --highlight-light: #dfa145;
     --highlight-subtle: rgba(194, 135, 47, 0.1);
 
-    /* Clean Neutral Canvas & Structural Surfaces (60-30-10 Rule) */
-    --bg: #f8fafc;
-    --surface: #ffffff;
-    --surface-2: #f1f5f9;
-    --surface-3: #e8eff7;
+    /* Clean Neutral Canvas & Structural Surfaces (Day Mode = Pure White Background) */
+    --bg: #ffffff;
+    --surface: rgba(255, 255, 255, 0.74);
+    --surface-2: rgba(243, 247, 252, 0.70);
+    --surface-3: rgba(232, 240, 250, 0.72);
 
     /* Typographic Hierarchy (WCAG AAA High-Contrast Legibility) */
     --text: #0f172a;
@@ -78,18 +78,19 @@ body {
     transition: background-color var(--transition-smooth), color var(--transition-smooth);
 }
 
-/* ===== NIGHT MODE ===== */
-body.night-mode {
-    --bg: #090e17;
-    --surface: #101826;
-    --surface-2: #162337;
-    --surface-3: #1d2c44;
+/* ===== NIGHT MODE (Dark Blue Background) ===== */
+body.night-mode,
+html[data-theme="dark"] body {
+    --bg: #0b1e3c;
+    --surface: rgba(14, 35, 68, 0.74);
+    --surface-2: rgba(19, 45, 86, 0.70);
+    --surface-3: rgba(25, 56, 104, 0.72);
     --text: #f1f5f9;
-    --text-muted: #94a3b8;
-    --text-light: #64748b;
-    --border: #1e2e46;
-    --border-subtle: #172437;
-    --border-hover: #2f4568;
+    --text-muted: #cbd5e1;
+    --text-light: #94a3b8;
+    --border: #1e3f70;
+    --border-subtle: #17335c;
+    --border-hover: #2f5ca0;
     --primary: #5c96ee;
     --primary-dark: #2563eb;
     --primary-light: #7cb2f8;
@@ -109,8 +110,8 @@ body.night-mode header::after { background: var(--bg); }
 body.night-mode nav,
 body.night-mode .hr-tabs,
 body.night-mode .att-tabs { background: var(--surface); }
-body.night-mode tbody tr:hover { background: #1a273c; }
-body.night-mode tbody tr:nth-child(even) { background: #131d2e; }
+body.night-mode tbody tr:hover { background: rgba(26, 56, 104, 0.65); }
+body.night-mode tbody tr:nth-child(even) { background: rgba(16, 38, 74, 0.55); }
 body.night-mode input,
 body.night-mode select,
 body.night-mode textarea { color-scheme: dark; }
@@ -258,8 +259,8 @@ header {
 }
 
 body.night-mode header {
-    background: radial-gradient(circle at 50% 0%, rgba(56, 110, 185, 0.22) 0%, transparent 70%),
-                linear-gradient(145deg, #060b13 0%, #0d1522 50%, #121e31 100%);
+    background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.22) 0%, transparent 70%),
+                linear-gradient(145deg, #081936 0%, #0c254e 50%, #12346b 100%);
 }
 
 header::before {
@@ -322,16 +323,20 @@ header::after {
     }
 }
 
+body::before {
+    content: none;
+}
+
 .site-header-logo {
-    width: 76px;
-    height: 76px;
+    width: 96px;
+    height: 74px;
     object-fit: contain;
     border-radius: 18px;
     background: #ffffff;
-    padding: 6px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28), 0 0 0 3px rgba(255, 255, 255, 0.4);
+    padding: 6px 8px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28), 0 0 0 3px rgba(51, 159, 217, 0.45);
     margin: 0 auto 14px;
-    display: inline-block;
+    display: block;
     transition: transform var(--transition-fast), box-shadow var(--transition-fast);
     image-rendering: -webkit-optimize-contrast;
 }
@@ -8632,89 +8637,138 @@ body.night-mode .company-timeline-node {
 }
 
 /* =========================================================================
-   ENHANCED HERITAGE HERO SHOWCASE & 6-METRIC ARCHITECTURAL GRID
+   ENHANCED HERITAGE HERO SHOWCASE & 6-METRIC ARCHITECTURAL GRID (CENTERED LOGO)
+   DAY MODE = CRISP WHITE TRANSLUCENT | NIGHT MODE = DARK BLUE TRANSLUCENT
    ========================================================================= */
 .company-hero-card {
     background:
-        radial-gradient(circle at 88% 18%, rgba(194, 135, 47, 0.24) 0%, transparent 45%),
-        radial-gradient(circle at 12% 85%, rgba(51, 159, 217, 0.2) 0%, transparent 50%),
-        linear-gradient(135deg, #071527 0%, #0d2340 48%, #153966 100%);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-top: 3px solid #d99f43;
+        radial-gradient(circle at 50% 15%, rgba(194, 135, 47, 0.12) 0%, transparent 52%),
+        radial-gradient(circle at 50% 88%, rgba(51, 159, 217, 0.12) 0%, transparent 55%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.80) 0%, rgba(244, 249, 255, 0.82) 100%);
+    border: 1px solid #cbd5e1;
+    border-top: 3px solid #c2872f;
     border-radius: 18px;
     padding: 32px 30px 28px;
-    color: #ffffff;
+    color: #0f172a;
     margin-bottom: 26px;
-    box-shadow: 0 20px 48px rgba(7, 21, 39, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
     position: relative;
     overflow: hidden;
+    text-align: center;
+}
+
+body.night-mode .company-hero-card {
+    background:
+        radial-gradient(circle at 50% 15%, rgba(194, 135, 47, 0.22) 0%, transparent 52%),
+        radial-gradient(circle at 50% 88%, rgba(51, 159, 217, 0.20) 0%, transparent 55%),
+        linear-gradient(135deg, rgba(8, 22, 44, 0.80) 0%, rgba(13, 35, 68, 0.82) 50%, rgba(19, 50, 96, 0.82) 100%);
+    border-color: rgba(56, 189, 248, 0.28);
+    border-top-color: #d99f43;
+    color: #ffffff;
+    box-shadow: 0 20px 48px rgba(4, 12, 26, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.company-hero-card::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 440px;
+    height: 335px;
+    transform: translate(-50%, -50%);
+    background: url('images/mullege-company-logo-bg.svg') center center / contain no-repeat;
+    opacity: 0.11;
+    pointer-events: none;
+    z-index: 1;
+}
+
+body.night-mode .company-hero-card::after {
+    background-image: url('images/mullege-company-logo-night.svg');
+    opacity: 0.14;
 }
 
 .company-hero-top-bar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     flex-wrap: wrap;
     gap: 12px;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
     padding-bottom: 14px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.1);
     position: relative;
     z-index: 2;
 }
 
+body.night-mode .company-hero-top-bar {
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
 .company-hero-card .company-hero-badge {
     margin-bottom: 0;
-    background: rgba(217, 159, 67, 0.18);
-    border: 1px solid rgba(252, 211, 77, 0.45);
-    color: #fde68a;
+    background: rgba(194, 135, 47, 0.14);
+    border: 1px solid rgba(180, 83, 9, 0.38);
+    color: #92400e;
     padding: 5px 14px;
     font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 0.04em;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+body.night-mode .company-hero-card .company-hero-badge {
+    background: rgba(217, 159, 67, 0.18);
+    border-color: rgba(252, 211, 77, 0.45);
+    color: #fde68a;
 }
 
 .company-hero-reg-meta {
     display: flex;
     align-items: center;
+    justify-content: center;
     flex-wrap: wrap;
     gap: 10px;
     font-size: 0.76rem;
-    color: #cbd5e1;
+    color: #334155;
     font-weight: 600;
+}
+
+body.night-mode .company-hero-reg-meta {
+    color: #cbd5e1;
 }
 
 .company-hero-reg-meta .reg-chip {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    color: #7dd3fc;
-    background: rgba(51, 159, 217, 0.16);
-    border: 1px solid rgba(56, 189, 248, 0.32);
+    color: #0369a1;
+    background: rgba(2, 132, 199, 0.12);
+    border: 1px solid rgba(2, 132, 199, 0.3);
     padding: 3px 10px;
     border-radius: 6px;
     font-weight: 700;
 }
 
+body.night-mode .company-hero-reg-meta .reg-chip {
+    color: #7dd3fc;
+    background: rgba(51, 159, 217, 0.18);
+    border-color: rgba(56, 189, 248, 0.35);
+}
+
 .company-hero-split {
-    display: grid;
-    grid-template-columns: 1fr 270px;
-    gap: 28px;
-    align-items: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
     position: relative;
     z-index: 2;
     margin-bottom: 24px;
 }
 
-@media (max-width: 960px) {
-    .company-hero-split {
-        grid-template-columns: 1fr;
-    }
-}
-
 .company-hero-copy {
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
+    text-align: center;
+    width: 100%;
 }
 
 .company-hero-card h2,
@@ -8723,13 +8777,27 @@ body.night-mode .company-timeline-node {
     font-weight: 800;
     line-height: 1.22;
     letter-spacing: -0.02em;
-    color: #ffffff;
-    margin: 0 0 14px;
+    color: #0a192f;
+    margin: 0 auto 14px;
+    max-width: 860px;
     text-wrap: balance;
+}
+
+body.night-mode .company-hero-card h2,
+body.night-mode .company-hero-title {
+    color: #ffffff;
 }
 
 .company-hero-card h2 .hero-gold-accent,
 .company-hero-title .hero-gold-accent {
+    background: linear-gradient(92deg, #b45309 0%, #d97706 55%, #0284c7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+body.night-mode .company-hero-card h2 .hero-gold-accent,
+body.night-mode .company-hero-title .hero-gold-accent {
     background: linear-gradient(92deg, #fde68a 0%, #f59e0b 55%, #fbbf24 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -8741,15 +8809,27 @@ body.night-mode .company-timeline-node {
 .company-hero-sub {
     font-size: 0.96rem;
     line-height: 1.72;
+    color: #1e293b;
+    margin: 0 auto 20px;
+    max-width: 82ch;
+    text-align: center;
+}
+
+body.night-mode .company-hero-card > p,
+body.night-mode .company-hero-copy > p,
+body.night-mode .company-hero-sub {
     color: #dbeafe;
-    margin: 0 0 18px;
-    max-width: 78ch;
 }
 
 .company-hero-card p strong,
 .company-hero-sub strong {
-    color: #fde68a;
+    color: #0c4a6e;
     font-weight: 700;
+}
+
+body.night-mode .company-hero-card p strong,
+body.night-mode .company-hero-sub strong {
+    color: #fde68a;
 }
 
 /* 3-Era Heritage Lineage Strip inside Hero */
@@ -8757,10 +8837,17 @@ body.night-mode .company-timeline-node {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
-    background: rgba(7, 17, 32, 0.48);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(241, 245, 249, 0.85);
+    border: 1px solid #cbd5e1;
     border-radius: 12px;
-    padding: 12px 14px;
+    padding: 12px 16px;
+    width: 100%;
+    text-align: left;
+}
+
+body.night-mode .company-lineage-strip {
+    background: rgba(7, 17, 32, 0.52);
+    border-color: rgba(255, 255, 255, 0.14);
 }
 
 @media (max-width: 720px) {
@@ -8774,7 +8861,11 @@ body.night-mode .company-timeline-node {
     align-items: flex-start;
     gap: 10px;
     padding-right: 8px;
-    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    border-right: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+body.night-mode .lineage-step {
+    border-right-color: rgba(255, 255, 255, 0.1);
 }
 
 .lineage-step:last-child {
@@ -8785,8 +8876,11 @@ body.night-mode .company-timeline-node {
 @media (max-width: 720px) {
     .lineage-step {
         border-right: none;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        border-bottom: 1px solid rgba(15, 23, 42, 0.1);
         padding-bottom: 8px;
+    }
+    body.night-mode .lineage-step {
+        border-bottom-color: rgba(255, 255, 255, 0.1);
     }
     .lineage-step:last-child {
         border-bottom: none;
@@ -8809,74 +8903,101 @@ body.night-mode .company-timeline-node {
 .lineage-step-text {
     font-size: 0.78rem;
     line-height: 1.38;
+    color: #334155;
+}
+
+body.night-mode .lineage-step-text {
     color: #e2e8f0;
 }
 
 .lineage-step-text strong {
     display: block;
-    color: #ffffff;
+    color: #0f172a;
     font-size: 0.82rem;
     margin-bottom: 1px;
 }
 
-/* Right Emblem Crest Card inside Hero */
+body.night-mode .lineage-step-text strong {
+    color: #ffffff;
+}
+
+/* Centered Emblem Crest Card inside Hero (Order -1 puts it at the top center!) */
 .company-hero-emblem-panel {
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 14px;
-    padding: 18px 16px;
+    order: -1;
+    margin: 0 auto;
+    background: rgba(248, 250, 252, 0.9);
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 16px 24px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    max-width: 340px;
+    width: 100%;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+}
+
+body.night-mode .company-hero-emblem-panel {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
 .hero-emblem-logo-frame {
-    width: 148px;
-    height: 114px;
+    width: 156px;
+    height: 118px;
     background: #ffffff;
     border-radius: 14px;
-    padding: 8px 12px;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32), 0 0 0 3px rgba(51, 159, 217, 0.38);
+    padding: 8px 14px;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14), 0 0 0 3px rgba(51, 159, 217, 0.42);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 12px;
+    margin: 0 auto 10px;
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
 }
 
 .hero-emblem-logo-frame:hover {
     transform: translateY(-3px) scale(1.03);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4), 0 0 0 4px rgba(252, 211, 77, 0.65);
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.24), 0 0 0 4px rgba(245, 158, 11, 0.65);
 }
 
 .hero-emblem-logo-frame img {
     width: 100%;
     height: 100%;
     object-fit: contain;
+    margin: 0 auto;
 }
 
 .hero-emblem-caption {
     font-size: 0.78rem;
-    font-weight: 700;
-    color: #ffffff;
+    font-weight: 800;
+    color: #0a192f;
     letter-spacing: 0.03em;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
+}
+
+body.night-mode .hero-emblem-caption {
+    color: #ffffff;
 }
 
 .hero-emblem-sub {
     font-size: 0.71rem;
-    color: #93c5fd;
-    margin-bottom: 12px;
+    color: #0369a1;
+    font-weight: 600;
+    margin-bottom: 10px;
     line-height: 1.35;
+}
+
+body.night-mode .hero-emblem-sub {
+    color: #93c5fd;
 }
 
 .hero-emblem-actions {
     display: flex;
+    justify-content: center;
     gap: 8px;
     width: 100%;
 }
@@ -8887,18 +9008,24 @@ body.night-mode .company-timeline-node {
     font-size: 0.72rem;
     font-weight: 700;
     border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(15, 23, 42, 0.55);
-    color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
     cursor: pointer;
     text-decoration: none;
     transition: all 0.2s ease;
     text-align: center;
 }
 
+body.night-mode .hero-emblem-btn {
+    border-color: rgba(255, 255, 255, 0.22);
+    background: rgba(15, 23, 42, 0.55);
+    color: #f8fafc;
+}
+
 .hero-emblem-btn:hover {
     background: #339fd9;
-    border-color: #7dd3fc;
+    border-color: #339fd9;
     color: #ffffff;
     transform: translateY(-1px);
 }
@@ -8925,27 +9052,43 @@ body.night-mode .company-timeline-node {
 }
 
 .company-metric-pill {
-    background: linear-gradient(165deg, rgba(255, 255, 255, 0.11) 0%, rgba(15, 23, 42, 0.52) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-top: 2.5px solid rgba(252, 211, 77, 0.65);
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid #cbd5e1;
+    border-top: 3px solid #d97706;
     border-radius: 12px;
     padding: 14px 14px 12px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 4px;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
     cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
+body.night-mode .company-metric-pill {
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.11) 0%, rgba(15, 23, 42, 0.56) 100%);
+    border-color: rgba(255, 255, 255, 0.16);
+    border-top-color: rgba(252, 211, 77, 0.65);
+    box-shadow: none;
+}
+
 .company-metric-pill:nth-child(even) {
+    border-top-color: #0284c7;
+}
+
+body.night-mode .company-metric-pill:nth-child(even) {
     border-top-color: rgba(56, 189, 248, 0.75);
 }
 
 .company-metric-pill:hover {
     transform: translateY(-4px);
+    background: #ffffff;
+    border-color: #d97706;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+}
+
+body.night-mode .company-metric-pill:hover {
     background: linear-gradient(165deg, rgba(255, 255, 255, 0.17) 0%, rgba(15, 36, 61, 0.72) 100%);
     border-color: rgba(252, 211, 77, 0.65);
     box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
@@ -8962,10 +9105,14 @@ body.night-mode .company-timeline-node {
 .company-metric-pill .num {
     font-size: 1.38rem;
     font-weight: 800;
-    color: #ffffff;
+    color: #0a192f;
     line-height: 1.1;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
+}
+
+body.night-mode .company-metric-pill .num {
+    color: #ffffff;
 }
 
 .company-metric-pill .metric-icon {
@@ -8973,25 +9120,37 @@ body.night-mode .company-timeline-node {
     width: 28px;
     height: 28px;
     border-radius: 7px;
-    background: rgba(255, 255, 255, 0.1);
+    background: #f1f5f9;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
 }
 
+body.night-mode .company-metric-pill .metric-icon {
+    background: rgba(255, 255, 255, 0.1);
+}
+
 .company-metric-pill .label {
     font-size: 0.78rem;
     font-weight: 700;
-    color: #fde68a;
+    color: #b45309;
     line-height: 1.25;
+}
+
+body.night-mode .company-metric-pill .label {
+    color: #fde68a;
 }
 
 .company-metric-pill .sub {
     font-size: 0.69rem;
     font-weight: 500;
-    color: #cbd5e1;
+    color: #475569;
     line-height: 1.2;
+}
+
+body.night-mode .company-metric-pill .sub {
+    color: #cbd5e1;
 }
 
 /* Section Headers & Supporting Card Classes in company-history.html */

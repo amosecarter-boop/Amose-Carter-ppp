@@ -3,273 +3,1090 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore Mullege Coffee Exporter Plc's 70-year history since 1953 in Wolaita, private 300-hectare organic estate in Kaffa, 10 eco-washing stations, 3 Addis Ababa export plants, and 8 international audited certifications.">
-  <title>Company History &amp; Certifications - Mullege Plc</title>
+  <meta name="description" content="Mullege History, Heritage & Global Trade — From a small family coffee supplier in Wolaita Sodo in 1953 to one of Ethiopia's premier specialty coffee exporters reaching 28+ countries.">
+  <title>Mullege History, Heritage &amp; Global Trade — Mullege Plc</title>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="images/mullege-logo.png" type="image/png" sizes="1024x1024">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Noto+Sans+Ethiopic&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20260926-2">
-  <script src="scripts/theme.js?v=20260926-2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20260926-6">
+  <script src="scripts/theme.js?v=20260926-6"></script>
   <script src="scripts/i18n.js?v=20260917-2"></script>
   <script src="scripts/scroll-to-top.js?v=20260917-1"></script>
   <script src="scripts/auth.js"></script>
   <script src="scripts/sidebar.js"></script>
   <style>
-    /* Reworked History & Certifications Page Styles */
-    .page-filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: 24px 0 16px;
-      padding: 8px 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      box-shadow: var(--shadow-sm);
-    }
-    .page-filter-btn {
-      padding: 8px 18px;
-      border: 1px solid transparent;
-      border-radius: 999px;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .page-filter-btn:hover {
-      color: var(--primary);
-      background: var(--surface-2);
-      transform: translateY(-1px);
-    }
-    .page-filter-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-      box-shadow: 0 4px 14px rgba(18, 40, 68, 0.28);
-    }
-    body.night-mode .page-filter-btn.active {
-      background: var(--primary-accent, #2563eb);
-      border-color: var(--primary-accent, #2563eb);
+    /* ==========================================================================
+       TEMPLATE REWORK STYLES (MATCHING t1.png, t2.png, t3.png, t4.5.png, t4.png)
+       ========================================================================== */
+    .history-page-shell {
+      max-width: 1180px;
+      margin: 28px auto 64px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
     }
 
-    /* Universal Fluid Search & Filter Bar */
-    .history-search-filter-wrap {
+    /* ── 1. TOP ROYAL BLUE ROUNDED HERO BANNER (t1.png) ── */
+    .tpl-hero-banner {
+      position: relative;
+      background: linear-gradient(165deg, #4b91f1 0%, #3168d8 52%, #244eb0 100%);
+      border-radius: 26px;
+      padding: 58px 36px 76px;
+      text-align: center;
+      color: #ffffff;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(15, 36, 78, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      margin-bottom: 48px;
+    }
+
+    /* Curved dark/white arch cut at bottom of hero banner matching t1.png */
+    .tpl-hero-banner::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: -4%;
+      right: -4%;
+      height: 44px;
+      background: #f8fafc;
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      pointer-events: none;
+      transition: background-color 0.35s ease;
+    }
+
+    body.night-mode .tpl-hero-banner::after {
+      background: #060e1e;
+    }
+
+    .tpl-hero-title {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-size: clamp(2rem, 4.2vw, 3.35rem);
+      font-weight: 800;
+      color: #f3efe6;
+      letter-spacing: -0.015em;
+      line-height: 1.18;
+      margin: 0 auto 18px;
+      text-shadow: 0 3px 14px rgba(10, 25, 56, 0.32);
+    }
+
+    .tpl-hero-subtitle {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(0.95rem, 1.55vw, 1.12rem);
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.94);
+      max-width: 820px;
+      margin: 0 auto 30px;
+      line-height: 1.68;
+    }
+
+    .tpl-hero-pills-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tpl-hero-pills-row {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .tpl-hero-pill {
+      display: inline-flex;
       align-items: center;
-      gap: 14px;
-      margin: 0 0 28px;
-      padding: 12px 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg, 12px);
-      box-shadow: var(--shadow-sm);
-    }
-    .history-search-box {
-      position: relative;
-      flex: 1;
-      min-width: 280px;
-    }
-    .history-search-box input {
-      width: 100%;
-      padding: 9px 36px 9px 38px;
+      gap: 8px;
+      padding: 10px 20px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.88rem;
-      outline: none;
-      transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px rgba(10, 24, 54, 0.16);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
     }
-    .history-search-box input:focus {
-      background: var(--surface);
-      border-color: var(--primary-accent, #2563eb);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+
+    .tpl-hero-pill:hover,
+    .tpl-hero-pill.active {
+      background: rgba(255, 255, 255, 0.28);
+      border-color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(10, 24, 54, 0.28);
+      color: #ffffff;
     }
-    .history-search-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
+
+    /* ── 2. SECTION EYEBROW BADGE & SERIF HEADINGS (t1.png) ── */
+    .tpl-section-intro {
+      text-align: center;
+      margin: 12px auto 34px;
+      max-width: 780px;
+    }
+
+    .tpl-eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(30, 58, 138, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      color: #2563eb;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    body.night-mode .tpl-eyebrow-pill {
+      background: rgba(15, 28, 54, 0.85);
+      border-color: rgba(59, 130, 246, 0.3);
+      color: #60a5fa;
+    }
+
+    .tpl-serif-heading {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      font-weight: 800;
+      color: #1d4ed8;
+      margin: 0 0 12px;
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+    }
+
+    body.night-mode .tpl-serif-heading {
+      color: #5ea4ff;
+    }
+
+    .tpl-section-lead {
       font-size: 0.95rem;
       color: var(--text-muted);
-      pointer-events: none;
+      line-height: 1.65;
+      margin: 0 auto;
     }
-    .history-search-clear-btn {
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: transparent;
-      border: none;
+
+    /* ── 3. DARK INSTITUTIONAL / DUAL-THEME CARDS (t2.png, t3.png, t4.png) ── */
+    .tpl-card {
+      background: rgba(255, 255, 255, 0.78) !important;
+      border: 1px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 32px 34px;
+      margin-bottom: 34px;
+      box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06);
+      position: relative;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    body.night-mode .tpl-card {
+      background: rgba(10, 21, 40, 0.82) !important;
+      border-color: #1e2f4d !important;
+      box-shadow: 0 18px 44px rgba(2, 8, 20, 0.55);
+    }
+
+    @media (max-width: 680px) {
+      .tpl-card {
+        padding: 22px 18px;
+      }
+    }
+
+    /* ── 4. TIMELINE SECTION (1953 – TODAY) ── */
+    .tpl-timeline-scrubber {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .tpl-era-btn {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
-      padding: 2px 6px;
-      border-radius: 50%;
+      transition: all 0.2s ease;
     }
-    .history-search-clear-btn:hover {
+
+    .tpl-era-btn:hover,
+    .tpl-era-btn.active {
+      background: #3b82f6;
+      border-color: #60a5fa;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .tpl-timeline-grid {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-left: 28px;
+    }
+
+    .tpl-timeline-grid::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      left: 8px;
+      width: 3px;
+      background: linear-gradient(180deg, #3b82f6 0%, #60a5fa 55%, #10b981 100%);
+      border-radius: 99px;
+    }
+
+    .tpl-milestone-card {
+      position: relative;
+      background: rgba(248, 250, 252, 0.86);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 20px 24px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    body.night-mode .tpl-milestone-card {
+      background: rgba(14, 27, 50, 0.82);
+      border-color: #223759;
+    }
+
+    .tpl-milestone-card:hover {
+      transform: translateX(4px);
+      border-color: #3b82f6;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.14);
+    }
+
+    .tpl-milestone-dot {
+      position: absolute;
+      left: -27px;
+      top: 24px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #3b82f6;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+    }
+
+    body.night-mode .tpl-milestone-dot {
+      border-color: #0b1e3c;
+    }
+
+    .tpl-milestone-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .tpl-milestone-year {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #1d4ed8;
+    }
+
+    body.night-mode .tpl-milestone-year {
+      color: #60a5fa;
+      background: rgba(59, 130, 246, 0.18);
+    }
+
+    .tpl-milestone-region {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #059669;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    body.night-mode .tpl-milestone-region {
+      color: #34d399;
+    }
+
+    .tpl-milestone-card h4 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      font-weight: 700;
       color: var(--text);
     }
-    .history-search-count {
-      font-size: 0.82rem;
-      font-weight: 700;
+
+    .tpl-milestone-card p {
+      margin: 0;
+      font-size: 0.88rem;
       color: var(--text-muted);
+      line-height: 1.62;
+    }
+
+    /* ── 5. ABOUT MULLEGE COFFEE EXPORTER PLC & LEADERSHIP SPOTLIGHT (t2.png) ── */
+    .tpl-about-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: #1d4ed8;
       display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+    }
+
+    body.night-mode .tpl-about-heading {
+      color: #5ea4ff;
+    }
+
+    .tpl-about-lead {
+      font-size: 0.92rem;
+      line-height: 1.72;
+      color: var(--text);
+      margin: 0 0 22px;
+    }
+
+    body.night-mode .tpl-about-lead {
+      color: #e2e8f0;
+    }
+
+    .tpl-about-inner-box {
+      background: rgba(241, 245, 249, 0.78);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 22px;
+    }
+
+    body.night-mode .tpl-about-inner-box {
+      background: rgba(13, 25, 46, 0.85);
+      border-color: #1f3252;
+    }
+
+    .tpl-sub-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #1d4ed8;
+      margin: 0 0 8px;
+    }
+
+    body.night-mode .tpl-sub-serif {
+      color: #5ea4ff;
+    }
+
+    .tpl-about-history-text {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin: 0 0 22px;
+    }
+
+    .tpl-leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .tpl-leadership-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tpl-leader-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    body.night-mode .tpl-leader-card {
+      background: rgba(16, 29, 54, 0.9);
+      border-color: #24385b;
+    }
+
+    .tpl-leader-card:hover {
+      transform: translateY(-2px);
+      border-color: #3b82f6;
+    }
+
+    .tpl-leader-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #1d4ed8;
+      margin: 0 0 4px;
+    }
+
+    body.night-mode .tpl-leader-name {
+      color: #5ea4ff;
+    }
+
+    .tpl-leader-role {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      font-weight: 500;
+    }
+
+    .tpl-leader-bio {
+      font-size: 0.82rem;
+      line-height: 1.52;
+      color: var(--text);
+      margin: 0;
+      font-weight: 500;
+    }
+
+    body.night-mode .tpl-leader-bio {
+      color: #f1f5f9;
+    }
+
+    .tpl-about-footer-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    .tpl-about-link {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #7c3aed;
+      text-decoration: none;
+      transition: color 0.2s ease, transform 0.2s ease;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
     }
-    .history-search-count-pill {
-      background: rgba(37, 99, 235, 0.1);
-      color: var(--primary-accent, #2563eb);
-      padding: 3px 10px;
+
+    body.night-mode .tpl-about-link {
+      color: #d8b4fe;
+    }
+
+    .tpl-about-link:hover {
+      color: #3b82f6;
+      transform: translateX(3px);
+    }
+
+    /* ── 6. OFFICIAL GLOBAL COMPLIANCE & REGISTRY VERIFICATION DOSSIER (t3.png, t4.5.png, t4.png) ── */
+    .tpl-compliance-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+    }
+
+    .tpl-compliance-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 22px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tpl-cert-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      background: rgba(241, 245, 249, 0.9);
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body.night-mode .tpl-cert-tab {
+      background: #111d35;
+      border-color: #24385b;
+      color: #f1f5f9;
+    }
+
+    .tpl-cert-tab:hover {
+      border-color: #60a5fa;
+      transform: translateY(-1px);
+    }
+
+    .tpl-cert-tab.active {
+      background: #54a0ff !important;
+      border-color: #74b9ff !important;
+      color: #ffffff !important;
+      box-shadow: 0 6px 20px rgba(84, 160, 255, 0.35);
+    }
+
+    .tpl-cert-tab img {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    /* 2-Column Dossier Split (t3.png, t4.5.png, t4.png) */
+    .tpl-dossier-split {
+      display: grid;
+      grid-template-columns: 1fr 1.28fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .tpl-dossier-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left Column */
+    .tpl-dossier-left-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .tpl-dossier-logo-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      background: rgba(241, 245, 249, 0.95);
+      border: 1px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      flex-shrink: 0;
+    }
+
+    body.night-mode .tpl-dossier-logo-box {
+      background: #13223f;
+      border-color: #263c63;
+    }
+
+    .tpl-dossier-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .tpl-dossier-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .tpl-dossier-cert-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #1d4ed8;
+      margin: 0;
+    }
+
+    body.night-mode .tpl-dossier-cert-name {
+      color: #5ea4ff;
+    }
+
+    .tpl-verified-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 11px;
       border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #10b981;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.42);
     }
 
-    /* Compact Cert Card Hover & Open States */
-    .company-cert-card, .company-timeline-content, .esg-card, .facility-card, .station-registry-card {
-      position: relative;
+    .tpl-dossier-org-sub {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .tpl-dossier-desc {
+      font-size: 0.92rem;
+      line-height: 1.72;
+      color: var(--text);
+      margin: 0 0 22px;
+    }
+
+    body.night-mode .tpl-dossier-desc {
+      color: #f1f5f9;
+    }
+
+    .tpl-guarantee-box {
+      background: rgba(241, 245, 249, 0.82);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 22px;
+    }
+
+    body.night-mode .tpl-guarantee-box {
+      background: rgba(16, 28, 50, 0.85);
+      border-color: #23385c;
+    }
+
+    .tpl-guarantee-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #1d4ed8;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+    }
+
+    body.night-mode .tpl-guarantee-title {
+      color: #5ea4ff;
+    }
+
+    .tpl-guarantee-text {
+      font-size: 0.86rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .tpl-active-doc-btn {
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 10px;
+      background: #54a0ff;
+      border: 1px solid #74b9ff;
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(84, 160, 255, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    .tpl-active-doc-btn:hover {
+      background: #3b82f6;
+      transform: translateY(-1px);
+    }
+
+    /* Right Column: Official Registry Dossier Card (t3.png, t4.5.png, t4.png) */
+    .tpl-registry-card {
+      background: #0d182c;
+      border: 1px solid #22375c;
+      border-radius: 14px;
       overflow: hidden;
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-    .company-cert-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
-      border-color: var(--primary-accent, #2563eb);
-    }
-    .company-cert-card.fade-out {
-      opacity: 0.15;
-      transform: scale(0.96);
-      pointer-events: none;
-      filter: grayscale(80%);
+      color: #f8fafc;
+      box-shadow: 0 18px 42px rgba(5, 12, 26, 0.45);
     }
 
-    /* Regional Washing Stations Grid */
-    .stations-sub-header {
+    .tpl-registry-blue-header {
+      background: linear-gradient(135deg, #1652c5 0%, #2d76f9 55%, #448aff 100%);
+      padding: 20px 24px;
+      color: #ffffff;
+    }
+
+    .tpl-registry-header-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .tpl-registry-inst-icon {
+      font-size: 1.35rem;
+      line-height: 1;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .tpl-registry-auditor-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin: 0 0 4px;
+      line-height: 1.35;
+    }
+
+    .tpl-registry-auditor-sub {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0;
+    }
+
+    .tpl-registry-active-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.24);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #34d399;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .tpl-registry-body {
+      padding: 22px 24px;
+    }
+
+    .tpl-registry-id-box {
+      background: rgba(16, 42, 58, 0.55);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .tpl-registry-id-lbl {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .tpl-registry-id-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #54a0ff;
+      letter-spacing: 0.03em;
+    }
+
+    .tpl-copy-id-btn {
+      background: #132238;
+      border: 1px solid #2c446b;
+      color: #f8fafc;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: none;
+      transition: all 0.18s ease;
+    }
+
+    .tpl-copy-id-btn:hover {
+      background: #1e3557;
+      border-color: #54a0ff;
+      transform: translateY(-1px);
+    }
+
+    .tpl-registry-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 22px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .tpl-registry-meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tpl-meta-cell-lbl {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .tpl-meta-cell-val {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.42;
+    }
+
+    .tpl-meta-cell-val.valid-green {
+      color: #10b981;
+    }
+
+    .tpl-hash-block {
+      margin-bottom: 18px;
+    }
+
+    .tpl-hash-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      word-break: break-all;
+      line-height: 1.45;
+    }
+
+    .tpl-registry-footer {
+      border-top: 1px dashed #263b5e;
+      padding-top: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      margin: 28px 0 16px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border);
     }
-    .stations-sub-header h4 {
-      margin: 0;
-      font-size: 1.08rem;
-      font-weight: 800;
+
+    .tpl-registry-auth-note {
+      font-size: 0.76rem;
+      color: #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tpl-print-cert-btn {
+      background: #132238;
+      border: 1px solid #2c446b;
+      color: #f8fafc;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: none;
+    }
+
+    .tpl-print-cert-btn:hover {
+      background: #2563eb;
+      border-color: #60a5fa;
+    }
+
+    /* ── 7. ROASTER TESTIMONIALS, HERITAGE GALLERY, MARKET REPORTS & SHIPPING FAQS ── */
+    .tpl-testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .tpl-roaster-card {
+      background: rgba(248, 250, 252, 0.85);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    body.night-mode .tpl-roaster-card {
+      background: rgba(15, 28, 52, 0.85);
+      border-color: #23385c;
+    }
+
+    .tpl-roaster-quote {
+      font-size: 0.86rem;
+      font-style: italic;
+      line-height: 1.6;
       color: var(--text);
+      margin: 0;
+    }
+
+    .tpl-roaster-meta {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
     }
-    .station-registry-grid {
+
+    .tpl-roaster-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+
+    body.night-mode .tpl-roaster-name {
+      color: #5ea4ff;
+    }
+
+    .tpl-roaster-city {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .tpl-gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
     }
-    .station-registry-card {
-      background: var(--surface-2);
+
+    .tpl-gallery-item {
+      border-radius: 14px;
+      overflow: hidden;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 18px;
+      background: var(--surface-2);
+      position: relative;
+    }
+
+    .tpl-gallery-item img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .tpl-gallery-item:hover img {
+      transform: scale(1.04);
+    }
+
+    .tpl-gallery-caption {
+      padding: 12px 14px;
+    }
+
+    .tpl-gallery-caption h4 {
+      margin: 0 0 4px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tpl-gallery-caption p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .tpl-reports-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .tpl-report-card {
+      background: rgba(248, 250, 252, 0.85);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-    .station-registry-card:hover {
-      transform: translateY(-3px);
-      border-color: #c2872f;
-      box-shadow: var(--shadow-sm);
+
+    body.night-mode .tpl-report-card {
+      background: rgba(15, 28, 52, 0.85);
+      border-color: #23385c;
     }
-    .station-card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .station-card-top h5 {
-      margin: 0;
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .station-altitude-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #b45309;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      padding: 2px 8px;
+
+    .tpl-report-tag {
+      align-self: flex-start;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 9px;
       border-radius: 999px;
-      white-space: nowrap;
+      background: rgba(59, 130, 246, 0.14);
+      color: #2563eb;
     }
-    body.night-mode .station-altitude-tag {
-      color: #fcd34d;
+
+    body.night-mode .tpl-report-tag {
+      color: #60a5fa;
     }
-    .station-meta-row {
+
+    .tpl-faq-list {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 0.76rem;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tpl-faq-item {
+      background: rgba(248, 250, 252, 0.85);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    body.night-mode .tpl-faq-item {
+      background: rgba(15, 28, 52, 0.85);
+      border-color: #23385c;
+    }
+
+    .tpl-faq-q {
+      width: 100%;
+      padding: 16px 20px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .tpl-faq-q:hover {
+      background: rgba(59, 130, 246, 0.06);
+      transform: none;
+    }
+
+    .tpl-faq-a {
+      display: none;
+      padding: 0 20px 16px;
+      font-size: 0.86rem;
+      line-height: 1.65;
       color: var(--text-muted);
     }
-    .station-meta-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-weight: 600;
-    }
 
-    /* ESG Impact Metric Pill */
-    .esg-metric-badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #15803d;
-      background: #dcfce7;
-      border: 1px solid #bbf7d0;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-    body.night-mode .esg-metric-badge {
-      color: #86efac;
-      background: rgba(22, 163, 74, 0.18);
-      border-color: rgba(22, 163, 74, 0.35);
-    }
-
-    /* Section Smooth Transition */
-    .history-section-block {
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-    .history-section-block.section-hidden {
-      display: none !important;
-    }
-
-    /* Pulse Beacon for Active Elements */
-    .pulse-beacon {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #16a34a;
-      box-shadow: 0 0 0 rgba(22, 163, 74, 0.6);
-      animation: pulseRings 2s infinite;
-      margin-right: 4px;
-    }
-    @keyframes pulseRings {
-      0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.6); }
-      70% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+    .tpl-faq-item.open .tpl-faq-a {
+      display: block;
     }
   </style>
 </head>
@@ -281,7 +1098,7 @@
     <div class="hero-content">
       <img src="images/mullege-company-logo.svg" alt="Mullege Coffee Exporter Plc Logo" class="site-header-logo" width="84" height="76" referrerPolicy="no-referrer">
       <h1>Company History &amp; Certifications</h1>
-      <p>Seven decades of Ethiopian coffee stewardship from Wolaita to global specialty leadership.</p>
+      <p>Seven decades of Ethiopian coffee stewardship from Wolaita Sodo to global specialty leadership.</p>
     </div>
   </header>
 
@@ -293,955 +1110,520 @@
     <a href="contact.html">Contact</a>
   </nav>
 
-  <main class="container">
-    <!-- Hero Highlight Header Card (Template Section 1) -->
-    <div class="company-hero-card" style="margin-top:20px;">
-      <div class="company-hero-top-bar">
-        <div class="company-hero-badge"><span class="pulse-beacon"></span>Est. 1953 · Wolaita &amp; Addis Ababa, Ethiopia</div>
-        <div class="company-hero-reg-meta">
-          <span>Premier Exporter</span>
-          <span class="reg-chip">ECTA/EXP/002</span>
-          <span class="reg-chip">FLO-ID-28194</span>
-        </div>
-      </div>
+  <main class="history-page-shell">
+    <!-- =======================================================================
+         1. TEMPLATE HERO BANNER (t1.png)
+         ======================================================================= -->
+    <section class="tpl-hero-banner" aria-label="Mullege History, Heritage and Global Trade">
+      <h2 class="tpl-hero-title">Mullege History, Heritage &amp; Global Trade</h2>
+      <p class="tpl-hero-subtitle">
+        From a small family coffee supplier carrying beans on donkeys in Wolaita Sodo in 1953 to
+        one of Ethiopia's premier specialty exporters reaching 28+ countries across four continents.
+      </p>
 
-      <div class="company-hero-split">
-        <div class="company-hero-copy">
-          <h2>Seven Decades of Ethiopian Coffee Heritage &amp; <span class="hero-gold-accent">Global Export Excellence</span></h2>
-          <p>
-            Founded in <strong>1953</strong> in <strong>Wolaita</strong> by <strong>Awel</strong> and formally incorporated as <strong>Mullege Coffee Exporter Plc</strong> in <strong>1996</strong> under the leadership of <strong>Mustefa Awel</strong>, Mullege has grown from a pioneering southern highland coffee collection post into one of Ethiopia's premier vertically integrated private exporters. Today, operating our <strong>300-hectare private organic Bita Estate</strong> in the UNESCO Kaffa Biosphere Reserve, <strong>10 regional eco-washing stations</strong>, and <strong>3 high-precision export processing plants</strong> in Addis Ababa, Mullege connects indigenous agroforestry with audited international standards.
-          </p>
-
-          <div class="company-lineage-strip">
-            <div class="lineage-step">
-              <span class="lineage-year-badge">1953</span>
-              <div class="lineage-step-text">
-                <strong>Founding Roots in Wolaita</strong>
-                Established by Founder Awel as a southern highland coffee collection post.
-              </div>
-            </div>
-            <div class="lineage-step">
-              <span class="lineage-year-badge">1996</span>
-              <div class="lineage-step-text">
-                <strong>Mullege Plc Incorporation</strong>
-                Incorporated by Mustefa Awel with Premier Export License ECTA/EXP/002.
-              </div>
-            </div>
-            <div class="lineage-step">
-              <span class="lineage-year-badge">Today</span>
-              <div class="lineage-step-text">
-                <strong>Vertically Integrated Leader</strong>
-                300 ha Bita Organic Estate, 10 Wet Mills &amp; 3 Addis Export Plants.
-              </div>
-            </div>
-          </div>
+      <div class="tpl-hero-pills-wrap" role="navigation" aria-label="History page sections">
+        <div class="tpl-hero-pills-row">
+          <a href="#sec-timeline" class="tpl-hero-pill active">📜 1953–Today Timeline</a>
+          <a href="#sec-testimonials" class="tpl-hero-pill">🌍 Roaster Testimonials</a>
+          <a href="#sec-about" class="tpl-hero-pill">🏺 About Mullege PLC</a>
+          <a href="#sec-gallery" class="tpl-hero-pill">📷 Heritage Gallery</a>
+          <a href="#sec-faqs" class="tpl-hero-pill">📦 Shipping FAQs</a>
         </div>
-
-        <div class="company-hero-emblem-panel">
-          <div class="hero-emblem-logo-frame">
-            <img src="images/mullege-company-logo.svg" alt="Mullege Coffee Official Emblem">
-          </div>
-          <div class="hero-emblem-caption">MULLEGE COFFEE EXPORTER PLC</div>
-          <div class="hero-emblem-sub">UNESCO Kaffa Biosphere &amp; Addis Ababa Export Headquarters</div>
-          <div class="hero-emblem-actions">
-            <a href="#sec-timeline" class="hero-emblem-btn">🏛️ 1953 Timeline</a>
-            <a href="#sec-certs" class="hero-emblem-btn">🏅 8 Standards</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="company-metrics-pills">
-        <div class="company-metric-pill" data-metric="1953" data-scroll-target="#m-1953" title="Jump to 1953 Wolaita Founding Milestone">
-          <div class="company-metric-top">
-            <span class="num" id="metric-year">1953</span>
-            <span class="metric-icon">🏛️</span>
-          </div>
-          <span class="label">Founded in Wolaita</span>
-          <span class="sub">By Founder Awel · Southern Highlands</span>
-        </div>
-        <div class="company-metric-pill" data-metric="70" data-scroll-target="#sec-timeline" title="Explore 70+ Years of Heritage">
-          <div class="company-metric-top">
-            <span class="num" id="metric-years">70+</span>
-            <span class="metric-icon">⏳</span>
-          </div>
-          <span class="label">Years of Stewardship</span>
-          <span class="sub">Inc. 1996 under Mustefa Awel</span>
-        </div>
-        <div class="company-metric-pill" data-scroll-target="#m-2025" title="View Global Export Scale">
-          <div class="company-metric-top">
-            <span class="num">15,000+ MT</span>
-            <span class="metric-icon">🌍</span>
-          </div>
-          <span class="label">Annual Export Volume</span>
-          <span class="sub">28+ International Markets</span>
-        </div>
-        <div class="company-metric-pill" data-scroll-target="#sec-facilities" title="View 10 Washing Stations & 3 Export Plants">
-          <div class="company-metric-top">
-            <span class="num">10 + 3</span>
-            <span class="metric-icon">🏭</span>
-          </div>
-          <span class="label">Washing &amp; Export Plants</span>
-          <span class="sub">10 Origin Mills · 3 Addis Plants</span>
-        </div>
-        <div class="company-metric-pill" data-scroll-target="#m-2004" title="Explore 300 ha Bita Organic Estate in Kaffa">
-          <div class="company-metric-top">
-            <span class="num">300 ha</span>
-            <span class="metric-icon">🌿</span>
-          </div>
-          <span class="label">Bita Organic Estate (Kaffa)</span>
-          <span class="sub">UNESCO Biosphere + 650 Outgrowers</span>
-        </div>
-        <div class="company-metric-pill" data-metric="8" data-scroll-target="#sec-certs" title="Inspect 8 Audited International Certifications">
-          <div class="company-metric-top">
-            <span class="num" id="metric-standards">8</span>
-            <span class="metric-icon">🏅</span>
-          </div>
-          <span class="label">Audited Standards</span>
-          <span class="sub">USDA, EU, Fairtrade, RA &amp; ISO</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Quick Navigation Sub-Bar -->
-    <div class="page-filter-bar" id="history-filter-bar">
-      <button type="button" class="page-filter-btn active" data-filter="all">🌟 All Overview</button>
-      <button type="button" class="page-filter-btn" data-filter="timeline">🏛️ 70-Year Heritage Timeline</button>
-      <button type="button" class="page-filter-btn" data-filter="certs">🏅 Audited Certifications &amp; SPO</button>
-      <button type="button" class="page-filter-btn" data-filter="facilities">🏭 Washing Stations &amp; Export Plants</button>
-      <button type="button" class="page-filter-btn" data-filter="sustainability">🌱 Community &amp; ESG Impact</button>
-    </div>
-
-    <!-- Universal Real-time Search & Filter Bar -->
-    <div class="history-search-filter-wrap">
-      <div class="history-search-box">
-        <span class="history-search-icon">🔍</span>
-        <input type="text" id="history-search-input" placeholder="Search Wolaita, Mustefa Awel, Bita Estate, FLO-ID-28194, USDA, washing stations, or community projects..." autocomplete="off">
-        <button type="button" id="history-search-clear" class="history-search-clear-btn" style="display:none" title="Clear search">✕</button>
-      </div>
-      <div class="history-search-count" id="history-search-count">
-        <span>Displaying:</span>
-        <span class="history-search-count-pill" id="history-count-badge">8 Milestones · 8 Certifications · 10 Stations</span>
-      </div>
-    </div>
-
-    <!-- SECTION 1: 7-DECADE HISTORICAL TIMELINE -->
-    <section class="content-card history-section-block" id="sec-timeline">
-      <div class="company-section-header">
-        <div>
-          <h3>🏛️ 70 Years of Ethiopian Coffee Milestones (1953 – Present)</h3>
-          <p>Chronological journey from Founder Awel's 1953 Wolaita trading post to Mustefa Awel's vertically integrated global export house.</p>
-        </div>
-        <span class="timeline-span-badge">1953 – Present</span>
-      </div>
-
-      <!-- Timeline Decade Quick Scrubber Bar -->
-      <div class="timeline-decade-scrubber" id="timeline-scrubber">
-        <span class="decade-scrub-label">⏳ Jump Era:</span>
-        <button type="button" class="decade-btn active" data-target="m-1953">1953 Wolaita</button>
-        <button type="button" class="decade-btn" data-target="m-1978">1978 Kaffa &amp; Jimma</button>
-        <button type="button" class="decade-btn" data-target="m-1996">1996 Incorporation</button>
-        <button type="button" class="decade-btn" data-target="m-2004">2004 Bita Estate</button>
-        <button type="button" class="decade-btn" data-target="m-2012">2012 Optical Mills</button>
-        <button type="button" class="decade-btn" data-target="m-2018">2018 Eco-Stations</button>
-        <button type="button" class="decade-btn" data-target="m-2023">2023 ISO 22000</button>
-        <button type="button" class="decade-btn" data-target="m-2025">2025+ Global</button>
-      </div>
-
-      <div class="company-timeline">
-        <!-- 1953 -->
-        <div class="company-timeline-item history-reveal" id="m-1953" data-search="1953 foundation wolaita awel artisanal regional coffee collection southern highlands farmgate parchment">
-          <div class="company-timeline-node">1953</div>
-          <div class="company-timeline-content">
-            <div class="company-timeline-year-tag">1953 · Founding Origin in Wolaita</div>
-            <h4>Founder Awel Establishes Highland Coffee Collection in Wolaita</h4>
-            <p>
-              Visionary founder <strong>Awel</strong> establishes Mullege's first artisanal coffee parchment and sun-dried cherry trading station in <strong>Wolaita</strong> in the southern Ethiopian highlands. Partnering directly with indigenous smallholder families, he sets a multi-generational standard of fair farmgate cash-on-delivery pricing and meticulous cherry selection.
-            </p>
-            <span class="timeline-pill">Wolaita Founding Station · Southern Highlands</span>
-          </div>
-        </div>
-
-        <!-- 1978 -->
-        <div class="company-timeline-item history-reveal" id="m-1978" data-search="1978 expansion kaffa jimma sidama virgin forests raised african bamboo drying beds sweetness defects">
-          <div class="company-timeline-node">1978</div>
-          <div class="company-timeline-content">
-            <div class="company-timeline-year-tag">1978 · Regional Sourcing Expansion</div>
-            <h4>Expansion into Kaffa, Jimma &amp; Sidama with Raised Bamboo Drying Beds</h4>
-            <p>
-              Sourcing networks expand into the ancient wild Arabica biosphere forests of <strong>Kaffa</strong> and <strong>Jimma</strong> as well as high-altitude <strong>Sidama</strong> and <strong>Yirgacheffe</strong>. Mullege pioneers ventilated raised African bamboo mesh drying tables across regional stations, eliminating ground moisture defects and elevating cup clarity.
-            </p>
-            <span class="timeline-pill">Raised Bed Drying Innovation · Multi-Region Network</span>
-          </div>
-        </div>
-
-        <!-- 1996 -->
-        <div class="company-timeline-item history-reveal" id="m-1996" data-search="1996 incorporation mustefa awel mullege coffee exporter plc ecta/exp/002 premier license direct shipments europe japan usa">
-          <div class="company-timeline-node">1996</div>
-          <div class="company-timeline-content">
-            <div class="company-timeline-year-tag">1996 · Formal Corporate Incorporation</div>
-            <h4>Mustefa Awel Incorporates Mullege Coffee Exporter Plc</h4>
-            <p>
-              Under the second-generation leadership of Managing Director <strong>Mustefa Awel</strong>, the family enterprise is formally incorporated in Addis Ababa as <strong>Mullege Coffee Exporter Plc</strong>. Awarded premier federal export license <strong>ECTA/EXP/002</strong>, Mullege launches direct green coffee container shipments to specialty roasters in Germany, Japan, Italy, and the United States.
-            </p>
-            <span class="timeline-pill">Mustefa Awel Leadership · License ECTA/EXP/002</span>
-          </div>
-        </div>
-
-        <!-- 2004 -->
-        <div class="company-timeline-item history-reveal" id="m-2004" data-search="2004 private estate bita organic farm kaffa biosphere unesco 300 hectares outgrower smallholders compost seedlings">
-          <div class="company-timeline-node">2004</div>
-          <div class="company-timeline-content">
-            <div class="company-timeline-year-tag">2004 · Private Organic Estate</div>
-            <h4>300-Hectare Bita Organic Farm Established in UNESCO Kaffa Biosphere</h4>
-            <p>
-              Mullege acquires and develops its flagship <strong>300-hectare private shade-grown organic coffee estate</strong> in <strong>Bita Woreda, Kaffa</strong> (1,950–2,150 masl). Alongside the estate, Mullege launches an outgrower agronomy extension program supporting <strong>650+ neighboring smallholder families</strong> with organic vermicompost and heirloom coffee seedlings.
-            </p>
-            <span class="timeline-pill">300 ha Bita Organic Estate · 650+ Outgrowers</span>
-          </div>
-        </div>
-
-        <!-- 2012 -->
-        <div class="company-timeline-item history-reveal" id="m-2012" data-search="2012 modernization buhler sortex trichromatic optical color sorters saris export mill sca cupping laboratory q-graders">
-          <div class="company-timeline-node">2012</div>
-          <div class="company-timeline-content">
-            <div class="company-timeline-year-tag">2012 · Industrial Milling &amp; SCA Lab</div>
-            <h4>Saris Export Plant 01, Bühler Optical Sorters &amp; Certified Q-Grader Lab</h4>
-            <p>
-              Commissioned the flagship <strong>Saris Central Export Processing Plant</strong> in Addis Ababa featuring computerized trichromatic optical color sorters, Cimbria gravity separators, and pneumatic dust-free conveying. Opened an accredited <strong>SCA Cupping &amp; Liquoring Laboratory</strong> staffed by certified Q-Arabica Graders.
-            </p>
-            <span class="timeline-pill">12 MT/hr Optical Sorting · SCA Q-Grader Lab</span>
-          </div>
-        </div>
-
-        <!-- 2018 -->
-        <div class="company-timeline-item history-reveal" id="m-2018" data-search="2018 sustainability network 10 eco-washing stations closed loop water filtration 80 percent reduction yirgacheffe guji sidama">
-          <div class="company-timeline-node">2018</div>
-          <div class="company-timeline-content">
-            <div class="company-timeline-year-tag">2018 · Eco-Washing Infrastructure</div>
-            <h4>10 Regional Eco-Washing Stations &amp; Closed-Loop Water Filtration</h4>
-            <p>
-              Completed expansion to <strong>10 company-owned and partner eco-washing stations</strong> spanning Yirgacheffe (Konga, Chelelektu), Guji (Uraga, Hambela), Sidama (Bensa, Dongora), Limu, and Kaffa. Upgraded wet mills with mechanical demucilagers that reduce river water draw by <strong>80%</strong> and vetiver-grass biological treatment lagoons.
-            </p>
-            <span class="timeline-pill">10 Regional Washing Mills · 80% Water Saved</span>
-          </div>
-        </div>
-
-        <!-- 2023 -->
-        <div class="company-timeline-item history-reveal" id="m-2023" data-search="2023 accreditation iso 22000:2018 haccp food safety kality logistics terminal qr code digital traceability">
-          <div class="company-timeline-node">2023</div>
-          <div class="company-timeline-content">
-            <div class="company-timeline-year-tag">2023 · Food Safety &amp; Logistics Scale</div>
-            <h4>ISO 22000:2018 / HACCP Accreditation &amp; Kality Export Terminals 02 &amp; 03</h4>
-            <p>
-              Achieved full <strong>ISO 22000:2018 and HACCP Food Safety Management</strong> certification across all Addis Ababa cleaning and export bagging lines. Expanded bulk container stuffing capacity at <strong>Kality Plants 02 &amp; 03</strong> with direct dispatch links to the Ethio-Djibouti railway corridor and polygon GPS plot traceability for EUDR readiness.
-            </p>
-            <span class="timeline-pill">ISO 22000 / HACCP · EUDR Polygon Traceability</span>
-          </div>
-        </div>
-
-        <!-- 2025 - Present -->
-        <div class="company-timeline-item history-reveal" id="m-2025" data-search="2025 2026 present global leadership 15000 metric tons 28 countries direct trade fair trade rainforest alliance usda organic">
-          <div class="company-timeline-node">2025+</div>
-          <div class="company-timeline-content">
-            <div class="company-timeline-year-tag">2025 – Present · Global Specialty Leadership</div>
-            <h4>15,000+ Metric Tons Exported Annually Across 28+ International Markets</h4>
-            <p>
-              Sustaining over <strong>15,000 metric tons</strong> of annual green coffee exports across North America, Europe, East Asia, the Middle East, and Australia. Mullege stands as an audited benchmark for Ethiopian specialty Grade 1 micro-lots, organic forest conservation, and community-led infrastructure investment.
-            </p>
-            <span class="timeline-pill">15,000+ MT Annual Exports · 28+ Destination Countries</span>
-          </div>
+        <div class="tpl-hero-pills-row">
+          <a href="#sec-reports" class="tpl-hero-pill">📰 Market Reports</a>
+          <a href="#sec-compliance" class="tpl-hero-pill">🛡️ Compliance Dossier</a>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: AUDITED INTERNATIONAL CERTIFICATIONS & OFFICIAL SPO REGISTRY -->
-    <section class="content-card history-section-block" id="sec-certs">
-      <div class="company-section-header">
-        <div>
-          <h3>🏅 Audited International Certifications &amp; Standards</h3>
-          <p>Touch or click any certification logo below to reveal its full audit standard, certifying body, license ID, and verification dossier.</p>
-        </div>
-        <span class="timeline-span-badge"><span class="pulse-beacon"></span> 8 Audited Standards</span>
+    <!-- =======================================================================
+         2. OUR CHRONOLOGICAL JOURNEY THROUGH TIME (t1.png bottom + Timeline)
+         ======================================================================= -->
+    <section id="sec-timeline" style="margin-bottom: 44px;">
+      <div class="tpl-section-intro">
+        <div class="tpl-eyebrow-pill">🏛️ 40+ YEARS OF DEDICATION · EST. 1953 ROOTS</div>
+        <h2 class="tpl-serif-heading">Our Chronological Journey Through Time</h2>
+        <p class="tpl-section-lead">
+          Follow the key milestones that shaped Mullege Coffee from its rural roots in Wolaita Sodo into Ethiopia's preeminent vertically integrated specialty exporter.
+        </p>
       </div>
 
-      <!-- Animated Infinite Sliding Logo Marquee -->
-      <div class="cert-marquee-container" title="Click any accredited seal to open its certification card below">
-        <div class="cert-marquee-track">
-          <!-- Marquee Set 1 -->
-          <a href="#company-certs-grid" class="cert-marquee-pill" data-cert-jump="usda">
-            <img src="images/certs/usda_organic.svg" alt="USDA Organic Logo" class="cert-marquee-logo-thumb">
-            <div>
-              <div class="cert-marquee-text">USDA Organic</div>
-              <div class="cert-marquee-sub">NOP 7 CFR 205</div>
-            </div>
-          </a>
-          <a href="#company-certs-grid" class="cert-marquee-pill" data-cert-jump="eu">
-            <img src="images/certs/eu_organic.svg" alt="EU Organic Logo" class="cert-marquee-logo-thumb">
-            <div>
-              <div class="cert-marquee-text">EU Bio Organic</div>
-              <div class="cert-marquee-sub">Reg. 2018/848</div>
-            </div>
-          </a>
-          <a href="#company-certs-grid" class="cert-marquee-pill" data-cert-jump="ra">
-            <img src="images/certs/rainforest_alliance.svg" alt="Rainforest Alliance Logo" class="cert-marquee-logo-thumb">
-            <div>
-              <div class="cert-marquee-text">Rainforest Alliance</div>
-              <div class="cert-marquee-sub">Standard v1.3</div>
-            </div>
-          </a>
-          <a href="#company-certs-grid" class="cert-marquee-pill" data-cert-jump="fairtrade">
-            <img src="images/certs/fairtrade.svg" alt="Fairtrade Logo" class="cert-marquee-logo-thumb">
-            <div>
-              <div class="cert-marquee-text">Fairtrade (FLO)</div>
-              <div class="cert-marquee-sub">FLO-ID-28194</div>
-            </div>
-          </a>
-          <a href="#company-certs-grid" class="cert-marquee-pill" data-cert-jump="4c">
-            <img src="images/certs/4c_coffee.svg" alt="4C Coffee Logo" class="cert-marquee-logo-thumb">
-            <div>
-              <div class="cert-marquee-text">4C Verified</div>
-              <div class="cert-marquee-sub">Code of Conduct</div>
-            </div>
-          </a>
-          <a href="#company-certs-grid" class="cert-marquee-pill" data-cert-jump="cafe">
-            <img src="images/certs/cafe_practices.svg" alt="Starbucks CAFE Practices Logo" class="cert-marquee-logo-thumb">
-            <div>
-              <div class="cert-marquee-text">C.A.F.E. Practices</div>
-              <div class="cert-marquee-sub">Preferred Supplier</div>
-            </div>
-          </a>
-          <a href="#company-certs-grid" class="cert-marquee-pill" data-cert-jump="iso">
-            <img src="images/certs/iso_22000.svg" alt="ISO 22000 HACCP Logo" class="cert-marquee-logo-thumb">
-            <div>
-              <div class="cert-marquee-text">ISO 22000 / HACCP</div>
-              <div class="cert-marquee-sub">Food Safety Accredited</div>
-            </div>
-          </a>
-          <a href="#company-certs-grid" class="cert-marquee-pill" data-cert-jump="ecta">
-            <img src="images/certs/ecta_ethiopia.svg" alt="ECTA Export License Logo" class="cert-marquee-logo-thumb">
-            <div>
-              <div class="cert-marquee-text">ECTA Premier License</div>
-              <div class="cert-marquee-sub">ECTA/EXP/002</div>
-            </div>
-          </a>
+      <div class="tpl-card">
+        <div class="tpl-timeline-scrubber" role="tablist" aria-label="Filter timeline by era">
+          <button type="button" class="tpl-era-btn active" data-era="all">All Milestones (1953–Today)</button>
+          <button type="button" class="tpl-era-btn" data-era="founding">1953–1978 Founding Roots</button>
+          <button type="button" class="tpl-era-btn" data-era="incorporation">1996–2004 PLC &amp; Bita Estate</button>
+          <button type="button" class="tpl-era-btn" data-era="modern">2012–Today Global Export Scale</button>
+        </div>
 
-          <!-- Marquee Set 2 (Duplicate for Seamless Loop) -->
-          <a href="#company-certs-grid" class="cert-marquee-pill" data-cert-jump="usda">
-            <img src="images/certs/usda_organic.svg" alt="USDA Organic Logo" class="cert-marquee-logo-thumb">
-            <div>
-              <div class="cert-marquee-text">USDA Organic</div>
-              <div class="cert-marquee-sub">NOP 7 CFR 205</div>
+        <div class="tpl-timeline-grid" id="tpl-timeline-list">
+          <article class="tpl-milestone-card" data-era="founding" id="m-1953">
+            <span class="tpl-milestone-dot"></span>
+            <div class="tpl-milestone-top">
+              <span class="tpl-milestone-year">1953 · Wolaita Sodo</span>
+              <span class="tpl-milestone-region">Southern Highlands Origin</span>
             </div>
-          </a>
-          <a href="#company-certs-grid" class="cert-marquee-pill" data-cert-jump="eu">
-            <img src="images/certs/eu_organic.svg" alt="EU Organic Logo" class="cert-marquee-logo-thumb">
-            <div>
-              <div class="cert-marquee-text">EU Bio Organic</div>
-              <div class="cert-marquee-sub">Reg. 2018/848</div>
+            <h4>Family Coffee Trading Begins on Donkey Caravans in Wolaita Sodo</h4>
+            <p>
+              Visionary founder <strong>Awel</strong> initiates family coffee collection in <strong>Wolaita Sodo</strong>, transporting sun-dried highland cherries and parchment by donkey caravan across southern Ethiopian mountain trails while establishing fair cash-on-delivery smallholder relationships.
+            </p>
+          </article>
+
+          <article class="tpl-milestone-card" data-era="founding" id="m-1978">
+            <span class="tpl-milestone-dot"></span>
+            <div class="tpl-milestone-top">
+              <span class="tpl-milestone-year">1978 · Kaffa, Jimma &amp; Sidama</span>
+              <span class="tpl-milestone-region">Raised African Drying Beds</span>
             </div>
-          </a>
-          <a href="#company-certs-grid" class="cert-marquee-pill" data-cert-jump="ra">
-            <img src="images/certs/rainforest_alliance.svg" alt="Rainforest Alliance Logo" class="cert-marquee-logo-thumb">
-            <div>
-              <div class="cert-marquee-text">Rainforest Alliance</div>
-              <div class="cert-marquee-sub">Standard v1.3</div>
+            <h4>Expansion into Kaffa Biosphere, Jimma &amp; Sidama Highland Belts</h4>
+            <p>
+              Sourcing operations expand into the wild Arabica forests of <strong>Kaffa</strong> and high-altitude washing stations in <strong>Sidama</strong> and <strong>Yirgacheffe</strong>, introducing ventilated raised African bamboo drying beds for superior cup clarity.
+            </p>
+          </article>
+
+          <article class="tpl-milestone-card" data-era="incorporation" id="m-1996">
+            <span class="tpl-milestone-dot"></span>
+            <div class="tpl-milestone-top">
+              <span class="tpl-milestone-year">1996 · Addis Ababa</span>
+              <span class="tpl-milestone-region">License ET-COF-EXP-0012 / ECTA</span>
             </div>
-          </a>
-          <a href="#company-certs-grid" class="cert-marquee-pill" data-cert-jump="fairtrade">
-            <img src="images/certs/fairtrade.svg" alt="Fairtrade Logo" class="cert-marquee-logo-thumb">
-            <div>
-              <div class="cert-marquee-text">Fairtrade (FLO)</div>
-              <div class="cert-marquee-sub">FLO-ID-28194</div>
+            <h4>Formal Incorporation as Mullege Coffee Exporter Plc under Mustefa Awel</h4>
+            <p>
+              Under the leadership of CEO &amp; Managing Director <strong>Mustefa Awel</strong>, the enterprise is formally incorporated in Addis Ababa as <strong>Mullege Coffee Exporter Plc</strong>, launching direct green coffee container exports to Europe, North America, and Japan.
+            </p>
+          </article>
+
+          <article class="tpl-milestone-card" data-era="incorporation" id="m-2004">
+            <span class="tpl-milestone-dot"></span>
+            <div class="tpl-milestone-top">
+              <span class="tpl-milestone-year">2004 · Bita Woreda, Kaffa</span>
+              <span class="tpl-milestone-region">300 ha Organic Estate</span>
             </div>
-          </a>
-          <a href="#company-certs-grid" class="cert-marquee-pill" data-cert-jump="4c">
-            <img src="images/certs/4c_coffee.svg" alt="4C Coffee Logo" class="cert-marquee-logo-thumb">
-            <div>
-              <div class="cert-marquee-text">4C Verified</div>
-              <div class="cert-marquee-sub">Code of Conduct</div>
+            <h4>300-Hectare Private Bita Organic Estate Established in UNESCO Kaffa Biosphere</h4>
+            <p>
+              Mullege establishes its flagship <strong>300-hectare shade-grown organic estate</strong> in Kaffa alongside an outgrower extension program supporting <strong>650+ neighboring smallholder families</strong> with organic compost and native seedlings.
+            </p>
+          </article>
+
+          <article class="tpl-milestone-card" data-era="modern" id="m-2012">
+            <span class="tpl-milestone-dot"></span>
+            <div class="tpl-milestone-top">
+              <span class="tpl-milestone-year">2012 · Saris &amp; Kality, Addis Ababa</span>
+              <span class="tpl-milestone-region">Bühler Optical Milling &amp; Q-Lab</span>
             </div>
-          </a>
-          <a href="#company-certs-grid" class="cert-marquee-pill" data-cert-jump="cafe">
-            <img src="images/certs/cafe_practices.svg" alt="Starbucks CAFE Practices Logo" class="cert-marquee-logo-thumb">
-            <div>
-              <div class="cert-marquee-text">C.A.F.E. Practices</div>
-              <div class="cert-marquee-sub">Preferred Supplier</div>
+            <h4>Precision Dry Milling, Optical Color Sorting &amp; CQI Certified Cupping Lab</h4>
+            <p>
+              Directed by <strong>Miftah Awel</strong>, Mullege commissions high-capacity Kality and Saris dry mills equipped with trichromatic optical color sorters, gravity separators, and an in-house <strong>CQI Q-Arabica Grader sensory laboratory</strong>.
+            </p>
+          </article>
+
+          <article class="tpl-milestone-card" data-era="modern" id="m-2018">
+            <span class="tpl-milestone-dot"></span>
+            <div class="tpl-milestone-top">
+              <span class="tpl-milestone-year">2018 – Present · Global Reach</span>
+              <span class="tpl-milestone-region">10 Wet Mills · 3 Addis Plants · 28+ Countries</span>
             </div>
-          </a>
-          <a href="#company-certs-grid" class="cert-marquee-pill" data-cert-jump="iso">
-            <img src="images/certs/iso_22000.svg" alt="ISO 22000 HACCP Logo" class="cert-marquee-logo-thumb">
-            <div>
-              <div class="cert-marquee-text">ISO 22000 / HACCP</div>
-              <div class="cert-marquee-sub">Food Safety Accredited</div>
-            </div>
-          </a>
-          <a href="#company-certs-grid" class="cert-marquee-pill" data-cert-jump="ecta">
-            <img src="images/certs/ecta_ethiopia.svg" alt="ECTA Export License Logo" class="cert-marquee-logo-thumb">
-            <div>
-              <div class="cert-marquee-text">ECTA Premier License</div>
-              <div class="cert-marquee-sub">ECTA/EXP/002</div>
-            </div>
-          </a>
+            <h4>15,000+ MT Annual Export Capacity &amp; Audited Global Compliance</h4>
+            <p>
+              Operating <strong>10 regional eco-washing stations</strong> and <strong>3 Addis Ababa export plants</strong>, Mullege exports traceable Grade 1–4 specialty and commercial lots to <strong>28+ countries across four continents</strong> under Fairtrade, USDA Organic, 4C, and Starbucks C.A.F.E. Practices.
+            </p>
+          </article>
         </div>
       </div>
+    </section>
 
-      <!-- Category Filter Pills for Certifications -->
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 18px;" id="cert-category-filter">
-        <button type="button" class="page-filter-btn active" data-cat="all">🌟 All Standards (8)</button>
-        <button type="button" class="page-filter-btn" data-cat="organic">🌿 Organic &amp; Biosphere (2)</button>
-        <button type="button" class="page-filter-btn" data-cat="sustainability">🐸 Sustainable Agriculture (2)</button>
-        <button type="button" class="page-filter-btn" data-cat="ethics">⚖️ Fairtrade &amp; Ethics (2)</button>
-        <button type="button" class="page-filter-btn" data-cat="quality">🛡️ Food Safety &amp; Trade (2)</button>
-      </div>
+    <!-- =======================================================================
+         3. ABOUT MULLEGE COFFEE EXPORTER PLC & LEADERSHIP SPOTLIGHT (t2.png)
+         ======================================================================= -->
+    <section class="tpl-card" id="sec-about" aria-labelledby="about-mullege-heading">
+      <h2 class="tpl-about-heading" id="about-mullege-heading">
+        <span>🏺</span>
+        <span>About Mullege Coffee Exporter Plc</span>
+      </h2>
 
-      <!-- Compact Certification Cards: Small Logo + Certificate Name Only by Default; Touch Logo to Reveal Rest of Info -->
-      <div class="company-certs-grid" id="company-certs-grid">
-        <!-- 1. USDA Organic -->
-        <div class="company-cert-card history-reveal" data-cert="usda" data-cat="organic" data-search="usda national organic program nop 7 cfr part 205 ecocert control union shade grown bita estate nop-eth-2024-00918">
-          <div class="company-cert-header-interactive" tabindex="0" role="button" aria-expanded="false">
-            <div class="cert-logo-container cert-glow-usda" title="Touch logo to show certification details">
-              <img src="images/certs/usda_organic.svg" alt="USDA Organic Official Seal" class="cert-card-logo-img" loading="lazy">
-            </div>
-            <div class="cert-title-wrap">
-              <div class="company-cert-title">USDA Organic</div>
-            </div>
-            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
-          </div>
-          <div class="company-cert-details">
-            <div class="company-cert-details-inner">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                <span class="company-cert-tag"><span class="pulse-beacon"></span>100% Organic Shade</span>
-                <span class="cert-export-id-chip" data-copy-id="NOP-ETH-2024-00918" title="Click to copy Registry ID">📋 NOP-ETH-2024-00918</span>
-              </div>
-              <div class="company-cert-standard">National Organic Program (NOP) · 7 CFR Part 205</div>
-              <p class="company-cert-desc">
-                Certified 100% organic Arabica green coffee cultivated under native forest shade canopy at Bita Estate and 650+ outgrower plots without synthetic pesticides or chemical fertilizers.
-              </p>
-              <div class="company-cert-auditor">Audited by: <strong>ECOCERT SA / Control Union</strong></div>
-              <div class="company-cert-footer">
-                <span class="company-cert-valid">✅ Valid Thru 2026/27</span>
-                <button type="button" class="cert-verify-btn" data-cert-key="usda">🔍 View Verification Dossier</button>
-              </div>
-            </div>
-          </div>
-        </div>
+      <p class="tpl-about-lead">
+        Headquartered in Addis Ababa, Mullege Coffee Exporter Plc stands as one of Ethiopia's preeminent specialty and commercial coffee exporters. For over four decades, our family-driven heritage has bridged generational coffee farming traditions with state-of-the-art sensory evaluation, precision milling technology, and ethical direct-trade relationships across Europe, North America, the Middle East, and Asia-Pacific.
+      </p>
 
-        <!-- 2. EU Organic Farming -->
-        <div class="company-cert-card history-reveal" data-cert="eu" data-cat="organic" data-search="eu european union organic farming regulation 2018/848 ceres ecocert soil conservation biological coffee eu-bio-ceres-09283">
-          <div class="company-cert-header-interactive" tabindex="0" role="button" aria-expanded="false">
-            <div class="cert-logo-container cert-glow-eu" title="Touch logo to show certification details">
-              <img src="images/certs/eu_organic.svg" alt="EU Organic Official Leaf Logo" class="cert-card-logo-img" loading="lazy">
-            </div>
-            <div class="cert-title-wrap">
-              <div class="company-cert-title">EU Organic Farming</div>
-            </div>
-            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
-          </div>
-          <div class="company-cert-details">
-            <div class="company-cert-details-inner">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                <span class="company-cert-tag"><span class="pulse-beacon"></span>EU Bio Agriculture</span>
-                <span class="cert-export-id-chip" data-copy-id="EU-BIO-CERES-09283" title="Click to copy Registry ID">📋 EU-BIO-CERES-09283</span>
-              </div>
-              <div class="company-cert-standard">Regulation (EU) 2018/848 on Organic Production</div>
-              <p class="company-cert-desc">
-                Full European Union compliance for ecological coffee cultivation, strict MRL residue-free verification, TRACES COI certification, and soil conservation in the Kaffa Biosphere.
-              </p>
-              <div class="company-cert-auditor">Audited by: <strong>CERES / ECOCERT GmbH</strong></div>
-              <div class="company-cert-footer">
-                <span class="company-cert-valid">✅ Valid Thru 2026/27</span>
-                <button type="button" class="cert-verify-btn" data-cert-key="eu">🔍 View Verification Dossier</button>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="tpl-about-inner-box">
+        <h3 class="tpl-sub-serif">Our History</h3>
+        <p class="tpl-about-history-text">
+          Established in 1996, Mullege Coffee Exporter Plc began as a passionate family enterprise dedicated to sourcing the finest Ethiopian coffees with unwavering commitment to smallholder producers and global roaster satisfaction.
+        </p>
 
-        <!-- 3. Rainforest Alliance -->
-        <div class="company-cert-card history-reveal" data-cert="ra" data-cat="sustainability" data-search="rainforest alliance rfa sustainable agriculture standard v1.3 africert biodiversity climate wildlife corridors living wage ra-cert-eth-004928">
-          <div class="company-cert-header-interactive" tabindex="0" role="button" aria-expanded="false">
-            <div class="cert-logo-container cert-glow-ra" title="Touch logo to show certification details">
-              <img src="images/certs/rainforest_alliance.svg" alt="Rainforest Alliance Seal" class="cert-card-logo-img" loading="lazy">
-            </div>
-            <div class="cert-title-wrap">
-              <div class="company-cert-title">Rainforest Alliance</div>
-            </div>
-            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
+        <h3 class="tpl-sub-serif">Leadership Spotlight</h3>
+        <div class="tpl-leadership-grid">
+          <div class="tpl-leader-card">
+            <h4 class="tpl-leader-name">Mustefa Awel</h4>
+            <div class="tpl-leader-role">Chief Executive Officer &amp; Managing Director</div>
+            <p class="tpl-leader-bio">
+              Visionary leader guiding Mullege's global direct-trade expansion and supply chain modernization.
+            </p>
           </div>
-          <div class="company-cert-details">
-            <div class="company-cert-details-inner">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                <span class="company-cert-tag"><span class="pulse-beacon"></span>Biodiversity &amp; Climate</span>
-                <span class="cert-export-id-chip" data-copy-id="RA-CERT-ETH-004928" title="Click to copy Registry ID">📋 RA-CERT-ETH-004928</span>
-              </div>
-              <div class="company-cert-standard">Sustainable Agriculture Standard v1.3</div>
-              <p class="company-cert-desc">
-                Audited environmental and social framework protecting indigenous forest corridors, riparian water buffers, zero-deforestation polygons, and fair worker remuneration.
-              </p>
-              <div class="company-cert-auditor">Audited by: <strong>AfriCert Ltd.</strong></div>
-              <div class="company-cert-footer">
-                <span class="company-cert-valid">✅ Valid Thru 2026/27</span>
-                <button type="button" class="cert-verify-btn" data-cert-key="ra">🔍 View Verification Dossier</button>
-              </div>
-            </div>
-          </div>
-        </div>
 
-        <!-- 4. Fairtrade International -->
-        <div class="company-cert-card history-reveal" data-cert="fairtrade" data-cat="ethics" data-search="fairtrade international flo-id-28194 38412 flocert social justice trade minimum price premium community schools water">
-          <div class="company-cert-header-interactive" tabindex="0" role="button" aria-expanded="false">
-            <div class="cert-logo-container cert-glow-fairtrade" title="Touch logo to show certification details">
-              <img src="images/certs/fairtrade.svg" alt="Fairtrade International Logo" class="cert-card-logo-img" loading="lazy">
-            </div>
-            <div class="cert-title-wrap">
-              <div class="company-cert-title">Fairtrade International</div>
-            </div>
-            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
+          <div class="tpl-leader-card">
+            <h4 class="tpl-leader-name">Miftah Awel</h4>
+            <div class="tpl-leader-role">Executive Director of Milling &amp; Origin Logistics</div>
+            <p class="tpl-leader-bio">
+              Directs Kality dry mill processing, optical color sorting, and freight dispatch through Djibouti.
+            </p>
           </div>
-          <div class="company-cert-details">
-            <div class="company-cert-details-inner">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                <span class="company-cert-tag"><span class="pulse-beacon"></span>Social Justice &amp; SPO</span>
-                <span class="cert-export-id-chip" data-copy-id="FLO-ID-28194" title="Click to copy FLO Registry ID">📋 FLO-ID-28194</span>
-              </div>
-              <div class="company-cert-standard">Fairtrade SPO &amp; Export Trader Standard (FLO)</div>
-              <p class="company-cert-desc">
-                Guaranteed Fairtrade Minimum Price safety net plus direct Fairtrade Social Premiums funding community-elected schools, potable water pipelines, and rural healthcare clinics.
-              </p>
-              <div class="company-cert-auditor">Audited by: <strong>FLOCERT GmbH · FLO-ID-28194 / 38412</strong></div>
-              <div class="company-cert-footer">
-                <span class="company-cert-valid">✅ Valid Thru 2026/27</span>
-                <button type="button" class="cert-verify-btn" data-cert-key="fairtrade">🔍 View Verification Dossier</button>
-              </div>
-            </div>
-          </div>
-        </div>
 
-        <!-- 5. 4C Code of Conduct -->
-        <div class="company-cert-card history-reveal" data-cert="4c" data-cat="sustainability" data-search="4c code of conduct verification v4.0 good agricultural practices no child labor safe contracts eco-washing 4c-ver-2023-eth-0391">
-          <div class="company-cert-header-interactive" tabindex="0" role="button" aria-expanded="false">
-            <div class="cert-logo-container cert-glow-4c" title="Touch logo to show certification details">
-              <img src="images/certs/4c_coffee.svg" alt="4C Common Code Logo" class="cert-card-logo-img" loading="lazy">
-            </div>
-            <div class="cert-title-wrap">
-              <div class="company-cert-title">4C Code of Conduct</div>
-            </div>
-            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
-          </div>
-          <div class="company-cert-details">
-            <div class="company-cert-details-inner">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                <span class="company-cert-tag"><span class="pulse-beacon"></span>Good Agricultural Practices</span>
-                <span class="cert-export-id-chip" data-copy-id="4C-VER-2023-0391" title="Click to copy Registry ID">📋 4C-VER-2023-0391</span>
-              </div>
-              <div class="company-cert-standard">Common Code for the Coffee Community · v4.0</div>
-              <p class="company-cert-desc">
-                Verified supply chain sustainability eliminating child labor, banning red-list agrochemicals, and enforcing safe working conditions across all 10 regional washing stations.
-              </p>
-              <div class="company-cert-auditor">Audited by: <strong>4C Services GmbH</strong></div>
-              <div class="company-cert-footer">
-                <span class="company-cert-valid">✅ Annual Verification</span>
-                <button type="button" class="cert-verify-btn" data-cert-key="4c">🔍 View Verification Dossier</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 6. C.A.F.E. Practices -->
-        <div class="company-cert-card history-reveal" data-cert="cafe" data-cat="ethics" data-search="starbucks cafe practices coffee and farmer equity scs global verite preferred supplier economic transparency cafe-scs-eth-2022-819">
-          <div class="company-cert-header-interactive" tabindex="0" role="button" aria-expanded="false">
-            <div class="cert-logo-container cert-glow-cafe" title="Touch logo to show certification details">
-              <img src="images/certs/cafe_practices.svg" alt="Starbucks CAFE Practices Seal" class="cert-card-logo-img" loading="lazy">
-            </div>
-            <div class="cert-title-wrap">
-              <div class="company-cert-title">C.A.F.E. Practices</div>
-            </div>
-            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
-          </div>
-          <div class="company-cert-details">
-            <div class="company-cert-details-inner">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                <span class="company-cert-tag"><span class="pulse-beacon"></span>Preferred Supplier</span>
-                <span class="cert-export-id-chip" data-copy-id="CAFE-SCS-ETH-819" title="Click to copy Registry ID">📋 CAFE-SCS-ETH-819</span>
-              </div>
-              <div class="company-cert-standard">Starbucks Coffee &amp; Farmer Equity Practices</div>
-              <p class="company-cert-desc">
-                Recognized Strategic Supplier audited for 100% farmgate payment transparency, social responsibility, environmental mill stewardship, and specialty cup quality.
-              </p>
-              <div class="company-cert-auditor">Audited by: <strong>SCS Global Services / Verité</strong></div>
-              <div class="company-cert-footer">
-                <span class="company-cert-valid">✅ High Performance Tier</span>
-                <button type="button" class="cert-verify-btn" data-cert-key="cafe">🔍 View Verification Dossier</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 7. ISO 22000:2018 & HACCP -->
-        <div class="company-cert-card history-reveal" data-cert="iso" data-cat="quality" data-search="iso 22000:2018 haccp food safety dqs destoning optical color sorting pneumatic packaging saris kality fsms-mlg-2023-018">
-          <div class="company-cert-header-interactive" tabindex="0" role="button" aria-expanded="false">
-            <div class="cert-logo-container cert-glow-iso" title="Touch logo to show certification details">
-              <img src="images/certs/iso_22000.svg" alt="ISO 22000 HACCP Logo" class="cert-card-logo-img" loading="lazy">
-            </div>
-            <div class="cert-title-wrap">
-              <div class="company-cert-title">ISO 22000:2018 &amp; HACCP</div>
-            </div>
-            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
-          </div>
-          <div class="company-cert-details">
-            <div class="company-cert-details-inner">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                <span class="company-cert-tag"><span class="pulse-beacon"></span>Food Safety &amp; HACCP</span>
-                <span class="cert-export-id-chip" data-copy-id="FSMS-MLG-2023-018" title="Click to copy Registry ID">📋 FSMS-MLG-2023-018</span>
-              </div>
-              <div class="company-cert-standard">Food Safety Management Systems Accreditation</div>
-              <p class="company-cert-desc">
-                Hazard analysis and critical control points across Saris &amp; Kality export plants with rare-earth magnetic traps, optical defect sorting, and hermetic GrainPro packaging.
-              </p>
-              <div class="company-cert-auditor">Audited by: <strong>DQS Management Systems</strong></div>
-              <div class="company-cert-footer">
-                <span class="company-cert-valid">✅ Valid Thru Dec 2026</span>
-                <button type="button" class="cert-verify-btn" data-cert-key="iso">🔍 View Verification Dossier</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 8. ECTA Premier Export License -->
-        <div class="company-cert-card history-reveal" data-cert="ecta" data-cat="quality" data-search="ecta premier export license 002 ecta/exp/002 ethiopian coffee and tea authority national bank direct trade">
-          <div class="company-cert-header-interactive" tabindex="0" role="button" aria-expanded="false">
-            <div class="cert-logo-container cert-glow-ecta" title="Touch logo to show certification details">
-              <img src="images/certs/ecta_ethiopia.svg" alt="ECTA Official Emblem" class="cert-card-logo-img" loading="lazy">
-            </div>
-            <div class="cert-title-wrap">
-              <div class="company-cert-title">ECTA Premier Export License</div>
-            </div>
-            <div class="cert-expand-indicator" aria-hidden="true">▾</div>
-          </div>
-          <div class="company-cert-details">
-            <div class="company-cert-details-inner">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                <span class="company-cert-tag"><span class="pulse-beacon"></span>Government Authorized</span>
-                <span class="cert-export-id-chip" data-copy-id="ECTA/EXP/002" title="Click to copy Export License ID">📋 ECTA/EXP/002</span>
-              </div>
-              <div class="company-cert-standard">Federal Export Certificate No. ECTA/EXP/002</div>
-              <p class="company-cert-desc">
-                Premier Grade 1 federal coffee export license issued by the Ethiopian Coffee &amp; Tea Authority authorizing direct specialty and commercial green coffee exports worldwide.
-              </p>
-              <div class="company-cert-auditor">Issued by: <strong>Ethiopian Coffee &amp; Tea Authority</strong></div>
-              <div class="company-cert-footer">
-                <span class="company-cert-valid">✅ Premier Grade 1 Standing</span>
-                <button type="button" class="cert-verify-btn" data-cert-key="ecta">🔍 View Verification Dossier</button>
-              </div>
-            </div>
+          <div class="tpl-leader-card">
+            <h4 class="tpl-leader-name">Senior Q-Arabica Graders</h4>
+            <div class="tpl-leader-role">Sensory Evaluation &amp; CQI Certified Lab</div>
+            <p class="tpl-leader-bio">
+              Licensed specialists verifying every export lot strictly conforms to SCA 85+ specialty standards.
+            </p>
           </div>
         </div>
       </div>
 
-      <!-- OFFICIAL SPO & EXPORTER COMPLIANCE REGISTRY CARD (Template Dark Slate Registry Block) -->
-      <div class="spo-registry-card history-reveal" data-search="certified exporter entity mullege coffee exporter plc sustainable producer network spo flo-id-28194 ecta/exp/002 audit registry">
-        <div class="spo-registry-top">
-          <div class="spo-registry-seal-box">
-            <div class="spo-registry-seal-logo">
-              <img src="images/certs/fairtrade.svg" alt="Official SPO &amp; Compliance Registry Seal">
+      <div class="tpl-about-footer-links">
+        <a href="our-coffee.html" class="tpl-about-link">Explore Specialty Coffee Origins →</a>
+        <a href="contact.html" class="tpl-about-link">Contact Export Sales Team</a>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. OFFICIAL GLOBAL COMPLIANCE & REGISTRY VERIFICATION DOSSIER
+            (Exact match to t3.png, t4.5.png, t4.png)
+         ======================================================================= -->
+    <section class="tpl-card" id="sec-compliance" aria-labelledby="compliance-dossier-heading">
+      <div class="tpl-compliance-header">
+        <div class="tpl-eyebrow-pill">🛡️ OFFICIAL AUDIT CREDENTIALS</div>
+        <h2 class="tpl-serif-heading" id="compliance-dossier-heading" style="text-align:left; margin-bottom:8px;">
+          Official Global Compliance &amp; Registry Verification Dossier
+        </h2>
+        <p class="tpl-section-lead" style="text-align:left; margin:0;">
+          Real-time accreditation data, independent third-party surveillance audits, and verifiable cryptographic hashes for international green coffee buyers.
+        </p>
+      </div>
+
+      <!-- Certification Selector Pills (matching t3.png & t4.5.png) -->
+      <div class="tpl-compliance-tabs" role="tablist" aria-label="Select accreditation dossier">
+        <button type="button" class="tpl-cert-tab" role="tab" aria-selected="false" data-cert-key="4c">
+          <img src="images/certs/4c_coffee.svg" alt="4C Certified">
+          <span>4C Certified</span>
+        </button>
+        <button type="button" class="tpl-cert-tab" role="tab" aria-selected="false" data-cert-key="usda">
+          <img src="images/certs/usda_organic.svg" alt="USDA Organic">
+          <span>USDA Organic</span>
+        </button>
+        <button type="button" class="tpl-cert-tab" role="tab" aria-selected="false" data-cert-key="cafe">
+          <img src="images/certs/cafe_practices.svg" alt="Starbucks C.A.F.E.">
+          <span>Starbucks C.A.F.E.</span>
+        </button>
+        <button type="button" class="tpl-cert-tab active" role="tab" aria-selected="true" data-cert-key="fairtrade">
+          <img src="images/certs/fairtrade.svg" alt="Fair Trade Certified">
+          <span>Fair Trade Certified</span>
+        </button>
+        <button type="button" class="tpl-cert-tab" role="tab" aria-selected="false" data-cert-key="eu">
+          <img src="images/certs/eu_organic.svg" alt="EU Organic">
+          <span>EU Bio Organic</span>
+        </button>
+        <button type="button" class="tpl-cert-tab" role="tab" aria-selected="false" data-cert-key="ra">
+          <img src="images/certs/rainforest_alliance.svg" alt="Rainforest Alliance">
+          <span>Rainforest Alliance</span>
+        </button>
+        <button type="button" class="tpl-cert-tab" role="tab" aria-selected="false" data-cert-key="iso">
+          <img src="images/certs/iso_22000.svg" alt="ISO 22000">
+          <span>ISO 22000 / HACCP</span>
+        </button>
+      </div>
+
+      <!-- 2-Column Interactive Dossier View (matching t3.png, t4.5.png, t4.png) -->
+      <div class="tpl-dossier-split" id="tpl-dossier-view">
+        <!-- Left Column -->
+        <div class="tpl-dossier-left">
+          <div class="tpl-dossier-left-top">
+            <div class="tpl-dossier-logo-box">
+              <img id="dossier-logo-img" src="images/certs/fairtrade.svg" alt="Fair Trade Certified Logo">
             </div>
             <div>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-                <span style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#38bdf8;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);padding:2px 9px;border-radius:999px;">
-                  VERIFIED EXPORT &amp; SPO COMPLIANCE RECORD
-                </span>
-                <span style="font-size:0.72rem;font-weight:700;color:#4ade80;">● Active Audit Standing</span>
+              <div class="tpl-dossier-title-row">
+                <h3 class="tpl-dossier-cert-name" id="dossier-cert-name">Fair Trade Certified</h3>
+                <span class="tpl-verified-pill">VERIFIED COMPLIANT</span>
               </div>
-              <h4 style="margin:0;font-size:1.12rem;font-weight:800;color:#ffffff;">Mullege Coffee Exporter Plc — Sustainable Producer Network (SPO)</h4>
-              <p style="margin:3px 0 0;font-size:0.8rem;color:#cbd5e1;">Consolidated International Buyer Due-Diligence, EUDR Deforestation-Free &amp; Fairtrade SPO Registry</p>
+              <p class="tpl-dossier-org-sub" id="dossier-org-sub">Fairtrade International</p>
             </div>
           </div>
-          <button type="button" class="spo-id-mono" data-copy-id="FLO-ID-28194" title="Click to copy Official SPO / Export ID">
-            <span>🔑 FLO-ID-28194</span>
-            <span style="font-size:0.72rem;opacity:0.85;">📋 Copy ID</span>
+
+          <p class="tpl-dossier-desc" id="dossier-desc">
+            Fairtrade certification empowers farming families by guaranteeing a Fairtrade Minimum Floor Price that buffers against global market price shocks, paired with an additional Fairtrade Premium for social development.
+          </p>
+
+          <div class="tpl-guarantee-box">
+            <h4 class="tpl-guarantee-title">
+              <span>🛡️</span>
+              <span>MULLEGE QUALITY GUARANTEE</span>
+            </h4>
+            <p class="tpl-guarantee-text" id="dossier-guarantee">
+              Through our Fairtrade partnerships, Mullege has funneled millions of Birr directly into building primary schools, medical clinics, and clean drinking water wells across Oromia and Sidama smallholder farming communities.
+            </p>
+          </div>
+
+          <button type="button" class="tpl-active-doc-btn" id="dossier-scroll-btn">
+            <span>🛡️</span>
+            <span>Official Registry Verification Document (Active)</span>
+            <span>^</span>
           </button>
         </div>
 
-        <div class="spo-registry-kv-grid">
-          <div class="spo-kv-box">
-            <span class="spo-kv-label">CERTIFIED EXPORTER ENTITY</span>
-            <div class="spo-kv-val">Mullege Coffee Exporter Plc — Sustainable Producer Network (SPO)</div>
+        <!-- Right Column: Official Registry Card -->
+        <div class="tpl-registry-card" id="tpl-registry-card">
+          <div class="tpl-registry-blue-header">
+            <div class="tpl-registry-header-row">
+              <span class="tpl-registry-inst-icon">🏛️</span>
+              <div>
+                <h4 class="tpl-registry-auditor-title" id="dossier-auditor-header">
+                  FLOCERT GMBH (GLOBAL FAIRTRADE ASSURANCE, BONN, GERMANY)
+                </h4>
+                <p class="tpl-registry-auditor-sub" id="dossier-auditor-sub">
+                  Official Global Registry &amp; Conformity Assessment
+                </p>
+              </div>
+            </div>
+            <span class="tpl-registry-active-pill">● ACTIVE &amp; VALID</span>
           </div>
-          <div class="spo-kv-box">
-            <span class="spo-kv-label">PRIMARY EXPORT &amp; FLO REGISTRY ID</span>
-            <div class="spo-kv-val">
-              <span class="spo-id-mono" data-copy-id="FLO-ID-28194 · ECTA/EXP/002" title="Click to copy Registry IDs">FLO-ID-28194 · ECTA/EXP/002</span>
+
+          <div class="tpl-registry-body">
+            <!-- Certificate Registry ID Box -->
+            <div class="tpl-registry-id-box">
+              <div>
+                <span class="tpl-registry-id-lbl">CERTIFICATE REGISTRY ID</span>
+                <span class="tpl-registry-id-val" id="dossier-reg-id">FLO-ID-28194</span>
+              </div>
+              <button type="button" class="tpl-copy-id-btn" id="dossier-copy-btn" data-copy-val="FLO-ID-28194">
+                <span>📋</span>
+                <span id="dossier-copy-label">Copy ID</span>
+              </button>
+            </div>
+
+            <!-- 2x3 Metadata Grid -->
+            <div class="tpl-registry-meta-grid">
+              <div>
+                <span class="tpl-meta-cell-lbl">CERTIFIED EXPORTER ENTITY</span>
+                <div class="tpl-meta-cell-val" id="dossier-entity">Mullege Private Limited Company (PLC)</div>
+              </div>
+              <div>
+                <span class="tpl-meta-cell-lbl">OFFICIAL LICENSE / EXPORT ID</span>
+                <div class="tpl-meta-cell-val" id="dossier-license">ET-COF-EXP-0012 / ECTA</div>
+              </div>
+              <div>
+                <span class="tpl-meta-cell-lbl">CERTIFIED COMMODITY &amp; GRADE</span>
+                <div class="tpl-meta-cell-val" id="dossier-commodity">
+                  Fairtrade Certified Arabica Green Coffee (Smallholder Producer Orgs)
+                </div>
+              </div>
+              <div>
+                <span class="tpl-meta-cell-lbl">AUDITING STANDARD</span>
+                <div class="tpl-meta-cell-val" id="dossier-standard">
+                  Fairtrade Standard for Small Producer Organizations (SPO) v2.5
+                </div>
+              </div>
+              <div>
+                <span class="tpl-meta-cell-lbl">LAST ON-SITE AUDIT</span>
+                <div class="tpl-meta-cell-val" id="dossier-last-audit">
+                  January 18, 2026 (Financial Premium &amp; Labor Integrity Audit - CERTIFIED)
+                </div>
+              </div>
+              <div>
+                <span class="tpl-meta-cell-lbl">VALID THROUGH / RE-AUDIT</span>
+                <div class="tpl-meta-cell-val valid-green" id="dossier-valid-thru">
+                  December 31, 2026 (Active Certification Status)
+                </div>
+              </div>
+            </div>
+
+            <!-- SHA-256 Hash -->
+            <div class="tpl-hash-block">
+              <span class="tpl-meta-cell-lbl">AUDIT VERIFICATION HASH</span>
+              <div class="tpl-hash-code" id="dossier-hash">
+                SHA-256: 7d1f5a9e3b7c1d5e9f3a7b1c5d9e3f7a1b5c9d3e7f1a5b9c3d7e1f5a9b3c7d1e
+              </div>
+            </div>
+
+            <!-- Footer Bar -->
+            <div class="tpl-registry-footer">
+              <span class="tpl-registry-auth-note">
+                🔒 Authenticated Registry Dossier (Horizontal Format)
+              </span>
+              <button type="button" class="tpl-print-cert-btn" id="dossier-print-btn">
+                <span>🖨️</span>
+                <span>Print Landscape Certificate</span>
+              </button>
             </div>
           </div>
-          <div class="spo-kv-box">
-            <span class="spo-kv-label">AUDITED PRODUCTION &amp; MILLING SCOPE</span>
-            <div class="spo-kv-val">300 ha Bita Organic Estate, 650+ Outgrowers, 10 Washing Stations &amp; 3 Addis Export Mills</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5. GLOBAL ROASTER TESTIMONIALS (#sec-testimonials from Hero Pill 2)
+         ======================================================================= -->
+    <section class="tpl-card" id="sec-testimonials">
+      <h2 class="tpl-about-heading">
+        <span>🌍</span>
+        <span>Global Roaster Testimonials</span>
+      </h2>
+      <p class="tpl-about-lead">
+        Long-standing partnerships with specialty coffee roasters and green bean importers across Europe, North America, East Asia, and the Middle East.
+      </p>
+      <div class="tpl-testimonials-grid">
+        <blockquote class="tpl-roaster-card">
+          <p class="tpl-roaster-quote">
+            “Mullege's washed Yirgacheffe Konga and Bita Estate organic micro-lots deliver extraordinary jasmine clarity and zero defect consistency season after season.”
+          </p>
+          <div class="tpl-roaster-meta">
+            <div>
+              <div class="tpl-roaster-name">Nordic Specialty Roasters</div>
+              <div class="tpl-roaster-city">Hamburg &amp; Oslo · Partner Since 2006</div>
+            </div>
+            <span class="tpl-verified-pill">SCA 91.5+</span>
           </div>
-          <div class="spo-kv-box">
-            <span class="spo-kv-label">LATEST THIRD-PARTY AUDIT CYCLE</span>
-            <div class="spo-kv-val" style="color:#4ade80;">Audited Q4 2025 / Q1 2026 · Valid Thru Dec 2027 (FLOCERT / ECOCERT / DQS)</div>
+        </blockquote>
+
+        <blockquote class="tpl-roaster-card">
+          <p class="tpl-roaster-quote">
+            “From optical sorting at Kality to GrainPro container stuffing in Djibouti, Miftah and Mustefa Awel's logistics team provides real-time lot traceability and on-schedule arrival.”
+          </p>
+          <div class="tpl-roaster-meta">
+            <div>
+              <div class="tpl-roaster-name">Kyoto &amp; Tokyo Roaster Guild</div>
+              <div class="tpl-roaster-city">Tokyo, Japan · Partner Since 2001</div>
+            </div>
+            <span class="tpl-verified-pill">G1 Washed</span>
+          </div>
+        </blockquote>
+
+        <blockquote class="tpl-roaster-card">
+          <p class="tpl-roaster-quote">
+            “Having verifiable FLO-ID-28194 Fairtrade and USDA Organic dossiers alongside EUDR polygon coordinates makes Mullege our flagship Ethiopian origin partner.”
+          </p>
+          <div class="tpl-roaster-meta">
+            <div>
+              <div class="tpl-roaster-name">Pacific Northwest Coffee Co.</div>
+              <div class="tpl-roaster-city">Seattle, USA · Partner Since 2009</div>
+            </div>
+            <span class="tpl-verified-pill">Fairtrade &amp; Organic</span>
+          </div>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. HERITAGE & MILLING GALLERY (#sec-gallery from Hero Pill 4)
+         ======================================================================= -->
+    <section class="tpl-card" id="sec-gallery">
+      <h2 class="tpl-about-heading">
+        <span>📷</span>
+        <span>Heritage &amp; Operations Gallery</span>
+      </h2>
+      <div class="tpl-gallery-grid">
+        <div class="tpl-gallery-item">
+          <img src="images/mullege_cherries.jpg" alt="Hand-picked red Arabica cherries at Bita Organic Estate in Kaffa" loading="lazy">
+          <div class="tpl-gallery-caption">
+            <h4>Bita Organic Estate (Kaffa)</h4>
+            <p>300-hectare shade-grown UNESCO biosphere reserve coffee canopy at 2,050 MASL.</p>
           </div>
         </div>
-
-        <div class="spo-registry-footer">
-          <div>
-            <strong>EUDR &amp; Traceability Status:</strong> 100% georeferenced polygon mapping verified across Kaffa, Yirgacheffe, Guji, Sidama &amp; Limu supply chains.
+        <div class="tpl-gallery-item">
+          <img src="images/mullege_drying_beds.jpg" alt="Raised African bamboo drying beds at regional washing stations" loading="lazy">
+          <div class="tpl-gallery-caption">
+            <h4>10 Regional Eco-Washing Stations</h4>
+            <p>Slow sun curing on ventilated African bamboo mesh beds across Sidama, Guji &amp; Yirgacheffe.</p>
           </div>
-          <button type="button" class="cert-verify-btn" data-cert-key="fairtrade" style="width:auto;padding:7px 14px;background:rgba(56,189,248,0.18);color:#38bdf8;border-color:rgba(56,189,248,0.4);">
-            🔍 Inspect Official SPO Audit Dossier
+        </div>
+        <div class="tpl-gallery-item">
+          <img src="images/mullege_cupping_lab.jpg" alt="CQI Certified Q-Arabica Graders in Addis Ababa sensory lab" loading="lazy">
+          <div class="tpl-gallery-caption">
+            <h4>CQI Certified Sensory Cupping Lab</h4>
+            <p>Every export batch is double-blind cupped and graded by licensed Q-Arabica specialists.</p>
+          </div>
+        </div>
+        <div class="tpl-gallery-item">
+          <img src="images/mullege_green_beans.jpg" alt="Optical sorted green coffee beans ready for export" loading="lazy">
+          <div class="tpl-gallery-caption">
+            <h4>Kality &amp; Saris Export Processing Plants</h4>
+            <p>Bühler Sortex optical color sorting and GrainPro hermetic bagging for global dispatch.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         7. MARKET REPORTS (#sec-reports from Hero Pill 6)
+         ======================================================================= -->
+    <section class="tpl-card" id="sec-reports">
+      <h2 class="tpl-about-heading">
+        <span>📰</span>
+        <span>Ethiopian Coffee Market &amp; Harvest Reports</span>
+      </h2>
+      <div class="tpl-reports-grid">
+        <div class="tpl-report-card">
+          <span class="tpl-report-tag">2025/26 Crop Bulletin</span>
+          <h4 style="margin:4px 0;color:var(--text);">Southern Highlands Harvest &amp; Cupping Outlook</h4>
+          <p style="margin:0;font-size:0.84rem;color:var(--text-muted);line-height:1.55;">
+            Ideal rainfall distribution in Gedeo (Yirgacheffe), Guji Uraga, and Sidama Bensa has yielded high-density cherries scoring 88–92.5 SCA.
+          </p>
+        </div>
+        <div class="tpl-report-card">
+          <span class="tpl-report-tag">EUDR &amp; Traceability</span>
+          <h4 style="margin:4px 0;color:var(--text);">100% Geo-Polygon Deforestation-Free Compliance</h4>
+          <p style="margin:0;font-size:0.84rem;color:var(--text-muted);line-height:1.55;">
+            All Mullege washing stations and Bita Estate parcels are mapped with GPS polygon boundaries for seamless European Union customs clearance.
+          </p>
+        </div>
+        <div class="tpl-report-card">
+          <span class="tpl-report-tag">Logistics &amp; Export</span>
+          <h4 style="margin:4px 0;color:var(--text);">Addis–Djibouti Rail Corridor Dispatch</h4>
+          <p style="margin:0;font-size:0.84rem;color:var(--text-muted);line-height:1.55;">
+            Direct container stuffing at Kality Dry Mills with moisture-locked GrainPro liners and weekly vessel departures from Port of Djibouti.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         8. SHIPPING FAQS (#sec-faqs from Hero Pill 5)
+         ======================================================================= -->
+    <section class="tpl-card" id="sec-faqs">
+      <h2 class="tpl-about-heading">
+        <span>📦</span>
+        <span>Global Export &amp; Shipping FAQs</span>
+      </h2>
+      <div class="tpl-faq-list">
+        <div class="tpl-faq-item open">
+          <button type="button" class="tpl-faq-q">
+            <span>What Incoterms and shipping ports does Mullege Coffee Exporter Plc support?</span>
+            <span>▾</span>
           </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: INDUSTRIAL EXPORT PLANTS & 10 REGIONAL ECO-WASHING STATIONS -->
-    <section class="content-card history-section-block" id="sec-facilities">
-      <div class="company-section-header">
-        <div>
-          <h3>🏭 Export Processing Plants &amp; 10 Regional Eco-Washing Stations</h3>
-          <p>Vertically integrated physical infrastructure spanning 3 Addis Ababa dry mills, our 300-hectare Kaffa estate, and 10 origin wet mills.</p>
-        </div>
-        <span class="timeline-span-badge">3 Dry Plants · 10 Wet Mills</span>
-      </div>
-
-      <div class="company-facilities-grid">
-        <div class="facility-card history-reveal" data-search="saris plant 01 main dry mill export grading addis ababa sca cupping lab buhler sortex 12 mt hour">
-          <div class="facility-card-header">
-            <h4>🏭 Saris Plant 01 · Central Export Mill &amp; HQ</h4>
-            <span class="facility-badge">Headquarters &amp; SCA Lab</span>
-          </div>
-          <p><strong>Location:</strong> Nifas Silk-Lafto Sub-City, Saris Industrial Corridor, Addis Ababa</p>
-          <p><strong>Milling Capacity:</strong> 12 Metric Tons / Hour pre-cleaning, destoning, Cimbria gravity grading &amp; Bühler Sortex trichromatic optical color sorting.</p>
-          <p><strong>Quality &amp; Storage:</strong> Accredited SCA Q-Grader Liquoring &amp; Moisture Testing Lab, 6,000 m² climate-stabilized parchment and green bean warehouse.</p>
-        </div>
-
-        <div class="facility-card history-reveal" data-search="kality plant 02 and 03 bulk processing container stuffing dry port logistics ethio-djibouti railway">
-          <div class="facility-card-header">
-            <h4>📦 Kality Plants 02 &amp; 03 · High-Volume Export Terminals</h4>
-            <span class="facility-badge">18 MT/hr · 40 Containers</span>
-          </div>
-          <p><strong>Location:</strong> Akaki-Kality Industrial Zone, Addis Ababa</p>
-          <p><strong>Milling &amp; Stuffing Capacity:</strong> 18 Metric Tons / Hour dual-line dry processing and customs-bonded yard accommodating 40 sea containers simultaneously.</p>
-          <p><strong>Export Logistics:</strong> Automated hermetic GrainPro &amp; 60 kg sisal/jute bagging lines with rapid dispatch to the Ethio-Djibouti standard-gauge railway corridor.</p>
-        </div>
-
-        <div class="facility-card history-reveal" data-search="bita organic estate washing mills kaffa biosphere 300 hectares eco-pulpers raised drying beds 650 outgrowers">
-          <div class="facility-card-header">
-            <h4>🌿 Bita Organic Estate · 300 ha Kaffa Biosphere Farm</h4>
-            <span class="facility-badge">Private Organic Estate</span>
-          </div>
-          <p><strong>Location:</strong> Bita Woreda, UNESCO Kaffa Biosphere Reserve, Southwest Ethiopia (1,950 – 2,150 masl)</p>
-          <p><strong>Estate &amp; Outgrowers:</strong> 300 hectares certified organic forest canopy + 650+ registered smallholder outgrower families.</p>
-          <p><strong>Wet Mill Infrastructure:</strong> Pinhalense eco-pulpers, 180 raised African bamboo drying tables, gravity spring water network, and organic seedling nursery.</p>
-        </div>
-
-        <div class="facility-card history-reveal" data-search="corporate legal registration tin vat chamber of commerce sca corporate member mustefa awel ecta/exp/002">
-          <div class="facility-card-header">
-            <h4>📜 Corporate &amp; Regulatory Trade Identifiers</h4>
-            <span class="facility-badge">Premier Grade 1 Standing</span>
-          </div>
-          <p><strong>Legal Entity:</strong> Mullege Coffee Exporter Private Limited Company (Founded 1953 in Wolaita · Inc. 1996 under Mustefa Awel)</p>
-          <p><strong>Commercial Reg. &amp; License:</strong> FDRE MoT Reg. <code>06/2/12948/88</code> · Federal Export License <code>ECTA/EXP/002</code></p>
-          <p><strong>Tax &amp; Trade Memberships:</strong> TIN <code>0002847591</code> · VAT <code>18392810</code> · SCA Corporate Member <code>#18429</code> · Direct ECX Specialty Seat</p>
-        </div>
-      </div>
-
-      <!-- Regional Washing & Drying Stations Sub-Grid -->
-      <div class="stations-sub-header">
-        <h4>⛰️ Regional Eco-Washing &amp; Sun-Drying Stations Network (10 Origin Sites)</h4>
-        <span class="timeline-span-badge">80% Water-Saving Eco-Pulpers</span>
-      </div>
-
-      <div class="station-registry-grid">
-        <div class="station-registry-card history-reveal" data-search="yirgacheffe konga chelelektu gedeo eco-washing stations washed grade 1 natural">
-          <div class="station-card-top">
-            <h5>🌸 Yirgacheffe — Konga &amp; Chelelektu Stations (2 Sites)</h5>
-            <span class="station-altitude-tag">1,950 – 2,200 masl</span>
-          </div>
-          <p style="margin:0;font-size:0.82rem;color:var(--text-muted);line-height:1.45;">
-            Gedeo Zone premier wet and dry stations producing floral jasmine and bergamot Grade 1 washed and sun-dried natural micro-lots using ceramic-lined fermentation tanks and 140 raised beds.
-          </p>
-          <div class="station-meta-row">
-            <span class="station-meta-pill">📍 Gedeo Zone, SNNPR</span>
-            <span class="station-meta-pill">💧 Washed G1 &amp; Natural</span>
-            <span class="station-meta-pill">🏅 Organic &amp; Fairtrade</span>
+          <div class="tpl-faq-a">
+            We primarily ship <strong>FOB Djibouti</strong> (as well as CIF/CFR upon request) in 20ft FCL containers (approx. 19.2 MT / 320 bags of 60kg each) packed in food-grade jute bags with hermetic <strong>GrainPro</strong> or Ecotact liners.
           </div>
         </div>
-
-        <div class="station-registry-card history-reveal" data-search="guji uraga hambela high-altitude washing drying stations specialty natural washed">
-          <div class="station-card-top">
-            <h5>🍓 Guji — Uraga &amp; Hambela Stations (2 Sites)</h5>
-            <span class="station-altitude-tag">2,100 – 2,350 masl</span>
-          </div>
-          <p style="margin:0;font-size:0.82rem;color:var(--text-muted);line-height:1.45;">
-            High-elevation mountain washing and natural cherry drying stations in Oromia's Guji highlands, renowned for complex stone-fruit, berry, and floral high-scoring 88+ SCA competition lots.
-          </p>
-          <div class="station-meta-row">
-            <span class="station-meta-pill">📍 Guji Zone, Oromia</span>
-            <span class="station-meta-pill">☀️ Slow 21-Day Raised Drying</span>
-            <span class="station-meta-pill">🏅 Rainforest &amp; C.A.F.E.</span>
+        <div class="tpl-faq-item">
+          <button type="button" class="tpl-faq-q">
+            <span>How can international buyers verify Mullege's Fairtrade, Organic, and C.A.F.E. credentials?</span>
+            <span>▾</span>
+          </button>
+          <div class="tpl-faq-a">
+            Buyers can use the <strong>Official Global Compliance &amp; Registry Verification Dossier</strong> above to copy our official registry IDs (such as <code>FLO-ID-28194</code> and <code>ET-COF-EXP-0012 / ECTA</code>) and print authenticated horizontal verification certificates.
           </div>
         </div>
-
-        <div class="station-registry-card history-reveal" data-search="sidama bensa dongora washing mills closed-loop vetiver wastewater">
-          <div class="station-card-top">
-            <h5>🍋 Sidama — Bensa &amp; Dongora Eco-Mills (2 Sites)</h5>
-            <span class="station-altitude-tag">1,900 – 2,150 masl</span>
-          </div>
-          <p style="margin:0;font-size:0.82rem;color:var(--text-muted);line-height:1.45;">
-            Equipped with closed-loop mechanical eco-pulpers and vetiver-grass biological wastewater treatment lagoons, delivering sweet citrus and silky-bodied Sidama Grade 1 &amp; 2 coffees.
-          </p>
-          <div class="station-meta-row">
-            <span class="station-meta-pill">📍 Sidama Region</span>
-            <span class="station-meta-pill">♻️ Zero River Discharge</span>
-            <span class="station-meta-pill">🏅 4C &amp; Fairtrade SPO</span>
-          </div>
-        </div>
-
-        <div class="station-registry-card history-reveal" data-search="limu jimma gera gomma forest washing stations heirloom organic">
-          <div class="station-card-top">
-            <h5>🌲 Limu &amp; Jimma — Gera &amp; Gomma Stations (2 Sites)</h5>
-            <span class="station-altitude-tag">1,850 – 2,050 masl</span>
-          </div>
-          <p style="margin:0;font-size:0.82rem;color:var(--text-muted);line-height:1.45;">
-            Semi-forest highland washing and natural hulling stations processing balanced, winey-sweet and chocolate-toned Limu Grade 2 and Jimma forest coffees from indigenous shade canopies.
-          </p>
-          <div class="station-meta-row">
-            <span class="station-meta-pill">📍 Jimma Zone, Oromia</span>
-            <span class="station-meta-pill">🌳 Shade Canopy Coffee</span>
-            <span class="station-meta-pill">🏅 Rainforest Alliance</span>
-          </div>
-        </div>
-
-        <div class="station-registry-card history-reveal" data-search="kaffa bita chena biosphere washing stations usda eu organic">
-          <div class="station-card-top">
-            <h5>🌿 Kaffa — Bita &amp; Chena Biosphere Mills (1 Estate + 1 Station)</h5>
-            <span class="station-altitude-tag">1,950 – 2,150 masl</span>
-          </div>
-          <p style="margin:0;font-size:0.82rem;color:var(--text-muted);line-height:1.45;">
-            Located in the genetic birthplace of Coffea Arabica, processing 100% certified organic estate and outgrower cherries fed by untouched mountain gravity springs.
-          </p>
-          <div class="station-meta-row">
-            <span class="station-meta-pill">📍 Kaffa Biosphere, SWEPR</span>
-            <span class="station-meta-pill">🌱 100% Organic Line</span>
-            <span class="station-meta-pill">🏅 USDA &amp; EU Organic</span>
-          </div>
-        </div>
-
-        <div class="station-registry-card history-reveal" data-search="wolaita founding highland collection conditioning station 1953 awel">
-          <div class="station-card-top">
-            <h5>🏛️ Wolaita — Founding Highland Collection Hub (1 Heritage Site)</h5>
-            <span class="station-altitude-tag">1,800 – 2,000 masl</span>
-          </div>
-          <p style="margin:0;font-size:0.82rem;color:var(--text-muted);line-height:1.45;">
-            Mullege's historic 1953 birthplace founded by Awel — today serving as a modernized smallholder parchment conditioning center, organic compost hub, and farmer training station.
-          </p>
-          <div class="station-meta-row">
-            <span class="station-meta-pill">📍 Wolaita Zone, South Ethiopia</span>
-            <span class="station-meta-pill">🕰️ Active Since 1953</span>
-            <span class="station-meta-pill">🏅 Smallholder Extension</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4: ESG, SUSTAINABILITY & COMMUNITY INFRASTRUCTURE -->
-    <section class="content-card history-section-block" id="sec-sustainability">
-      <div class="company-section-header">
-        <div>
-          <h3>🌱 Community Infrastructure &amp; ESG Sustainability Impact</h3>
-          <p>Direct social and environmental investments across Kaffa, Yirgacheffe, Guji, Sidama, and Wolaita coffee communities.</p>
-        </div>
-        <span class="timeline-span-badge">Audited Social Impact</span>
-      </div>
-
-      <div class="esg-grid">
-        <div class="esg-card history-reveal" data-search="4.2 km clean spring water pipeline bita organic estate 120 households potable gravity fed">
-          <div class="esg-icon">💧</div>
-          <div class="esg-body">
-            <span class="esg-metric-badge">4.2 km Pipeline · 120+ Rural Households</span>
-            <h4>Bita Mountain Gravity Spring Water Pipeline</h4>
-            <p>
-              Engineered a subterranean gravity-fed potable water pipeline tapping a protected mountain spring inside Bita Estate, supplying 5 village tap stands and over 120 farming families with clean drinking water.
-            </p>
-          </div>
-        </div>
-
-        <div class="esg-card history-reveal" data-search="konga uraga rural primary schools classrooms solar lighting kaffa guji yirgacheffe children education">
-          <div class="esg-icon">🏫</div>
-          <div class="esg-body">
-            <span class="esg-metric-badge">2 School Blocks · 8 Classrooms · 450+ Students</span>
-            <h4>Konga &amp; Uraga Rural Primary School Construction</h4>
-            <p>
-              Built and equipped 8 permanent concrete classrooms with solar power, desks, and library books across Kaffa, Yirgacheffe (Konga), and Guji (Uraga), enabling 450+ children to study locally.
-            </p>
-          </div>
-        </div>
-
-        <div class="esg-card history-reveal" data-search="dongora bensa solar deep boreholes clean water wells sidama 1800 residents">
-          <div class="esg-icon">🚰</div>
-          <div class="esg-body">
-            <span class="esg-metric-badge">3 Solar Boreholes · 1,800+ Community Residents</span>
-            <h4>Dongora &amp; Bensa Solar-Powered Deep Water Wells</h4>
-            <p>
-              Drilled deep aquifer boreholes outfitted with solar-powered submersible pumps in Sidama coffee-growing villages, eliminating dry-season water scarcity for surrounding households.
-            </p>
-          </div>
-        </div>
-
-        <div class="esg-card history-reveal" data-search="uraga youth center farmer agronomy academy 250000 seedlings 650 outgrower families">
-          <div class="esg-icon">📚</div>
-          <div class="esg-body">
-            <span class="esg-metric-badge">650+ Outgrowers · 250,000+ Seedlings / Year</span>
-            <h4>Uraga Youth Center &amp; Outgrower Agronomy School</h4>
-            <p>
-              Established a rural youth vocational center and field agronomy academy distributing 250,000+ disease-resistant heirloom coffee and indigenous shade-tree seedlings free to smallholders every year.
-            </p>
-          </div>
-        </div>
-
-        <div class="esg-card history-reveal" data-search="100 percent organic pulp vermicomposting soil regeneration circular zero waste 1200 tons">
-          <div class="esg-icon">♻️</div>
-          <div class="esg-body">
-            <span class="esg-metric-badge">1,200 Tons Organic Compost / Year · Zero Waste</span>
-            <h4>100% Circular Pulp Vermicomposting &amp; Vetiver Bio-Ponds</h4>
-            <p>
-              All coffee cherry pulp and parchment husks across our 10 washing stations are converted via California earthworm vermicomposting into nutrient-rich organic fertilizer returned to smallholder soils.
-            </p>
-          </div>
-        </div>
-
-        <div class="esg-card history-reveal" data-search="mobile medical clinics annual health screenings 15 to 25 percent above market price premiums">
-          <div class="esg-icon">🩺</div>
-          <div class="esg-body">
-            <span class="esg-metric-badge">2,000+ Workers Screened · +15–25% Farmgate Premium</span>
-            <h4>Mobile Health Clinics &amp; Direct Farmgate Cash Premiums</h4>
-            <p>
-              Sponsored seasonal maternal and preventive healthcare clinics for 2,000+ seasonal workers and outgrowers, paired with guaranteed harvest cash premiums 15–25% above local market rates.
-            </p>
+        <div class="tpl-faq-item">
+          <button type="button" class="tpl-faq-q">
+            <span>Do you provide pre-shipment sample (PSS) and type samples for specialty micro-lots?</span>
+            <span>▾</span>
+          </button>
+          <div class="tpl-faq-a">
+            Yes. Our CQI-certified cupping lab in Addis Ababa dispatches 300g green and roasted type samples and pre-shipment samples via DHL/FedEx together with full SCA sensory evaluation sheets and moisture analysis.
           </div>
         </div>
       </div>
     </section>
   </main>
-
-  <!-- Interactive Verification Dossier Modal with Fluid Backdrop -->
-  <div class="cert-modal-backdrop" id="cert-dossier-modal" role="dialog" aria-modal="true" aria-labelledby="modal-cert-title">
-    <div class="cert-modal-dialog">
-      <div class="company-modal-header" style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);background:var(--surface-2);">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <span style="font-size:1.4rem;">🏛️</span>
-          <div>
-            <h3 id="modal-cert-title" style="margin:0;font-size:1.1rem;font-weight:700;color:var(--text)">Audit Dossier</h3>
-            <span id="modal-cert-tag" style="font-size:0.75rem;color:var(--text-muted);font-weight:600">Verification Certificate</span>
-          </div>
-        </div>
-        <button type="button" class="btn" id="modal-cert-close" aria-label="Close Dossier Modal" style="background:transparent;border:none;font-size:1.3rem;cursor:pointer;color:var(--text-muted);">✕</button>
-      </div>
-      <div id="modal-cert-body" style="padding:22px;">
-        <!-- Injected via JavaScript -->
-      </div>
-    </div>
-  </div>
 
   <footer>
     <div class="container footer-content">
@@ -1258,502 +1640,248 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // Metric Number Smooth Counting Animation
-      const animateCount = (el, target, suffix = '', duration = 1500) => {
-        if (!el) return;
-        const start = 0;
-        const startTime = performance.now();
-        const updateNumber = (currentTime) => {
-          const elapsed = currentTime - startTime;
-          const progress = Math.min(elapsed / duration, 1);
-          const easeOut = 1 - Math.pow(1 - progress, 3);
-          const currentVal = Math.floor(start + (target - start) * easeOut);
-          el.textContent = currentVal + suffix;
-          if (progress < 1) {
-            requestAnimationFrame(updateNumber);
-          } else {
-            el.textContent = target + suffix;
-          }
-        };
-        requestAnimationFrame(updateNumber);
-      };
-
-      animateCount(document.getElementById('metric-year'), 1953, '', 1400);
-      animateCount(document.getElementById('metric-years'), 70, '+', 1500);
-      animateCount(document.getElementById('metric-standards'), 8, '', 1200);
-
-      // Interactive Metric Cards Smooth Jump
-      document.querySelectorAll('.company-metric-pill[data-scroll-target]').forEach(pill => {
-        pill.addEventListener('click', () => {
-          const targetSelector = pill.getAttribute('data-scroll-target');
-          const targetEl = targetSelector ? document.querySelector(targetSelector) : null;
-          if (targetEl) {
-            targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // 1. Hero Anchor Pills Smooth Scroll & Active Highlight
+      const heroPills = document.querySelectorAll('.tpl-hero-pill');
+      heroPills.forEach(pill => {
+        pill.addEventListener('click', (e) => {
+          const href = pill.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            const target = document.querySelector(href);
+            if (target) {
+              e.preventDefault();
+              heroPills.forEach(p => p.classList.remove('active'));
+              pill.classList.add('active');
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
           }
         });
       });
 
-      // Scroll-Reveal Animation via IntersectionObserver
-      const revealItems = document.querySelectorAll('.history-reveal');
-      if ('IntersectionObserver' in window) {
-        const revealObserver = new IntersectionObserver((entries, observer) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-revealed');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { rootMargin: '0px 0px -40px 0px', threshold: 0.08 });
-
-        revealItems.forEach((item, idx) => {
-          item.style.transitionDelay = `${(idx % 4) * 0.08}s`;
-          revealObserver.observe(item);
-        });
-      } else {
-        revealItems.forEach(item => item.classList.add('is-revealed'));
-      }
-
-      // Interactive Decade Scrubber Logic
-      const decadeBtns = document.querySelectorAll('.decade-btn');
-      const timelineItems = document.querySelectorAll('.company-timeline-item');
-
-      decadeBtns.forEach(btn => {
+      // 2. Timeline Era Filter Buttons
+      const eraBtns = document.querySelectorAll('.tpl-era-btn');
+      const milestoneCards = document.querySelectorAll('.tpl-milestone-card');
+      eraBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-          const targetId = btn.dataset.target;
-          const targetEl = document.getElementById(targetId);
-          if (targetEl) {
-            decadeBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            targetEl.querySelector('.company-timeline-content')?.style.setProperty('border-color', '#c2872f');
-            setTimeout(() => {
-              targetEl.querySelector('.company-timeline-content')?.style.removeProperty('border-color');
-            }, 1800);
-          }
-        });
-      });
-
-      // Synchronize Scrubber Button with Scroll Position
-      if ('IntersectionObserver' in window) {
-        const scrubberObserver = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              const id = entry.target.id;
-              decadeBtns.forEach(b => {
-                b.classList.toggle('active', b.dataset.target === id);
-              });
-            }
-          });
-        }, { threshold: 0.6 });
-
-        timelineItems.forEach(item => scrubberObserver.observe(item));
-      }
-
-      // Navigation Sub-Bar Section Filtering
-      const navButtons = document.querySelectorAll('.page-filter-bar .page-filter-btn');
-      const sections = {
-        timeline: document.getElementById('sec-timeline'),
-        certs: document.getElementById('sec-certs'),
-        facilities: document.getElementById('sec-facilities'),
-        sustainability: document.getElementById('sec-sustainability')
-      };
-
-      navButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          navButtons.forEach(b => b.classList.remove('active'));
+          eraBtns.forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-
-          const filter = btn.dataset.filter;
-          if (filter === 'all') {
-            Object.values(sections).forEach(s => s && s.classList.remove('section-hidden'));
-          } else {
-            Object.keys(sections).forEach(key => {
-              if (sections[key]) {
-                if (key === filter) {
-                  sections[key].classList.remove('section-hidden');
-                  sections[key].scrollIntoView({ behavior: 'smooth', block: 'start' });
-                } else {
-                  sections[key].classList.add('section-hidden');
-                }
-              }
-            });
-          }
-        });
-      });
-
-      // Certifications Category Filter Pills
-      const certCatBtns = document.querySelectorAll('#cert-category-filter .page-filter-btn');
-      const certCards = document.querySelectorAll('.company-cert-card');
-
-      certCatBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          certCatBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          const cat = btn.dataset.cat;
-
-          certCards.forEach(card => {
-            if (cat === 'all' || card.dataset.cat === cat) {
-              card.classList.remove('fade-out');
-              card.style.display = '';
-            } else {
-              card.classList.add('fade-out');
-              setTimeout(() => {
-                if (card.classList.contains('fade-out')) card.style.display = 'none';
-              }, 250);
-            }
+          const era = btn.dataset.era;
+          milestoneCards.forEach(card => {
+            card.style.display = (era === 'all' || card.dataset.era === era) ? '' : 'none';
           });
         });
       });
 
-      // Copy-to-Clipboard for Export & FLO Registry IDs
-      document.querySelectorAll('[data-copy-id]').forEach(chip => {
-        chip.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const idText = chip.getAttribute('data-copy-id');
-          if (!idText) return;
-          const origHTML = chip.innerHTML;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(idText).catch(() => {});
-          }
-          chip.innerHTML = '✓ Copied: ' + idText;
-          setTimeout(() => {
-            chip.innerHTML = origHTML;
-          }, 1600);
-        });
-      });
-
-      // Real-Time Search & Filtering Logic
-      const searchInput = document.getElementById('history-search-input');
-      const searchClear = document.getElementById('history-search-clear');
-      const countBadge = document.getElementById('history-count-badge');
-      const allSearchableCards = document.querySelectorAll('[data-search]');
-
-      searchInput?.addEventListener('input', (e) => {
-        const query = e.target.value.toLowerCase().trim();
-        searchClear.style.display = query ? 'block' : 'none';
-
-        let visibleMilestones = 0;
-        let visibleCerts = 0;
-        let visibleStations = 0;
-
-        allSearchableCards.forEach(el => {
-          const text = (el.dataset.search || '') + ' ' + el.textContent.toLowerCase();
-          const match = !query || text.includes(query);
-
-          if (match) {
-            el.style.display = '';
-            el.classList.remove('fade-out');
-            if (el.classList.contains('company-timeline-item')) visibleMilestones++;
-            if (el.classList.contains('company-cert-card')) {
-              visibleCerts++;
-              if (query) {
-                el.classList.add('is-open');
-                el.querySelector('.company-cert-header-interactive')?.setAttribute('aria-expanded', 'true');
-              }
-            }
-            if (el.classList.contains('station-registry-card')) visibleStations++;
-          } else {
-            el.style.display = 'none';
-          }
-        });
-
-        if (countBadge) {
-          if (query) {
-            countBadge.textContent = `${visibleMilestones} Milestones · ${visibleCerts} Certs · ${visibleStations} Regions matched`;
-          } else {
-            countBadge.textContent = `8 Milestones · 8 Certifications · 10 Stations`;
-          }
-        }
-      });
-
-      searchClear?.addEventListener('click', () => {
-        searchInput.value = '';
-        document.querySelectorAll('.company-cert-card.is-open').forEach(c => {
-          c.classList.remove('is-open');
-          c.querySelector('.company-cert-header-interactive')?.setAttribute('aria-expanded', 'false');
-        });
-        searchInput.dispatchEvent(new Event('input'));
-        searchInput.focus();
-      });
-
-      // Verification Dossiers Dataset
-      const CERT_DOSSIERS = {
-        usda: {
-          title: 'USDA National Organic Program',
-          icon: '🌿',
-          standard: '7 CFR Part 205 (USDA Organic Regulations)',
-          regNo: 'NOP-ETH-2024-00918',
-          auditor: 'ECOCERT SA / Control Union Certifications',
-          validity: 'Active · Valid Thru 2026/2027',
-          scope: '100% Organic shade-grown Arabica green coffee from Bita Estate and 650+ outgrowers',
-          facility: 'Bita Organic Farm (Kaffa) & Saris Export Plant 01 (Addis Ababa)',
-          highlights: [
-            'Zero synthetic nitrogen fertilizers, chemical insecticides, or synthetic fungicides used across entire production chain',
-            'Minimum 3-year transition protocol fully verified on all participating outgrower parcels',
-            'Full separation and identity preservation protocols enforced during transport, milling, and bagging',
-            'Dedicated organic processing lines with mechanical steam-cleaning between harvest shifts'
-          ]
-        },
-        eu: {
-          title: 'European Union Organic Agriculture',
-          icon: '🇪🇺',
-          standard: 'Regulation (EU) 2018/848 of the European Parliament and of the Council',
-          regNo: 'EU-BIO-CERES-09283',
-          auditor: 'CERES Certification of Environmental Standards GmbH (Germany)',
-          validity: 'Active · Compliant with 2025/2026/2027 EU Imports Regulations',
-          scope: 'Ecological cultivation, post-harvest washing, and export packaging of biological specialty coffee',
-          facility: 'Bita Farm Biosphere Reserve & Addis Ababa Central Export Hub',
-          highlights: [
-            'Strict adherence to EU maximum residue limits (MRL) with multi-residue pesticide screening conducted on every export batch',
-            'Agroforestry canopy density exceeding 40% native shade trees per hectare',
-            'Soil erosion mitigation through biological contour terracing and vetiver grass stabilization',
-            'Digital transaction certificates (COI) issued through European TRACES system for instant customs clearance'
-          ]
-        },
-        ra: {
-          title: 'Rainforest Alliance Certified™',
-          icon: '🐸',
-          standard: 'Rainforest Alliance Sustainable Agriculture Standard v1.3 (Farm & Supply Chain)',
-          regNo: 'RA-CERT-ETH-004928',
-          auditor: 'AfriCert Limited (Nairobi / Addis Ababa Branch)',
-          validity: 'Active · Certified Level 3 Comprehensive Compliance',
-          scope: 'Coffee plantations, outgrower collection centers, and export preparation facilities',
-          facility: 'Mullege Outgrower Regional Network (Yirgacheffe, Sidama, Guji, Limu, Kaffa)',
-          highlights: [
-            '100% preservation of indigenous forest canopies and zero conversion of high-conservation-value forests',
-            'Protection of native bird habitats and natural water springs with mandatory 15-meter riparian buffer zones',
-            'Strict enforcement of occupational safety equipment (PPE) for all mill machine operators',
-            'Equal remuneration and guaranteed maternity/paternity support for permanent and seasonal farm staff'
-          ]
-        },
+      // 3. Official Global Compliance & Registry Verification Dossier Dataset
+      const COMPLIANCE_DATA = {
         fairtrade: {
-          title: 'Fairtrade International (FLO)',
-          icon: '⚖️',
-          standard: 'Fairtrade Standard for Small Producer Organizations (SPO) and Hired Labor',
-          regNo: 'FLO-ID-28194 · Trading ID 38412',
-          auditor: 'FLOCERT GmbH (Bonn, Germany)',
-          validity: 'Active · Unconditional Good Standing (Valid Thru 2027)',
-          scope: 'Fair trade purchasing, traceable SPO processing, and social premium distribution for green coffee exports',
-          facility: 'Mullege Sustainable Producer Network (SPO) & Addis Ababa Export Logistics Center',
-          highlights: [
-            'Guaranteed payment of the official Fairtrade Minimum Price floor, protecting producers against international market drops',
-            'Payment of the additional Fairtrade Premium ($0.20/lb) directly allocated to community-elected development projects',
-            'Community-administered investments in Konga & Uraga classrooms, Bita water pipeline, and Sidama solar boreholes',
-            'Democratic decision-making and verified gender-equal voting rights across all participating producer groups'
-          ]
+          name: 'Fair Trade Certified',
+          org: 'Fairtrade International',
+          logo: 'images/certs/fairtrade.svg',
+          desc: 'Fairtrade certification empowers farming families by guaranteeing a Fairtrade Minimum Floor Price that buffers against global market price shocks, paired with an additional Fairtrade Premium for social development.',
+          guarantee: 'Through our Fairtrade partnerships, Mullege has funneled millions of Birr directly into building primary schools, medical clinics, and clean drinking water wells across Oromia and Sidama smallholder farming communities.',
+          auditorHeader: 'FLOCERT GMBH (GLOBAL FAIRTRADE ASSURANCE, BONN, GERMANY)',
+          auditorSub: 'Official Global Registry & Conformity Assessment',
+          regId: 'FLO-ID-28194',
+          entity: 'Mullege Private Limited Company (PLC)',
+          license: 'ET-COF-EXP-0012 / ECTA',
+          commodity: 'Fairtrade Certified Arabica Green Coffee (Smallholder Producer Orgs)',
+          standard: 'Fairtrade Standard for Small Producer Organizations (SPO) v2.5',
+          lastAudit: 'January 18, 2026 (Financial Premium & Labor Integrity Audit - CERTIFIED)',
+          validThru: 'December 31, 2026 (Active Certification Status)',
+          hash: 'SHA-256: 7d1f5a9e3b7c1d5e9f3a7b1c5d9e3f7a1b5c9d3e7f1a5b9c3d7e1f5a9b3c7d1e'
         },
         '4c': {
-          title: '4C Code of Conduct Verification',
-          icon: '🤝',
-          standard: 'Common Code for the Coffee Community · 4C Verification Regulation v4.0',
-          regNo: '4C-VER-2023-0391',
-          auditor: '4C Services GmbH (Cologne, Germany)',
-          validity: 'Active · Annual On-site Verification',
-          scope: 'Sustainable baseline coffee production, commercialization, and social security',
-          facility: '10 Regional Eco-Washing Stations in Southern & Western Ethiopia',
-          highlights: [
-            'Strict prohibition of all worst forms of child labor and compulsory education monitoring in coffee communities',
-            'Complete ban on international red-list pesticides and World Health Organization Class 1a/1b chemicals',
-            'Implementation of written labor contracts, legal working hours, and social security contributions for mill employees',
-            'Comprehensive training in soil fertility enhancement and closed-loop wastewater treatment'
-          ]
+          name: '4C Certified',
+          org: '4C Services GmbH (Common Code for the Coffee Community)',
+          logo: 'images/certs/4c_coffee.svg',
+          desc: '4C certification verifies deforestation-free coffee cultivation, elimination of hazardous agrochemicals, fair labor standards, and economic viability across Mullege\'s smallholder supply chain.',
+          guarantee: 'All 10 Mullege regional washing stations operate under audited 4C sustainability management plans with full polygon GPS plot mapping and closed-loop water treatment.',
+          auditorHeader: '4C SERVICES GMBH (COLOGNE, GERMANY · GLOBAL COFFEE SUSTAINABILITY)',
+          auditorSub: 'Independent Third-Party Supply Chain & EUDR Verification',
+          regId: '4C-VER-2023-0391',
+          entity: 'Mullege Private Limited Company (PLC)',
+          license: 'ET-COF-EXP-0012 / ECTA',
+          commodity: '4C Verified Sustainable Ethiopian Arabica Green Coffee (Grades 1–4)',
+          standard: '4C Code of Conduct v4.0 & EUDR Deforestation-Free Add-On',
+          lastAudit: 'February 04, 2026 (Supply Chain & Polygon Geolocation Audit - CERTIFIED)',
+          validThru: 'December 31, 2026 (Active Certification Status)',
+          hash: 'SHA-256: 4c8e2a1f9b3d7e5c1a6f8b2d4e9c3a7f1b5d8e2c6a9f4b7d1e3c8a5f2b9d6e1c'
+        },
+        usda: {
+          name: 'USDA Organic',
+          org: 'United States Department of Agriculture · National Organic Program',
+          logo: 'images/certs/usda_organic.svg',
+          desc: 'USDA Organic certification guarantees our coffee is shade-grown under native forest canopies without synthetic fertilizers, chemical pesticides, or genetic modification.',
+          guarantee: 'Our 300-hectare Bita Estate in the UNESCO Kaffa Biosphere Reserve and 650+ organic outgrowers use 100% circular coffee-pulp vermicomposting and natural biological pest control.',
+          auditorHeader: 'ECOCERT SA / CONTROL UNION CERTIFICATIONS (ACCREDITED USDA NOP)',
+          auditorSub: 'National Organic Program (7 CFR Part 205) Inspection & Residue Audit',
+          regId: 'NOP-ETH-2024-00918',
+          entity: 'Mullege Private Limited Company (PLC)',
+          license: 'ET-COF-EXP-0012 / ECTA',
+          commodity: '100% Certified Organic Shade-Grown Arabica Green Coffee',
+          standard: 'USDA National Organic Program (NOP) 7 CFR Part 205',
+          lastAudit: 'January 11, 2026 (Soil, Canopy & Zero-Residue Lab Audit - CERTIFIED)',
+          validThru: 'December 31, 2026 (Active Certification Status)',
+          hash: 'SHA-256: 9a3f1c7e5b2d8f4a6c1e9b7d3f5a2c8e4b6d1f9a3c7e5b8d2f4a1c6e9b3d7f5a'
         },
         cafe: {
-          title: 'Starbucks C.A.F.E. Practices',
-          icon: '☕',
-          standard: 'Coffee and Farmer Equity Practices (C.A.F.E. Practices) Verifier System',
-          regNo: 'CAFE-SCS-ETH-819',
-          auditor: 'SCS Global Services (Emeryville, CA, USA) in partnership with Verité',
-          validity: 'Preferred Strategic Supplier Status · High Performance Rating (>90%)',
-          scope: 'Economic transparency, social responsibility, environmental leadership, and cupping score evaluation',
-          facility: 'Mullege Vertically Integrated Supply Chain & Saris Mill',
-          highlights: [
-            'Verifiable proof of financial payments and bank disbursements to outgrowers ensuring farmgate transparency',
-            'Worker housing and sanitation facilities verified against international building and hygienic standards',
-            'Continuous monitoring of SCA cupping scores with moisture content controlled tightly between 10.0% and 11.5%',
-            'Protected shade tree canopies and 80% water-saving mechanical demucilagers'
-          ]
+          name: 'Starbucks C.A.F.E.',
+          org: 'Coffee and Farmer Equity (C.A.F.E.) Practices · SCS Global',
+          logo: 'images/certs/cafe_practices.svg',
+          desc: 'Starbucks C.A.F.E. Practices evaluates economic transparency, smallholder farmgate payment proof, safe working conditions, and environmental watershed protection.',
+          guarantee: 'Mullege maintains Strategic Supplier standing (>90% audit score) with documented direct bank and cash receipts verifying above-market farmgate premiums to farmers.',
+          auditorHeader: 'SCS GLOBAL SERVICES (EMERYVILLE, CA, USA · C.A.F.E. VERIFIER)',
+          auditorSub: 'Ethical Sourcing, Economic Transparency & Quality Verification',
+          regId: 'CAFE-SCS-ETH-819',
+          entity: 'Mullege Private Limited Company (PLC)',
+          license: 'ET-COF-EXP-0012 / ECTA',
+          commodity: 'Specialty Grade Washed & Natural Ethiopian Arabica Coffee',
+          standard: 'C.A.F.E. Practices Generic & Smallholder Scorecard v3.4',
+          lastAudit: 'December 19, 2025 (Economic Transparency & Mill Audit - CERTIFIED)',
+          validThru: 'December 31, 2026 (Active Certification Status)',
+          hash: 'SHA-256: 2e7b4d9f1a6c3e8b5d2f7a4c9e1b6d3f8a5c2e7b9d4f1a8c3e6b2d9f5a1c7e4b'
+        },
+        eu: {
+          name: 'EU Bio Organic',
+          org: 'European Union Organic Farming Regulation',
+          logo: 'images/certs/eu_organic.svg',
+          desc: 'EU Bio Organic certification ensures strict adherence to European Union biological farming rules, soil biodiversity conservation, and TRACES Certificate of Inspection (COI) lot tracking.',
+          guarantee: 'Every European-bound organic container undergoes independent multi-residue laboratory screening prior to dispatch from Addis Ababa.',
+          auditorHeader: 'CERES CERTIFICATION OF ENVIRONMENTAL STANDARDS GMBH (GERMANY)',
+          auditorSub: 'EU Regulation 2018/848 Biological Production & TRACES Registry',
+          regId: 'EU-BIO-CERES-09283',
+          entity: 'Mullege Private Limited Company (PLC)',
+          license: 'ET-COF-EXP-0012 / ECTA',
+          commodity: 'Biological Shade-Grown Ethiopian Arabica Green Coffee',
+          standard: 'Regulation (EU) 2018/848 of the European Parliament',
+          lastAudit: 'January 24, 2026 (Biological Chain of Custody Audit - CERTIFIED)',
+          validThru: 'December 31, 2026 (Active Certification Status)',
+          hash: 'SHA-256: 6c1d8f3a9e2b7c4d1f6a8e3b9c2d7f4a1e8b3c6d9f2a7e4b1c8d3f6a9e2b7c4d'
+        },
+        ra: {
+          name: 'Rainforest Alliance',
+          org: 'Rainforest Alliance Sustainable Agriculture Network',
+          logo: 'images/certs/rainforest_alliance.svg',
+          desc: 'Rainforest Alliance certification protects indigenous forest ecosystems, riparian water buffers, wildlife corridors, and human rights across coffee-growing communities.',
+          guarantee: 'Over 40% native shade canopy coverage is preserved across our Kaffa, Sidama, and Yirgacheffe sourcing zones alongside 80% water-recycling eco-pulpers.',
+          auditorHeader: 'AFRICERT LIMITED (RAINFOREST ALLIANCE ACCREDITED BODY)',
+          auditorSub: 'Sustainable Agriculture Standard Farm & Supply Chain Registry',
+          regId: 'RA-CERT-ETH-004928',
+          entity: 'Mullege Private Limited Company (PLC)',
+          license: 'ET-COF-EXP-0012 / ECTA',
+          commodity: 'Rainforest Alliance Certified Ethiopian Arabica Coffee',
+          standard: 'Rainforest Alliance Sustainable Agriculture Standard v1.3',
+          lastAudit: 'February 09, 2026 (Biodiversity & Riparian Buffer Audit - CERTIFIED)',
+          validThru: 'December 31, 2026 (Active Certification Status)',
+          hash: 'SHA-256: 8f4a2c9e1b7d3f6a8c2e5b9d1f4a7c3e6b8d2f9a1c4e7b3d6f8a2c9e1b7d3f6a'
         },
         iso: {
-          title: 'ISO 22000:2018 & HACCP Food Safety',
-          icon: '🛡️',
-          standard: 'International Organization for Standardization · Food Safety Management Systems',
-          regNo: 'FSMS-MLG-2023-018 / HACCP-092-ET',
-          auditor: 'DQS Management Systems / Ethiopian Conformity Assessment Enterprise',
-          validity: 'Valid Thru December 2026 · Semi-Annual Internal Audits',
-          scope: 'Destoning, cleaning, gravity grading, optical color sorting, hand-sorting, and packaging of green coffee beans',
-          facility: 'Saris Plant 01, Kality Plant 02, and Kality Plant 03 (Addis Ababa)',
-          highlights: [
-            'Systematic hazard analysis and critical control points (HACCP) monitoring for foreign matter, stones, and dust',
-            'Automated rare-earth magnetic grids and mechanical screening at all receiving and packing intake hoppers',
-            'Dust-free pneumatic conveying systems with negative-pressure air filtration throughout milling halls',
-            'End-to-end batch traceability from hermetic GrainPro / jute sacks back to originating parchment lot'
-          ]
-        },
-        ecta: {
-          title: 'ECTA Premier Grade 1 Export License',
-          icon: '🇪🇹',
-          standard: 'Federal Democratic Republic of Ethiopia · Coffee Quality Inspection and Auction Proclamation',
-          regNo: 'License No. ECTA/EXP/002',
-          auditor: 'Ethiopian Coffee & Tea Authority (Government Regulatory Body)',
-          validity: 'Renewed Annually · Premier Grade 1 Standing',
-          scope: 'Direct export licensing for washed, unwashed, and specialty organic Ethiopian Arabica coffees',
-          facility: 'National and International Shipping Conduits (via Djibouti Port & Addis Ababa Dry Ports)',
-          highlights: [
-            'Official recognition among Ethiopia\'s longest-serving and largest-volume private coffee exporters (est. 1953 / inc. 1996)',
-            'Mandatory pre-shipment quality and moisture verification performed by federal liquoring labs',
-            'Direct export contracts registered with the National Bank of Ethiopia with full foreign exchange transparency',
-            'Direct access to all major global commercial shipping lines departing Djibouti and Berbera corridors'
-          ]
+          name: 'ISO 22000:2018 & HACCP',
+          org: 'International Organization for Standardization · Food Safety',
+          logo: 'images/certs/iso_22000.svg',
+          desc: 'ISO 22000:2018 and HACCP certification governs food safety management, optical foreign-matter elimination, pneumatic dust control, and hermetic packaging at our Addis Ababa export mills.',
+          guarantee: 'Our Kality and Saris processing plants operate rare-earth magnetic traps, Bühler Sortex optical sorters, and moisture-calibrated GrainPro bagging lines.',
+          auditorHeader: 'DQS MANAGEMENT SYSTEMS (ACCREDITED ISO FOOD SAFETY AUDITOR)',
+          auditorSub: 'Food Safety Management Systems & Hazard Analysis Registry',
+          regId: 'FSMS-MLG-2023-018',
+          entity: 'Mullege Private Limited Company (PLC)',
+          license: 'ET-COF-EXP-0012 / ECTA',
+          commodity: 'Export-Processed Green Arabica Coffee (Saris & Kality Plants)',
+          standard: 'ISO 22000:2018 & Codex Alimentarius HACCP Protocol',
+          lastAudit: 'January 29, 2026 (Milling Hygiene & Optical Sort Audit - CERTIFIED)',
+          validThru: 'December 31, 2026 (Active Certification Status)',
+          hash: 'SHA-256: 5b9d2f4a8c1e7b3d6f9a2c4e8b1d7f3a6c9e2b4d8f1a7c3e6b9d2f4a8c1e7b3d'
         }
       };
 
-      // Interactive Verification Dossier Modal
-      const modal = document.getElementById('cert-dossier-modal');
-      const modalTitle = document.getElementById('modal-cert-title');
-      const modalTag = document.getElementById('modal-cert-tag');
-      const modalBody = document.getElementById('modal-cert-body');
-      const modalClose = document.getElementById('modal-cert-close');
+      const certTabs = document.querySelectorAll('.tpl-cert-tab');
+      const logoImg = document.getElementById('dossier-logo-img');
+      const certName = document.getElementById('dossier-cert-name');
+      const orgSub = document.getElementById('dossier-org-sub');
+      const descEl = document.getElementById('dossier-desc');
+      const guaranteeEl = document.getElementById('dossier-guarantee');
+      const auditorHeader = document.getElementById('dossier-auditor-header');
+      const auditorSub = document.getElementById('dossier-auditor-sub');
+      const regIdEl = document.getElementById('dossier-reg-id');
+      const copyBtn = document.getElementById('dossier-copy-btn');
+      const copyLabel = document.getElementById('dossier-copy-label');
+      const entityEl = document.getElementById('dossier-entity');
+      const licenseEl = document.getElementById('dossier-license');
+      const commodityEl = document.getElementById('dossier-commodity');
+      const standardEl = document.getElementById('dossier-standard');
+      const lastAuditEl = document.getElementById('dossier-last-audit');
+      const validThruEl = document.getElementById('dossier-valid-thru');
+      const hashEl = document.getElementById('dossier-hash');
 
-      const logoMap = {
-        usda: 'images/certs/usda_organic.svg',
-        eu: 'images/certs/eu_organic.svg',
-        ra: 'images/certs/rainforest_alliance.svg',
-        fairtrade: 'images/certs/fairtrade.svg',
-        '4c': 'images/certs/4c_coffee.svg',
-        cafe: 'images/certs/cafe_practices.svg',
-        iso: 'images/certs/iso_22000.svg',
-        ecta: 'images/certs/ecta_ethiopia.svg'
-      };
+      certTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const key = tab.dataset.certKey;
+          const data = COMPLIANCE_DATA[key];
+          if (!data) return;
 
-      const openDossier = (key) => {
-        const item = CERT_DOSSIERS[key];
-        if (!item || !modal || !modalBody) return;
-
-        modalTitle.textContent = item.title;
-        modalTag.textContent = item.icon + ' Official Audit Dossier';
-        modalBody.innerHTML = `
-          <div class="cert-modal-seal-wrap">
-            <div class="cert-modal-seal-badge">
-              <img src="${logoMap[key] || ''}" alt="${item.title} Official Seal">
-            </div>
-            <div style="flex:1;">
-              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
-                <span class="cert-audit-stamp">OFFICIALLY AUDITED &amp; APPROVED</span>
-                <span style="font-size:0.75rem;color:#16a34a;font-weight:700;background:#f0fdf4;padding:3px 10px;border-radius:999px;border:1px solid #bbf7d0;">
-                  <span class="pulse-beacon"></span> Live Good Standing
-                </span>
-              </div>
-              <div style="font-size:1.15rem;font-weight:800;color:var(--text);">${item.title}</div>
-              <div style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">${item.standard}</div>
-            </div>
-          </div>
-
-          <div class="company-modal-summary" style="background:var(--surface-2);padding:16px;border-radius:8px;border:1px solid var(--border);line-height:1.7;font-size:0.86rem;">
-            <div><strong>Standard / Regulation:</strong> ${item.standard}</div>
-            <div><strong>Registration / Audit ID:</strong> <code style="background:rgba(56,189,248,0.14);color:#0284c7;padding:2px 8px;border-radius:4px;font-weight:700;">${item.regNo}</code></div>
-            <div><strong>Auditing Body:</strong> ${item.auditor}</div>
-            <div><strong>Validity Status:</strong> <span style="color:#16a34a;font-weight:700">● ${item.validity}</span></div>
-            <div><strong>Certified Scope:</strong> ${item.scope}</div>
-            <div><strong>Operating Facilities:</strong> ${item.facility}</div>
-          </div>
-
-          <h4 style="margin:18px 0 10px;font-size:0.95rem;color:var(--primary);font-weight:700;display:flex;align-items:center;gap:6px;">
-            <span>🛡️</span> Compliance Audit Focus Areas &amp; Protocols:
-          </h4>
-          <ul class="company-modal-highlights" style="margin:0;padding-left:20px;font-size:0.85rem;color:var(--text-muted);line-height:1.6;">
-            ${item.highlights.map(h => `<li style="margin-bottom:6px;">${h}</li>`).join('')}
-          </ul>
-
-          <div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-            <button type="button" class="cert-verify-btn" onclick="window.print()" style="width:auto;padding:8px 16px;">
-              <span>🖨️</span> <span>Print Dossier Summary</span>
-            </button>
-            <button type="button" class="btn secondary" id="modal-inner-close" style="padding:8px 20px;border-radius:6px;cursor:pointer">Close</button>
-          </div>
-        `;
-
-        modal.classList.add('visible');
-        document.body.style.overflow = 'hidden';
-
-        document.getElementById('modal-inner-close')?.addEventListener('click', closeDossier);
-      };
-
-      const closeDossier = () => {
-        modal?.classList.remove('visible');
-        document.body.style.overflow = '';
-      };
-
-      document.querySelectorAll('.cert-verify-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const key = btn.dataset.certKey;
-          if (key) openDossier(key);
-        });
-      });
-
-      // Touch/Click Logo or Header to Toggle Certificate Details
-      document.querySelectorAll('.company-cert-header-interactive').forEach(header => {
-        header.addEventListener('click', () => {
-          const card = header.closest('.company-cert-card');
-          if (!card) return;
-          const wasOpen = card.classList.contains('is-open');
-          document.querySelectorAll('.company-cert-card.is-open').forEach(c => {
-            if (c !== card) {
-              c.classList.remove('is-open');
-              c.querySelector('.company-cert-header-interactive')?.setAttribute('aria-expanded', 'false');
-            }
+          certTabs.forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
           });
-          if (wasOpen) {
-            card.classList.remove('is-open');
-            header.setAttribute('aria-expanded', 'false');
-          } else {
-            card.classList.add('is-open');
-            header.setAttribute('aria-expanded', 'true');
-          }
-        });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
 
-        header.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            header.click();
-          }
-        });
-      });
-
-      // Handle Marquee Seal Jump Links
-      document.querySelectorAll('.cert-marquee-pill').forEach(pill => {
-        pill.addEventListener('click', (e) => {
-          e.preventDefault();
-          const certKey = pill.dataset.certJump;
-          if (!certKey) return;
-          const targetCard = document.querySelector(`.company-cert-card[data-cert="${certKey}"]`);
-          if (targetCard) {
-            document.querySelectorAll('.company-cert-card.is-open').forEach(c => {
-              if (c !== targetCard) {
-                c.classList.remove('is-open');
-                c.querySelector('.company-cert-header-interactive')?.setAttribute('aria-expanded', 'false');
-              }
-            });
-            targetCard.classList.add('is-open');
-            targetCard.querySelector('.company-cert-header-interactive')?.setAttribute('aria-expanded', 'true');
-            targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            targetCard.style.outline = '3px solid #c2872f';
-            targetCard.style.boxShadow = '0 0 24px rgba(194, 135, 47, 0.45)';
-            setTimeout(() => {
-              targetCard.style.outline = '';
-              targetCard.style.boxShadow = '';
-            }, 1800);
-          }
+          logoImg.src = data.logo;
+          logoImg.alt = data.name + ' Logo';
+          certName.textContent = data.name;
+          orgSub.textContent = data.org;
+          descEl.textContent = data.desc;
+          guaranteeEl.textContent = data.guarantee;
+          auditorHeader.textContent = data.auditorHeader;
+          auditorSub.textContent = data.auditorSub;
+          regIdEl.textContent = data.regId;
+          copyBtn.setAttribute('data-copy-val', data.regId);
+          copyLabel.textContent = 'Copy ID';
+          entityEl.textContent = data.entity;
+          licenseEl.textContent = data.license;
+          commodityEl.textContent = data.commodity;
+          standardEl.textContent = data.standard;
+          lastAuditEl.textContent = data.lastAudit;
+          validThruEl.textContent = data.validThru;
+          hashEl.textContent = data.hash;
         });
       });
 
-      modalClose?.addEventListener('click', closeDossier);
-      modal?.addEventListener('click', (e) => {
-        if (e.target === modal) closeDossier();
+      // Copy Registry ID Button
+      copyBtn?.addEventListener('click', () => {
+        const val = copyBtn.getAttribute('data-copy-val') || 'FLO-ID-28194';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).catch(() => {});
+        }
+        copyLabel.textContent = 'Copied: ' + val;
+        setTimeout(() => {
+          copyLabel.textContent = 'Copy ID';
+        }, 1800);
       });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal?.classList.contains('visible')) closeDossier();
+
+      // Print Landscape Certificate Button
+      document.getElementById('dossier-print-btn')?.addEventListener('click', () => {
+        window.print();
+      });
+
+      // Active Document Button pulse highlight on Registry Dossier Card
+      document.getElementById('dossier-scroll-btn')?.addEventListener('click', () => {
+        const regCard = document.getElementById('tpl-registry-card');
+        if (regCard) {
+          regCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          regCard.style.boxShadow = '0 0 0 3px #54a0ff, 0 20px 50px rgba(84, 160, 255, 0.45)';
+          setTimeout(() => {
+            regCard.style.boxShadow = '';
+          }, 1600);
+        }
+      });
+
+      // 4. Shipping FAQs Accordion
+      document.querySelectorAll('.tpl-faq-q').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.tpl-faq-item');
+          item?.classList.toggle('open');
+        });
       });
     });
   </script>

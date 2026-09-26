@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" width="100%" height="100%">
+  <defs>
+    <style>
+      .mullege-wordmark {
+        font-family: 'Poppins', 'Inter', 'Montserrat', 'Arial Black', sans-serif;
+        font-weight: 800;
+        font-size: 86px;
+        letter-spacing: 0.025em;
+        fill: #ffffff;
+      }
+    </style>
+  </defs>
+
+  <!-- 1. Crisp White Outer Arch & Central Vertical Pillar for Dark Blue Night Mode -->
+  <path d="
+    M 254 468
+    A 278 278 0 1 1 746 468
+    L 678 468
+    A 214 214 0 1 0 322 468
+    Z
+  " fill="#ffffff" />
+
+  <path d="
+    M 455 104
+    Q 473 108 473 130
+    L 473 450
+    L 527 450
+    L 527 130
+    Q 527 108 545 104
+    Z
+  " fill="#ffffff" />
+
+  <!-- 2. Luminous Sky-Blue Interwoven Amharic 'ሙ' (Mu) Emblem -->
+  <path fill="#4cc3ff" fill-rule="evenodd" d="
+    M 500 172
+    C 392 172, 334 244, 334 334
+    C 334 374, 348 404, 370 420
+    L 450 420
+    L 450 252
+    C 464 234, 481 226, 500 226
+    C 519 226, 536 234, 548 252
+    L 548 420
+    L 626 420
+    C 648 404, 662 374, 664 330
+    L 698 330
+    L 698 286
+    L 660 286
+    C 644 216, 588 172, 500 172
+    Z
+
+    M 416 268
+    L 416 374
+    C 396 374, 388 350, 388 321
+    C 388 292, 396 268, 416 268
+    Z
+
+    M 578 268
+    C 598 268, 606 292, 606 321
+    C 606 350, 598 374, 578 374
+    L 578 268
+    Z
+  " />
+
+  <!-- 3. Luminous Sky-Blue Horizontal Pedestal Bar -->
+  <rect x="226" y="506" width="548" height="56" rx="4" fill="#4cc3ff" />
+
+  <!-- 4. Bold White MULLEGE COFFEE Wordmark -->
+  <text x="500" y="684" text-anchor="middle" class="mullege-wordmark">MULLEGE COFFEE</text>
+</svg>
