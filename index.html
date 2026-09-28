@@ -12,7 +12,7 @@
   <link rel="icon" href="images/mullege-logo.png" type="image/png" sizes="1024x1024">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Noto+Sans+Ethiopic&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20260926-7">
+  <link rel="stylesheet" href="style.css?v=20260928-2">
   <script>
     // Tier 1 Google Maps Platform Quota Defense & Authentication Error Listener
     window.gm_authFailure = () => {
@@ -31,7 +31,7 @@
       if (banner) banner.style.display = 'block';
     });
   </script>
-  <script src="scripts/theme.js?v=20260926-6"></script>
+  <script src="scripts/theme.js?v=20260928-1"></script>
   <script src="scripts/i18n.js?v=20260917-2"></script>
   <script src="scripts/scroll-to-top.js?v=20260917-1"></script>
   <script src="scripts/d3.min.js"></script>
@@ -1358,9 +1358,15 @@
 
     <!-- Certifications & Sustainability (Compact Small Logo + Touch-to-Reveal) -->
     <section class="content-card" id="certifications">
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
-        <h2 data-i18n="cert_title" style="margin:0;">🏅 International Certifications &amp; Sustainability</h2>
-        <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">Hover any card to see what each certification measures · Click to expand</span>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+        <div>
+          <h2 data-i18n="cert_title" style="margin:0;">🏅 International Certifications &amp; Sustainability</h2>
+          <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">Hover any card to see what each certification measures · Click to expand or inspect in full screen</span>
+        </div>
+        <button type="button" class="cert-lightbox-launch-btn" data-open-cert-lightbox="usda">
+          <span>🖼️</span>
+          <span>Open Full-Screen Certificate Lightbox (8)</span>
+        </button>
       </div>
       <div class="cert-grid" id="home-cert-grid">
         <div class="cert-card" tabindex="0" role="button" aria-expanded="false" aria-describedby="tt-home-usda">
@@ -1383,6 +1389,7 @@
             <div class="cert-info" style="flex:1;min-width:0;">
               <h4>USDA Organic</h4>
             </div>
+            <button type="button" class="cert-card-quick-lb" data-open-cert-lightbox="usda" title="Inspect USDA Organic in Full-Screen Lightbox" aria-label="Inspect USDA Organic in Full-Screen Lightbox">🔍</button>
             <div class="cert-expand-indicator" aria-hidden="true">▾</div>
           </div>
           <div class="cert-card-details">
@@ -1392,6 +1399,7 @@
                 <span>Audited: <strong>ECOCERT SA</strong></span>
                 <span class="cert-export-id-chip" style="font-size:0.7rem;padding:2px 6px;">NOP-ETH-2024-00918</span>
               </div>
+              <button type="button" class="cert-card-lb-btn" data-open-cert-lightbox="usda">🖼️ Inspect Full-Screen Certificate &amp; Audit</button>
             </div>
           </div>
         </div>
@@ -1416,6 +1424,7 @@
             <div class="cert-info" style="flex:1;min-width:0;">
               <h4>EU Organic Farming</h4>
             </div>
+            <button type="button" class="cert-card-quick-lb" data-open-cert-lightbox="eu" title="Inspect EU Organic Farming in Full-Screen Lightbox" aria-label="Inspect EU Organic Farming in Full-Screen Lightbox">🔍</button>
             <div class="cert-expand-indicator" aria-hidden="true">▾</div>
           </div>
           <div class="cert-card-details">
@@ -1425,6 +1434,7 @@
                 <span>Audited: <strong>CERES GmbH</strong></span>
                 <span class="cert-export-id-chip" style="font-size:0.7rem;padding:2px 6px;">EU-BIO-CERES-09283</span>
               </div>
+              <button type="button" class="cert-card-lb-btn" data-open-cert-lightbox="eu">🖼️ Inspect Full-Screen Certificate &amp; Audit</button>
             </div>
           </div>
         </div>
@@ -1449,6 +1459,7 @@
             <div class="cert-info" style="flex:1;min-width:0;">
               <h4>Rainforest Alliance</h4>
             </div>
+            <button type="button" class="cert-card-quick-lb" data-open-cert-lightbox="ra" title="Inspect Rainforest Alliance in Full-Screen Lightbox" aria-label="Inspect Rainforest Alliance in Full-Screen Lightbox">🔍</button>
             <div class="cert-expand-indicator" aria-hidden="true">▾</div>
           </div>
           <div class="cert-card-details">
@@ -1458,6 +1469,7 @@
                 <span>Audited: <strong>AfriCert Ltd.</strong></span>
                 <span class="cert-export-id-chip" style="font-size:0.7rem;padding:2px 6px;">RA-CERT-ETH-004928</span>
               </div>
+              <button type="button" class="cert-card-lb-btn" data-open-cert-lightbox="ra">🖼️ Inspect Full-Screen Certificate &amp; Audit</button>
             </div>
           </div>
         </div>
@@ -1482,6 +1494,7 @@
             <div class="cert-info" style="flex:1;min-width:0;">
               <h4>Fairtrade International</h4>
             </div>
+            <button type="button" class="cert-card-quick-lb" data-open-cert-lightbox="fairtrade" title="Inspect Fairtrade International in Full-Screen Lightbox" aria-label="Inspect Fairtrade International in Full-Screen Lightbox">🔍</button>
             <div class="cert-expand-indicator" aria-hidden="true">▾</div>
           </div>
           <div class="cert-card-details">
@@ -1491,6 +1504,7 @@
                 <span>Audited: <strong>FLOCERT GmbH</strong></span>
                 <span class="cert-export-id-chip" style="font-size:0.7rem;padding:2px 6px;">FLO-ID-28194</span>
               </div>
+              <button type="button" class="cert-card-lb-btn" data-open-cert-lightbox="fairtrade">🖼️ Inspect Full-Screen Certificate &amp; Audit</button>
             </div>
           </div>
         </div>
@@ -1515,6 +1529,7 @@
             <div class="cert-info" style="flex:1;min-width:0;">
               <h4>4C Code of Conduct</h4>
             </div>
+            <button type="button" class="cert-card-quick-lb" data-open-cert-lightbox="4c" title="Inspect 4C Code of Conduct in Full-Screen Lightbox" aria-label="Inspect 4C Code of Conduct in Full-Screen Lightbox">🔍</button>
             <div class="cert-expand-indicator" aria-hidden="true">▾</div>
           </div>
           <div class="cert-card-details">
@@ -1524,6 +1539,7 @@
                 <span>Audited: <strong>4C Services</strong></span>
                 <span class="cert-export-id-chip" style="font-size:0.7rem;padding:2px 6px;">4C-VER-2023-0391</span>
               </div>
+              <button type="button" class="cert-card-lb-btn" data-open-cert-lightbox="4c">🖼️ Inspect Full-Screen Certificate &amp; Audit</button>
             </div>
           </div>
         </div>
@@ -1548,6 +1564,7 @@
             <div class="cert-info" style="flex:1;min-width:0;">
               <h4>C.A.F.E. Practices</h4>
             </div>
+            <button type="button" class="cert-card-quick-lb" data-open-cert-lightbox="cafe" title="Inspect C.A.F.E. Practices in Full-Screen Lightbox" aria-label="Inspect C.A.F.E. Practices in Full-Screen Lightbox">🔍</button>
             <div class="cert-expand-indicator" aria-hidden="true">▾</div>
           </div>
           <div class="cert-card-details">
@@ -1557,6 +1574,7 @@
                 <span>Audited: <strong>SCS Global</strong></span>
                 <span class="cert-export-id-chip" style="font-size:0.7rem;padding:2px 6px;">CAFE-SCS-ETH-819</span>
               </div>
+              <button type="button" class="cert-card-lb-btn" data-open-cert-lightbox="cafe">🖼️ Inspect Full-Screen Certificate &amp; Audit</button>
             </div>
           </div>
         </div>
@@ -1581,6 +1599,7 @@
             <div class="cert-info" style="flex:1;min-width:0;">
               <h4>ISO 22000:2018 &amp; HACCP</h4>
             </div>
+            <button type="button" class="cert-card-quick-lb" data-open-cert-lightbox="iso" title="Inspect ISO 22000 & HACCP in Full-Screen Lightbox" aria-label="Inspect ISO 22000 & HACCP in Full-Screen Lightbox">🔍</button>
             <div class="cert-expand-indicator" aria-hidden="true">▾</div>
           </div>
           <div class="cert-card-details">
@@ -1590,6 +1609,7 @@
                 <span>Audited: <strong>DQS GmbH</strong></span>
                 <span class="cert-export-id-chip" style="font-size:0.7rem;padding:2px 6px;">FSMS-MLG-2023-018</span>
               </div>
+              <button type="button" class="cert-card-lb-btn" data-open-cert-lightbox="iso">🖼️ Inspect Full-Screen Certificate &amp; Audit</button>
             </div>
           </div>
         </div>
@@ -1614,6 +1634,7 @@
             <div class="cert-info" style="flex:1;min-width:0;">
               <h4>ECTA Premier License</h4>
             </div>
+            <button type="button" class="cert-card-quick-lb" data-open-cert-lightbox="ecta" title="Inspect ECTA Premier License in Full-Screen Lightbox" aria-label="Inspect ECTA Premier License in Full-Screen Lightbox">🔍</button>
             <div class="cert-expand-indicator" aria-hidden="true">▾</div>
           </div>
           <div class="cert-card-details">
@@ -1623,20 +1644,27 @@
                 <span>Issued: <strong>FDRE ECTA</strong></span>
                 <span class="cert-export-id-chip" style="font-size:0.7rem;padding:2px 6px;">ECTA/EXP/002</span>
               </div>
+              <button type="button" class="cert-card-lb-btn" data-open-cert-lightbox="ecta">🖼️ Inspect Full-Screen Certificate &amp; Audit</button>
             </div>
           </div>
         </div>
       </div>
-      <div style="text-align:center;margin-top:22px;">
+      <div style="display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:22px;">
+        <button type="button" class="cert-lightbox-launch-btn" data-open-cert-lightbox="usda" style="padding:10px 22px;font-size:0.86rem;">
+          <span>🖼️</span>
+          <span>Swipe Through All 8 Sustainability Certificates (Full-Screen Lightbox)</span>
+        </button>
         <a href="company-history.html#sec-certs" class="btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:10px 24px;border-radius:999px;font-weight:700;text-decoration:none;">
           <span>🏅</span>
           <span>Explore Full 70-Year History, SPO Registry &amp; Verification Dossiers →</span>
         </a>
       </div>
+      <script src="scripts/cert-lightbox.js?v=20260927-2"></script>
       <script>
         document.addEventListener('DOMContentLoaded', () => {
           document.querySelectorAll('#home-cert-grid .cert-card').forEach(card => {
-            card.addEventListener('click', () => {
+            card.addEventListener('click', (e) => {
+              if (e.target.closest('[data-open-cert-lightbox]')) return;
               const wasOpen = card.classList.contains('is-open');
               document.querySelectorAll('#home-cert-grid .cert-card.is-open').forEach(c => {
                 if (c !== card) {
@@ -1648,6 +1676,7 @@
               card.setAttribute('aria-expanded', String(!wasOpen));
             });
             card.addEventListener('keydown', (e) => {
+              if (e.target.closest('[data-open-cert-lightbox]')) return;
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
                 card.click();

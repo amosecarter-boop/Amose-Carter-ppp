@@ -729,7 +729,323 @@
         }
 
         updateLabel();
+
+        // 4. Mount Universal Top Scroll Progress Bar
+        if (!document.getElementById('mullege-scroll-progress')) {
+            const progressBar = document.createElement('div');
+            progressBar.id = 'mullege-scroll-progress';
+            progressBar.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(progressBar);
+
+            const updateScrollProgress = () => {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+                const docHeight = Math.max(
+                    document.documentElement.scrollHeight - document.documentElement.clientHeight,
+                    1
+                );
+                const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+                progressBar.style.width = pct + '%';
+            };
+            window.addEventListener('scroll', updateScrollProgress, { passive: true });
+            updateScrollProgress();
+        }
+
+        // 5. Mount Universal Quick Command Palette (Cmd+K / Ctrl+K) & Nav Bar Trigger
+        mountCommandPalette();
+
+        // 6. Upgrade Standard Page Footer into 4-Column Mullege Enterprise Footer
+        upgradeEnterpriseFooter();
     };
+
+    const COMMAND_ITEMS = [
+        { group: 'Portals & Pages', icon: '🏠', title: 'Home & Origins Portal', sub: 'Enterprise overview, interactive map, pipeline & sensory radar', badge: 'Page', url: 'index.html' },
+        { group: 'Portals & Pages', icon: '📦', title: 'Our Coffee Catalog', sub: 'Yirgacheffe, Sidama, Guji, Kaffa, Limu & Harrar export lots', badge: 'Catalog', url: 'our-coffee.html' },
+        { group: 'Portals & Pages', icon: '🏛️', title: 'History, Heritage & 8 Certifications', sub: 'Est. 1953 timeline, SPO registry & compliance dossiers', badge: 'Heritage', url: 'company-history.html' },
+        { group: 'Portals & Pages', icon: '👥', title: 'HR & Staff Command Center', sub: 'Executive dashboard, directory, appraisals, leave & payroll', badge: 'HR Portal', url: 'hr-portal.html' },
+        { group: 'Portals & Pages', icon: '✉️', title: 'Contact Addis Ababa Headquarters', sub: 'Export trading desk, Bole HQ & global buyer inquiries', badge: 'Contact', url: 'contact.html' },
+        { group: 'Interactive Explorers & Lightbox', icon: '🖼️', title: 'Full-Screen Sustainability Certificate Lightbox', sub: 'Swipe & inspect all 8 official export certificates & audit pillars', badge: '8 Certs', action: 'open-cert-lightbox' },
+        { group: 'Interactive Explorers & Lightbox', icon: '🗺️', title: 'Ethiopian Coffee Origins Map', sub: 'Bita Estate, 10 washing mills, 3 Addis plants & live weather', badge: 'Map', url: 'index.html#coffee-origins-map-section' },
+        { group: 'Interactive Explorers & Lightbox', icon: '🌱', title: 'Bean-to-Cup Supply Chain Pipeline', sub: '4-stage interactive harvest, wet mill, Q-lab & export tour', badge: 'Pipeline', url: 'index.html#supply-chain-pipeline-section' },
+        { group: 'Interactive Explorers & Lightbox', icon: '☕', title: 'Terroir & Sensory Cupping Radar', sub: 'Animated 5-axis SCA sensory profiles across 6 origins', badge: 'SCA 88–93+', url: 'index.html#coffee-terroir-radar-section' },
+        { group: 'Staff & HR Productivity Tools', icon: '📅', title: 'Employee Attendance Tracker', sub: 'Daily punch register, monthly summary & Excel export', badge: 'Tool', url: 'attendance.html' },
+        { group: 'Staff & HR Productivity Tools', icon: '🧮', title: 'Ethiopian FY Leave Calculator', sub: 'Compute employee leave entitlements across fiscal years', badge: 'Tool', url: 'leave.html' },
+        { group: 'Staff & HR Productivity Tools', icon: '🔤', title: 'Amharic ↔ English Name Transliterator', sub: 'Ge\'ez Fidel to English phonetic name converter', badge: 'Tool', url: 'translate.html' },
+        { group: 'Staff & HR Productivity Tools', icon: '🪪', title: 'Employee ID Card Studio (CR80)', sub: 'Dual-sided bilingual security badge generator & print studio', badge: 'Studio', url: 'id-card.html' },
+        { group: 'Quick Actions', icon: '🌓', title: 'Toggle Day / Night Theme', sub: 'Switch between Crisp Day Mode and Deep Highland Night Mode', badge: 'Theme', action: 'toggle-theme' },
+        { group: 'Quick Actions', icon: '🌐', title: 'Switch Language (English ↔ አማርኛ)', sub: 'Toggle bilingual English and Amharic interface labels', badge: 'i18n', action: 'toggle-lang' }
+    ];
+
+    function mountCommandPalette() {
+        // Inject Quick Jump button into primary <nav> if present
+        const primaryNav = document.querySelector('body > nav:not(.breadcrumb-trail)');
+        if (primaryNav && !primaryNav.querySelector('.nav-cmd-trigger')) {
+            const cmdBtn = document.createElement('button');
+            cmdBtn.type = 'button';
+            cmdBtn.className = 'nav-cmd-trigger no-print';
+            cmdBtn.setAttribute('aria-label', 'Open Quick Jump Command Palette (Ctrl+K)');
+            cmdBtn.setAttribute('title', 'Quick Jump across all pages, tools & certificates (Ctrl+K / ⌘K)');
+            cmdBtn.innerHTML = '<span>🔍</span><span>Quick Jump</span><kbd>⌘K</kbd>';
+            cmdBtn.addEventListener('click', () => openCommandPalette());
+            primaryNav.appendChild(cmdBtn);
+        }
+
+        if (document.getElementById('mullege-cmd-palette-overlay')) return;
+
+        const overlay = document.createElement('div');
+        overlay.id = 'mullege-cmd-palette-overlay';
+        overlay.className = 'mullege-cmd-overlay no-print';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-label', 'Mullege Quick Jump Command Palette');
+
+        overlay.innerHTML = `
+            <div class="mullege-cmd-modal">
+                <div class="mullege-cmd-search-bar">
+                    <span class="mullege-cmd-search-icon" aria-hidden="true">🔍</span>
+                    <input type="text" id="mullege-cmd-input" class="mullege-cmd-input" placeholder="Jump to any page, coffee origin, HR tool, or certificate..." autocomplete="off" />
+                    <button type="button" id="mullege-cmd-close" class="mullege-cmd-esc-btn" title="Close (ESC)">ESC</button>
+                </div>
+                <div class="mullege-cmd-list" id="mullege-cmd-list" role="listbox"></div>
+                <div class="mullege-cmd-footer">
+                    <div class="mullege-cmd-hints">
+                        <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+                        <span><kbd>↵</kbd> Open</span>
+                        <span><kbd>ESC</kbd> Close</span>
+                    </div>
+                    <span>Mullege Coffee Exporter Plc · Est. 1953</span>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+
+        const inputEl = document.getElementById('mullege-cmd-input');
+        const listEl = document.getElementById('mullege-cmd-list');
+        const closeBtn = document.getElementById('mullege-cmd-close');
+        let selectedIdx = 0;
+        let filteredItems = COMMAND_ITEMS.slice();
+
+        const executeItem = (item) => {
+            if (!item) return;
+            closeCommandPalette();
+            if (item.action === 'toggle-theme') {
+                document.getElementById('theme-toggle')?.click();
+                return;
+            }
+            if (item.action === 'toggle-lang') {
+                document.getElementById('lang-toggle')?.click();
+                return;
+            }
+            if (item.action === 'open-cert-lightbox') {
+                if (window.MullegeCertLightbox && typeof window.MullegeCertLightbox.open === 'function') {
+                    window.MullegeCertLightbox.open('usda');
+                } else {
+                    window.location.href = 'company-history.html#sec-certs';
+                }
+                return;
+            }
+            if (item.url) {
+                window.location.href = item.url;
+            }
+        };
+
+        const renderList = (query = '') => {
+            const q = query.trim().toLowerCase();
+            filteredItems = COMMAND_ITEMS.filter(it =>
+                !q ||
+                it.title.toLowerCase().includes(q) ||
+                it.sub.toLowerCase().includes(q) ||
+                it.group.toLowerCase().includes(q) ||
+                it.badge.toLowerCase().includes(q)
+            );
+            if (selectedIdx >= filteredItems.length) selectedIdx = 0;
+
+            if (filteredItems.length === 0) {
+                listEl.innerHTML = `<div style="padding:28px 16px;text-align:center;color:var(--text-muted);font-size:0.86rem;">No matching destinations found for "${query}".</div>`;
+                return;
+            }
+
+            let html = '';
+            let lastGroup = '';
+            filteredItems.forEach((item, idx) => {
+                if (item.group !== lastGroup) {
+                    lastGroup = item.group;
+                    html += `<div class="mullege-cmd-group-label">${item.group}</div>`;
+                }
+                html += `
+                    <div class="mullege-cmd-item ${idx === selectedIdx ? 'is-selected' : ''}" role="option" aria-selected="${idx === selectedIdx}" data-cmd-idx="${idx}">
+                        <div class="mullege-cmd-item-icon">${item.icon}</div>
+                        <div class="mullege-cmd-item-body">
+                            <div class="mullege-cmd-item-title">${item.title}</div>
+                            <div class="mullege-cmd-item-sub">${item.sub}</div>
+                        </div>
+                        <span class="mullege-cmd-item-badge">${item.badge}</span>
+                    </div>
+                `;
+            });
+            listEl.innerHTML = html;
+
+            listEl.querySelectorAll('.mullege-cmd-item').forEach(el => {
+                el.addEventListener('click', () => {
+                    const idx = Number(el.getAttribute('data-cmd-idx'));
+                    executeItem(filteredItems[idx]);
+                });
+            });
+        };
+
+        function openCommandPalette() {
+            selectedIdx = 0;
+            if (inputEl) inputEl.value = '';
+            renderList('');
+            overlay.classList.add('is-open');
+            setTimeout(() => inputEl?.focus(), 50);
+        }
+
+        function closeCommandPalette() {
+            overlay.classList.remove('is-open');
+        }
+
+        window.MullegeCommandPalette = { open: openCommandPalette, close: closeCommandPalette };
+
+        inputEl?.addEventListener('input', (e) => {
+            selectedIdx = 0;
+            renderList(e.target.value);
+        });
+
+        closeBtn?.addEventListener('click', closeCommandPalette);
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) closeCommandPalette();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                if (overlay.classList.contains('is-open')) {
+                    closeCommandPalette();
+                } else {
+                    openCommandPalette();
+                }
+                return;
+            }
+            if (!overlay.classList.contains('is-open')) return;
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                closeCommandPalette();
+            } else if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (filteredItems.length > 0) {
+                    selectedIdx = (selectedIdx + 1) % filteredItems.length;
+                    renderList(inputEl?.value || '');
+                }
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (filteredItems.length > 0) {
+                    selectedIdx = (selectedIdx - 1 + filteredItems.length) % filteredItems.length;
+                    renderList(inputEl?.value || '');
+                }
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                executeItem(filteredItems[selectedIdx]);
+            }
+        });
+    }
+
+    function upgradeEnterpriseFooter() {
+        const footer = document.querySelector('body > footer');
+        if (!footer || footer.classList.contains('mullege-upgraded-footer')) return;
+
+        footer.classList.add('mullege-upgraded-footer');
+
+        const formatAddisTime = () => {
+            try {
+                return new Intl.DateTimeFormat('en-US', {
+                    timeZone: 'Africa/Addis_Ababa',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                }).format(new Date());
+            } catch (e) {
+                return 'EAT (UTC+3)';
+            }
+        };
+
+        footer.innerHTML = `
+            <div class="mullege-footer-inner">
+                <div class="mullege-footer-grid">
+                    <div class="mullege-footer-col">
+                        <div class="mullege-footer-brand-row">
+                            <img src="images/mullege-company-logo.svg" alt="Mullege Coffee Exporter Plc" class="mullege-footer-logo" width="48" height="40" referrerPolicy="no-referrer" />
+                            <div>
+                                <div class="mullege-footer-brand-title">Mullege Coffee Exporter Plc</div>
+                                <div class="mullege-footer-brand-sub">Est. 1953 · Premier Ethiopian Arabica Exporter</div>
+                            </div>
+                        </div>
+                        <p class="mullege-footer-desc">
+                            Connecting Ethiopia's finest heirloom Arabica coffee from Bita Estate and 20,000+ smallholder partners across Kaffa, Yirgacheffe, Sidama, Guji, Limu, and Harrar to 30+ global destinations.
+                        </p>
+                        <div class="mullege-footer-status-bar">
+                            <span class="mullege-footer-status-dot"></span>
+                            <span>Addis Ababa HQ (<span class="mullege-hq-clock" id="mullege-hq-clock">${formatAddisTime()}</span> EAT) · Export Desk Active</span>
+                        </div>
+                    </div>
+
+                    <div class="mullege-footer-col">
+                        <h4>Coffee &amp; Origins</h4>
+                        <ul class="mullege-footer-links">
+                            <li><a href="our-coffee.html">→ Export Coffee Catalog</a></li>
+                            <li><a href="index.html#coffee-origins-map-section">→ Ethiopian Origins Map</a></li>
+                            <li><a href="index.html#supply-chain-pipeline-section">→ Bean-to-Cup Pipeline</a></li>
+                            <li><a href="index.html#coffee-terroir-radar-section">→ Terroir Sensory Radar</a></li>
+                            <li><a href="company-history.html">→ 70-Year Heritage &amp; 8 Certs</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="mullege-footer-col">
+                        <h4>Staff &amp; HR Operations</h4>
+                        <ul class="mullege-footer-links">
+                            <li><a href="hr-portal.html">→ HR &amp; Staff Command Center</a></li>
+                            <li><a href="attendance.html">→ Daily Attendance Tracker</a></li>
+                            <li><a href="leave.html">→ Ethiopian FY Leave Calculator</a></li>
+                            <li><a href="translate.html">→ Amharic Name Transliterator</a></li>
+                            <li><a href="id-card.html">→ CR80 Employee ID Studio</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="mullege-footer-col">
+                        <h4>Addis Ababa Headquarters</h4>
+                        <div class="mullege-footer-hq-item">
+                            <strong>Corporate HQ:</strong> Bole Sub-City, Addis Ababa, Ethiopia
+                        </div>
+                        <div class="mullege-footer-hq-item">
+                            <strong>Export Plants:</strong> 3 Central Processing Mills (300 MT/Day) &amp; CQI Liquoring Lab
+                        </div>
+                        <div class="mullege-footer-hq-item">
+                            <strong>Federal License:</strong> ECTA Premier Grade 1 · <code>ECTA/EXP/002</code>
+                        </div>
+                        <div style="margin-top:10px;">
+                            <a href="contact.html" style="color:#60a5fa;font-size:0.82rem;font-weight:700;text-decoration:none;">Contact Export Trading Desk →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mullege-footer-bottom">
+                    <div>© 2026 Mullege Coffee Exporter Plc. All Rights Reserved.</div>
+                    <div class="mullege-footer-cert-pills">
+                        <span class="mullege-footer-cert-pill">USDA Organic</span>
+                        <span>·</span>
+                        <span class="mullege-footer-cert-pill">EU Organic</span>
+                        <span>·</span>
+                        <span class="mullege-footer-cert-pill">Rainforest Alliance</span>
+                        <span>·</span>
+                        <span class="mullege-footer-cert-pill">Fairtrade FLO</span>
+                        <span>·</span>
+                        <span class="mullege-footer-cert-pill">EUDR Compliant</span>
+                        <span>·</span>
+                        <span class="mullege-footer-cert-pill">ISO 22000:2018</span>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', mountToggleAndTransitions, { once: true });
