@@ -276,7 +276,6 @@
             body:not(.night-mode) .station-registry-card,
             body:not(.night-mode) .esg-card,
             body:not(.night-mode) .id-card-wrapper,
-            body:not(.night-mode) .login-card,
             body:not(.night-mode) .doc,
             body:not(.night-mode) .ps-card,
             body:not(.night-mode) .payslip,
@@ -284,6 +283,9 @@
                 background: rgba(255, 255, 255, 0.72) !important;
                 backdrop-filter: none !important;
                 -webkit-backdrop-filter: none !important;
+            }
+            body:not(.night-mode) .login-card {
+                background: #ffffff !important;
             }
 
             body.night-mode .content-card,
@@ -305,7 +307,6 @@
             body.night-mode .station-registry-card,
             body.night-mode .esg-card,
             body.night-mode .id-card-wrapper,
-            body.night-mode .login-card,
             body.night-mode .doc,
             body.night-mode .ps-card,
             body.night-mode .payslip,
@@ -315,11 +316,65 @@
                 backdrop-filter: none !important;
                 -webkit-backdrop-filter: none !important;
             }
+            body.night-mode .login-card {
+                background: #13223b !important;
+                border-color: #26436e !important;
+            }
             body.night-mode .hr-tabs,
             body.night-mode .att-tabs,
             body.night-mode nav {
                 background: rgba(11, 30, 60, 0.88) !important;
                 border-color: #1e3f70 !important;
+            }
+
+            /* Self-contained fixed layout protection for standalone pages (e.g. login.html) */
+            #mullege-scroll-progress {
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 3px;
+                width: 0%;
+                z-index: 2147483645;
+                background: linear-gradient(90deg, #339fd9 0%, #c2872f 52%, #10b981 100%);
+                pointer-events: none;
+            }
+            .mullege-cmd-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 2147483646;
+                background: rgba(7, 16, 32, 0.68);
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+                display: flex;
+                align-items: flex-start;
+                justify-content: center;
+                padding: min(11vh, 96px) 16px 24px;
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                transition: opacity 180ms cubic-bezier(0.16, 1, 0.3, 1), visibility 180ms cubic-bezier(0.16, 1, 0.3, 1);
+            }
+            .mullege-cmd-overlay.is-open {
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+            }
+            .fixed-lang-toggle {
+                position: fixed;
+                top: 14px;
+                right: 142px;
+                z-index: 2147483646;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 8px 13px;
+                border-radius: 999px;
+                border: 1px solid rgba(148, 163, 184, 0.45);
+                background: rgba(15, 23, 42, 0.88);
+                color: #f8fafc;
+                font: 700 12px 'Plus Jakarta Sans', 'Poppins', 'Noto Sans Ethiopic', sans-serif;
+                cursor: pointer;
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
             }
 
             /* =====================================================================

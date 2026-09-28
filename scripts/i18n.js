@@ -626,7 +626,12 @@
         // 7. Footer
         const footer = document.querySelector('footer');
         if (footer) {
-            footer.textContent = t('footer_copyright');
+            const copyEl = footer.querySelector('.mullege-footer-copyright');
+            if (copyEl) {
+                copyEl.textContent = t('footer_copyright');
+            } else if (!footer.classList.contains('mullege-upgraded-footer')) {
+                footer.textContent = t('footer_copyright');
+            }
         }
     }
 
